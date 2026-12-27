@@ -1,0 +1,448 @@
+{
+  "order": [
+    "species",
+    "breed",
+    "category",
+    "page_id",
+    "title",
+    "url",
+    "author",
+    "attribution",
+    "license",
+    "license_url",
+    "original_url",
+    "original_sha1",
+    "original_sha256",
+    "source_timestamp",
+    "source_revision_url",
+    "metadata_utc",
+    "retrieved_utc",
+    "original_size",
+    "size",
+    "sha256",
+    "changes",
+    "new_to_study"
+  ],
+  "extra": {
+    "gallery/cat/cat01.jpg": {
+      "breed": "Ragdoll",
+      "category": "Ragdoll cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat02.jpg": {
+      "breed": "Ragdoll",
+      "category": "Ragdoll cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat03.jpg": {
+      "breed": "Ragdoll",
+      "category": "Ragdoll cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat04.jpg": {
+      "breed": "Ragdoll",
+      "category": "Ragdoll cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat05.jpg": {
+      "breed": "Ragdoll",
+      "category": "Blue point Ragdoll cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat06.jpg": {
+      "breed": "Ragdoll",
+      "category": "Black point Ragdoll cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat07.jpg": {
+      "breed": "Persian",
+      "category": "Traditional Persian cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat08.jpg": {
+      "breed": "Persian",
+      "category": "Persian cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat09.jpg": {
+      "breed": "Persian",
+      "category": "Traditional Persian cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat10.jpg": {
+      "breed": "Persian",
+      "category": "Modern Persian cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat11.jpg": {
+      "breed": "Persian",
+      "category": "Modern Persian cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat12.jpg": {
+      "breed": "Bengal",
+      "category": "Bengal cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat13.jpg": {
+      "breed": "Bengal",
+      "category": "Bengal kittens",
+      "new_to_study": false
+    },
+    "gallery/cat/cat14.jpg": {
+      "breed": "Siamese",
+      "category": "Black point Siamese cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat15.jpg": {
+      "breed": "Siamese",
+      "category": "Chocolate point Siamese cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat16.jpg": {
+      "breed": "Siamese",
+      "category": "Chocolate point Siamese cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat17.jpg": {
+      "breed": "Russian Blue",
+      "category": "Green-eyed Russian Blue cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat18.jpg": {
+      "breed": "Siamese",
+      "category": "Black point Siamese cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat19.jpg": {
+      "breed": "Abyssinian",
+      "category": "Black ticked tabby Abyssinian cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat20.jpg": {
+      "breed": "Abyssinian",
+      "category": "Black ticked tabby Abyssinian cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat21.jpg": {
+      "breed": "Maine Coon",
+      "category": "Black tabby Maine Coon cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat22.jpg": {
+      "breed": "Maine Coon",
+      "category": "Maine Coon cats",
+      "new_to_study": false
+    },
+    "gallery/cat/cat23.jpg": {
+      "breed": "Maine Coon",
+      "category": "Maine Coon kittens",
+      "new_to_study": true
+    },
+    "gallery/cat/cat24.jpg": {
+      "breed": "Maine Coon",
+      "category": "Black tabby Maine Coon cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat25.jpg": {
+      "breed": "Maine Coon",
+      "category": "Black tabby Maine Coon cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat26.jpg": {
+      "breed": "Maine Coon",
+      "category": "Black tabby Maine Coon cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat27.jpg": {
+      "breed": "Maine Coon",
+      "category": "Black tabby Maine Coon cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat28.jpg": {
+      "breed": "Maine Coon",
+      "category": "Black tabby Maine Coon cats",
+      "new_to_study": true
+    },
+    "gallery/cat/cat29.jpg": {
+      "breed": "Sphynx",
+      "category": "Sphynx (cat)",
+      "new_to_study": false
+    },
+    "gallery/cat/cat30.jpg": {
+      "breed": "Russian Blue",
+      "category": "Green-eyed Russian Blue cats",
+      "new_to_study": false
+    },
+    "gallery/dog/dog01.jpg": {
+      "breed": "Chihuahua",
+      "category": "Chihuahua (dog)",
+      "new_to_study": false
+    },
+    "gallery/dog/dog02.jpg": {
+      "breed": "Chihuahua",
+      "category": "Chihuahua (dog)",
+      "new_to_study": false
+    },
+    "gallery/dog/dog03.jpg": {
+      "breed": "Chihuahua",
+      "category": "Chihuahua (dog)",
+      "new_to_study": true
+    },
+    "gallery/dog/dog04.jpg": {
+      "breed": "Chihuahua",
+      "category": "Chihuahua (dog)",
+      "new_to_study": false
+    },
+    "gallery/dog/dog05.jpg": {
+      "breed": "Chihuahua",
+      "category": "Chihuahua (dog)",
+      "new_to_study": false
+    },
+    "gallery/dog/dog06.jpg": {
+      "breed": "Chihuahua",
+      "category": "Chihuahua (dog)",
+      "new_to_study": false
+    },
+    "gallery/dog/dog07.jpg": {
+      "breed": "Pug",
+      "category": "Pug",
+      "new_to_study": false
+    },
+    "gallery/dog/dog08.jpg": {
+      "breed": "Pug",
+      "category": "Pug",
+      "new_to_study": false
+    },
+    "gallery/dog/dog09.jpg": {
+      "breed": "Pug",
+      "category": "Pug",
+      "new_to_study": false
+    },
+    "gallery/dog/dog10.jpg": {
+      "breed": "Yorkshire Terrier",
+      "category": "Yorkshire Terrier",
+      "new_to_study": false
+    },
+    "gallery/dog/dog11.jpg": {
+      "breed": "Yorkshire Terrier",
+      "category": "Yorkshire Terrier",
+      "new_to_study": false
+    },
+    "gallery/dog/dog12.jpg": {
+      "breed": "Yorkshire Terrier",
+      "category": "Yorkshire Terrier",
+      "new_to_study": false
+    },
+    "gallery/dog/dog13.jpg": {
+      "breed": "Yorkshire Terrier",
+      "category": "Yorkshire Terrier",
+      "new_to_study": false
+    },
+    "gallery/dog/dog14.jpg": {
+      "breed": "Pembroke Welsh Corgi",
+      "category": "Pembroke Welsh Corgi",
+      "new_to_study": false
+    },
+    "gallery/dog/dog15.jpg": {
+      "breed": "Yorkshire Terrier",
+      "category": "Yorkshire Terrier puppies",
+      "new_to_study": true
+    },
+    "gallery/dog/dog16.jpg": {
+      "breed": "Pembroke Welsh Corgi",
+      "category": "Pembroke Welsh Corgi",
+      "new_to_study": false
+    },
+    "gallery/dog/dog17.jpg": {
+      "breed": "Pembroke Welsh Corgi",
+      "category": "Pembroke Welsh Corgi",
+      "new_to_study": false
+    },
+    "gallery/dog/dog18.jpg": {
+      "breed": "Pembroke Welsh Corgi",
+      "category": "Pembroke Welsh Corgi",
+      "new_to_study": false
+    },
+    "gallery/dog/dog19.jpg": {
+      "breed": "Siberian Husky",
+      "category": "Siberian Husky",
+      "new_to_study": false
+    },
+    "gallery/dog/dog20.jpg": {
+      "breed": "Siberian Husky",
+      "category": "Siberian Husky",
+      "new_to_study": false
+    },
+    "gallery/dog/dog21.jpg": {
+      "breed": "Siberian Husky",
+      "category": "Siberian Husky",
+      "new_to_study": false
+    },
+    "gallery/dog/dog22.jpg": {
+      "breed": "Siberian Husky",
+      "category": "Siberian Husky heads",
+      "new_to_study": true
+    },
+    "gallery/dog/dog23.jpg": {
+      "breed": "Samoyed",
+      "category": "Samoyed (dog)",
+      "new_to_study": false
+    },
+    "gallery/dog/dog24.jpg": {
+      "breed": "Samoyed",
+      "category": "Samoyed (dog)",
+      "new_to_study": true
+    },
+    "gallery/dog/dog25.jpg": {
+      "breed": "Siberian Husky",
+      "category": "Siberian Husky heads",
+      "new_to_study": true
+    },
+    "gallery/dog/dog26.jpg": {
+      "breed": "Shiba Inu",
+      "category": "Shiba Inu",
+      "new_to_study": true
+    },
+    "gallery/dog/dog27.jpg": {
+      "breed": "Golden Retriever",
+      "category": "Golden Retriever",
+      "new_to_study": false
+    },
+    "gallery/dog/dog28.jpg": {
+      "breed": "Golden Retriever",
+      "category": "Golden Retriever puppies",
+      "new_to_study": true
+    },
+    "gallery/dog/dog29.jpg": {
+      "breed": "Golden Retriever",
+      "category": "Golden Retriever heads",
+      "new_to_study": true
+    },
+    "gallery/dog/dog30.jpg": {
+      "breed": "Golden Retriever",
+      "category": "Golden Retriever heads",
+      "new_to_study": true
+    },
+    "queries/cat.jpg": {
+      "breed": "Ragdoll",
+      "category": "Ragdoll cats",
+      "new_to_study": false
+    },
+    "queries/cat_2.jpg": {
+      "breed": "Maine Coon",
+      "category": "Maine Coon cats",
+      "new_to_study": false
+    },
+    "queries/dog.jpg": {
+      "breed": "Golden Retriever",
+      "category": "Golden Retriever heads",
+      "new_to_study": true
+    },
+    "queries/dog_2.jpg": {
+      "breed": "Siberian Husky",
+      "category": "Siberian Husky heads",
+      "new_to_study": true
+    },
+    "test/cat01.jpg": {
+      "breed": "Ragdoll",
+      "category": "Ragdoll kittens",
+      "new_to_study": true
+    },
+    "test/cat02.jpg": {
+      "breed": "Ragdoll",
+      "category": "Blue point Ragdoll cats",
+      "new_to_study": true
+    },
+    "test/cat03.jpg": {
+      "breed": "Persian",
+      "category": "Persian kittens",
+      "new_to_study": true
+    },
+    "test/cat04.jpg": {
+      "breed": "Persian",
+      "category": "Persian kittens",
+      "new_to_study": true
+    },
+    "test/cat05.jpg": {
+      "breed": "Bengal",
+      "category": "Bengal cats",
+      "new_to_study": true
+    },
+    "test/cat06.jpg": {
+      "breed": "Siamese",
+      "category": "Siamese cats",
+      "new_to_study": true
+    },
+    "test/cat07.jpg": {
+      "breed": "Siamese",
+      "category": "Siamese kittens",
+      "new_to_study": true
+    },
+    "test/cat08.jpg": {
+      "breed": "Maine Coon",
+      "category": "Male Maine Coon cats",
+      "new_to_study": true
+    },
+    "test/cat09.jpg": {
+      "breed": "Maine Coon",
+      "category": "Black tabby Maine Coon cats",
+      "new_to_study": true
+    },
+    "test/cat10.jpg": {
+      "breed": "Russian Blue",
+      "category": "Russian Blue cat heads",
+      "new_to_study": true
+    },
+    "test/dog01.jpg": {
+      "breed": "Chihuahua",
+      "category": "Chihuahua (dog)",
+      "new_to_study": true
+    },
+    "test/dog02.jpg": {
+      "breed": "Chihuahua",
+      "category": "Chihuahua (dog)",
+      "new_to_study": true
+    },
+    "test/dog03.jpg": {
+      "breed": "Yorkshire Terrier",
+      "category": "Yorkshire Terrier puppies",
+      "new_to_study": true
+    },
+    "test/dog04.jpg": {
+      "breed": "Golden Retriever",
+      "category": "Golden Retriever heads",
+      "new_to_study": true
+    },
+    "test/dog05.jpg": {
+      "breed": "Pembroke Welsh Corgi",
+      "category": "Pembroke Welsh Corgi",
+      "new_to_study": true
+    },
+    "test/dog06.jpg": {
+      "breed": "Siberian Husky",
+      "category": "Siberian Husky",
+      "new_to_study": true
+    },
+    "test/dog07.jpg": {
+      "breed": "Siberian Husky",
+      "category": "Siberian Husky",
+      "new_to_study": true
+    },
+    "test/dog08.jpg": {
+      "breed": "Samoyed",
+      "category": "Samoyed (dog)",
+      "new_to_study": true
+    },
+    "test/dog09.jpg": {
+      "breed": "Shiba Inu",
+      "category": "Shiba Inu puppies",
+      "new_to_study": true
+    },
+    "test/dog10.jpg": {
+      "breed": "Golden Retriever",
+      "category": "Golden Retriever puppies",
+      "new_to_study": true
+    }
+  }
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="PawTwin · Shelter workspace">PawTwin · 机构工作台</title>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/budget.css">
+<link rel="stylesheet" href="/office48.css">
+<style>
+nav{grid-template-columns:repeat(3,1fr)}
+#when{border:1px solid #bccdc0;background:white;border-radius:8px;padding:6px}
+#metrics .metric:nth-child(3){background:#0b5145;color:white}
+#metrics .metric:nth-child(3) span,#metrics .metric:nth-child(3) small{color:#e2f2e8}
+#metrics .metric:nth-child(3) strong{color:#ffda98}
+#editor{margin:16px 0}
+#editor .card35{display:flex;flex-direction:column;gap:12px}
+#editor .muted{margin:2px 0}
+#editor .fgrid{margin-top:auto}
+#editor h2 span{color:#ac431e;margin-right:7px;font-family:Georgia,serif}
+.check35{margin:0}
+#message{position:sticky;top:6px;z-index:3;box-shadow:0 3px 12px #3646370d}
+#desk:disabled{opacity:.65}
+#report .notice35{margin:0 0 16px}
+#report .card35{margin-bottom:18px}
+#state{margin:8px 0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+small{overflow-wrap:anywhere}
+.actions a{color:inherit}#pending{color:#96401e}
+#report button{margin:4px 0}
+@media(max-width:650px){#editor .grid2{grid-template-columns:1fr}.mast>.row{padding:10px 0}
+.mast .actions{width:auto} .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.identity span{font-size:13px}}
+.literal{font:inherit}
+#language{padding:6px 12px;min-height:36px}
+html:lang(en) #when{width:10em}
+@media(min-width:960px){
+ html:lang(en) .mast>.row{padding:10px 0}
+ html:lang(en) #context{padding:12px 0 8px}
+ html:lang(en) #screen{margin-top:16px}
+ html:lang(en) #state,html:lang(en) #editor{margin:6px 0 12px}
+ html:lang(en) #editor .card35{gap:9px;padding:18px}
+ html:lang(en) .metric{padding:12px 16px}
+ html:lang(en) .fgrid{gap:10px 16px}
+ html:lang(en) #message{padding:10px 14px;margin:8px 0}
+ html:lang(en) .gap{margin-top:14px}
+}
+@media(max-width:570px){
+ html:lang(en) .mast .actions{width:100%}
+ html:lang(en) .mast .badge{white-space:normal;max-width:78%}
+ html:lang(en) nav button{font-size:12px}
+ html:lang(en) #editor .fgrid label{font-size:13px}
+}
+</style>
+<header class="mast"><div class="wrap row">
+ <div class="identity"><svg width="32" height="32" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><ellipse cx="6" cy="14" rx="4" ry="5.6" transform="rotate(-30 6 14)"/><ellipse cx="13" cy="7" rx="4" ry="5.6"/><ellipse cx="23" cy="7" rx="4" ry="5.6"/><ellipse cx="30" cy="14" rx="4" ry="5.6" transform="rotate(30 30 14)"/><path d="M8 23Q18 5 28 23C39 39 23 31 18 31S-3 39 8 23"/></svg><strong>PawTwin</strong><span data-en="Shelter workspace">机构工作台</span></div>
+ <div class="actions"><span class="badge warn" data-en="Simulation · Warm Paws is fictional">空间内模拟 · 暖爪之家为虚构机构</span><button type="button" class="outline" id="language" lang="en">English</button></div>
+</div></header>
+<div class="wrap">
+ <div id="message" role="status" hidden></div>
+ <p class="notice35" id="gate">正在连接工作台…</p>
+ <div id="workspace" hidden>
+  <nav aria-label="工作台">
+   <button data-tab="work" data-en="Food fund">共用基金</button>
+   <button data-tab="report" data-en="Monthly report">月报复核</button>
+   <button data-tab="cases" data-en="Pet cases">定向个案</button>
+   <button data-tab="cost" data-en="Budget">运营经费</button>
+  </nav>
+  <div class="row" id="context">
+   <div class="actions"><label for="when"><b data-en="Food fund">粮食基金</b> · UTC</label><input id="when" type="month" min="1970-01"></div>
+   <div class="actions"><span id="pending"></span><button class="outline" id="sync" data-en="Refresh orders">刷新订单</button></div>
+  </div>
+  <button class="link" id="caseShortcut" data-en="Looking for a pen pal gift? Open Pet cases →">找笔友的资助记录？打开定向个案 →</button>
+  <main id="screen">
+   <section id="work">
+    <div class="grid4" id="metrics"></div>
+    <div id="state"></div>
+    <form id="editor" autocomplete="off">
+     <fieldset id="desk">
+      <div class="grid2">
+       <section class="card35">
+        <h2><span>01</span> <b class="literal" data-en="Reconcile the simulated fund">核对本月模拟资金</b></h2>
+        <p class="muted" data-en="Enter monthly totals in RM. The opening balance is zero. Spending plus the remaining balance must equal the net amount.">按整月累计填写，期初为零。用款与结余相加应等于模拟净额。金额单位为 RM。</p>
+        <div class="fgrid">
+         <label data-en="Net amount">模拟净额<input name="net" inputmode="decimal" required placeholder="0.00"></label>
+         <label data-en="Spending">模拟用款<input name="paid" inputmode="decimal" required placeholder="0.00"></label>
+         <label data-en="Remaining balance">模拟结余<input name="balance" inputmode="decimal" required placeholder="0.00"></label>
+         <label data-en="Internal reference">核对凭据代号<input name="ref" maxlength="24" required placeholder="如 FUND-01" data-example="e.g. FUND-01"></label>
+        </div>
+        <small id="delta" aria-live="polite">仅填内部代号，请勿输入姓名或银行资料。</small>
+       </section>
+       <section class="card35">
+        <h2><span>02</span> <b class="literal" data-en="Log simulated feeding">记录模拟供餐</b> <small data-en="Optional">选填</small></h2>
+        <p class="muted" data-en="One animal fed for a day equals one animal-day. How many days in the last 28 did food shortages disrupt planned meals?">一只动物一天内供餐计 1 个动物日。缺粮天数指最近 28 天内因缺粮未按计划供餐的天数。</p>
+        <div class="fgrid">
+         <label data-en="Target (animal-days)">月目标（动物日）<input name="goal" inputmode="numeric" placeholder="未设定" data-example="No target"></label>
+         <label data-en="Fed (animal-days)">已供餐（动物日）<input name="days" inputmode="numeric" placeholder="未记录" data-example="Not recorded"></label>
+         <label data-en="Shortage days (0–28)">缺粮天数（0–28）<input name="short" inputmode="numeric" placeholder="未记录" data-example="Not recorded"></label>
+         <label data-en="Log reference">日志代号<input name="service_ref" maxlength="24" placeholder="如 LOG-01" data-example="e.g. LOG-01"></label>
+        </div>
+        <small data-en="Leave unknowns blank. Use a separate code for feeding records.">未知请留空。填入观测值时需提供不同于核对凭据的代号。</small>
+       </section>
+      </div>
+      <div class="row gap">
+       <label class="check35"><input name="checked" type="checkbox" required><span data-en="I checked the simulated records. No money received (RM 0.00).">已核对模拟清单与记录。实际到账 RM 0.00。</span></label>
+       <button id="save" class="primary" data-en="Save draft &amp; review →">保存草稿并复核 →</button>
+      </div>
+     </fieldset>
+    </form>
+    <details class="card35"><summary data-en="How do I try a sample entry?">第一次演练怎么填？</summary>
+     <p data-en="For one confirmed RM 20 demo order, estimated fees are RM 1.60. Enter 18.40 as the net amount. If you spent 12.00, enter 6.40 as the balance. Try FUND-01 and LOG-01. Codes must start with a letter and use 3 to 24 uppercase letters, digits or hyphens.">若只有一笔 RM 20 的模拟确认，假设费用为 RM 1.60，净额填 18.40。若模拟用款为 12.00，结余填 6.40。可用 FUND-01 和 LOG-01 作为两种代号。请使用 3 至 24 位大写字母、数字或短横线，以字母开头。</p>
+     <p data-en="Save the draft for a reviewer. If new orders arrive, refresh and check the full month again. Fees assume 3% plus RM 1 per order. The simulation has no payments, refunds or balance carryover.">保存草稿后请由复核员展示月报。若有新订单到达，请刷新并按整月重核。费用为每笔 3% 加 RM 1，演练不涉及实际收款、退款或跨月结转。</p>
+    </details>
+   </section>
+   <section id="report" hidden></section>
+   <details id="audit" class="card35" hidden>
+    <summary data-en="Revision history · Shelter only">本月修订记录 · 仅工作台可见</summary>
+    <p class="muted" data-en="Newest first. Each version covers the full month to date. Do not add versions together. Withdrawal hides the report from owners.">按操作时间倒序展示。每一版均为当时的整月汇总，请勿叠加。撤下只移除主人端的展示。</p>
+    <div id="trail" role="status"></div>
+   </details>
+   <section id="cases" hidden aria-labelledby="caseTitle">
+    <div class="row caseHeading">
+     <div><p class="eyebrow" data-en="WARM PAWS · SIMULATION">暖爪之家 · 模拟账本</p><h1 id="caseTitle" data-en="Individual care funds">定向救助个案</h1></div>
+     <button id="caseReload" class="outline" data-en="Refresh cases">刷新个案</button>
+    </div>
+    <p class="muted" data-en="Each pet has its own balance. These gifts stay separate from the shared food fund and its monthly report.">每只宠物单独记账。定向资助独立于共用粮食基金和月报，不跨个案调拨。</p>
+    <p id="caseNotice" role="status" tabindex="-1" hidden></p>
+    <div id="caseDetail"></div>
+    <dialog id="caseReview" aria-labelledby="caseQuestion" aria-describedby="caseText">
+     <h2 id="caseQuestion"></h2>
+     <p class="muted" id="caseText"></p>
+     <div class="actions"><button id="caseConfirm" class="primary" data-en="Confirm simulation">确认模拟操作</button>
+     <button id="caseCancel" class="outline" autofocus data-en="Cancel">取消</button></div>
+    </dialog>
+   </section>
+   <section id="cost" hidden>
+    <p class="notice35" data-en="Budget estimates stay on this page. They do not affect reports, the shared fund or any pet’s balance.">独立预算试算，仅保留在当前页面。不会写入月报或从任何模拟基金中扣除。</p>
+    <div id="planner"></div>
+   </section>
+  </main>
+  <footer class="row"><span data-en="Simulation · This worksheet hides uploads, personal nicknames and private letters.">模拟对账 · 工作台不显示上传照片、个人昵称和私人信件。</span><span data-en="Actual funds received RM 0.00 · Platform fee RM 0.00">真实到账 RM 0.00 · 平台抽成 RM 0.00</span></footer>
+ </div>
+</div>
+<script src="/ledger.js"></script><script src="/budget.js"></script><script type="module" src="/desk.js"></script>
+</html>

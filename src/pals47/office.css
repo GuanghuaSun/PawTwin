@@ -1,0 +1,65 @@
+/* Preserve the desk and reviewer layouts across both languages. */
+#workspace nav{margin-top:12px}
+#workspace nav button{min-width:0;overflow-wrap:anywhere}
+#workspace #context{padding-bottom:0}
+#workspace #context .actions,#workspace #context input{min-width:0;max-width:100%}
+#cases{overflow-wrap:anywhere}
+#cases .caseHeading{margin-bottom:10px}
+#cases .caseHeading .eyebrow{margin:0 0 3px}
+#cases .caseTop{padding:18px 22px}
+#cases .caseTop .row+.row{margin-top:17px}
+#cases .caseTop label{display:flex;align-items:center;gap:6px;max-width:100%;font-weight:600;flex-wrap:wrap}
+#casePet{max-width:100%;min-width:0;min-height:44px;border:1px solid #a1b9ad;border-radius:9px;background:#fff;padding:6px 12px}
+#casePet:focus-visible{outline:3px solid #c86733;outline-offset:3px}
+#cases .caseTop .muted{margin:14px 0 0}
+#cases progress{appearance:none;width:100%;height:10px;background:#e1ebe2;border-radius:7px;overflow:hidden;border:0;margin:10px 0 12px}
+#cases progress::-webkit-progress-bar{background:#e1ebe2}
+#cases progress::-webkit-progress-value{background:#177662}
+#cases progress::-moz-progress-bar{background:#177662}
+#cases .grid4 strong{display:block;font-size:clamp(19px,2vw,24px);line-height:1.3;letter-spacing:-.02em}
+#cases .grid4>div:last-child strong{color:#ac431e}
+#cases .grid2>div{min-width:0}
+#cases .card35+.card35{margin-top:16px}
+#cases .caseRow{padding:14px 0;border-top:1px solid var(--line)}
+#cases h2+.caseRow{margin-top:8px}
+#cases .caseRow:last-child{padding-bottom:0}
+#cases .caseRow .row{margin-bottom:4px}
+#cases .card35 p:last-child{margin-bottom:0}
+#cases .actions{margin-top:12px}
+#cases .caseDraft{border-top:4px solid var(--gold)}
+#cases .caseDraft p{margin-top:10px}
+#cases .field35{max-width:240px}
+#cases .grid4 strong,.caseRow b,.caseDraft b,.caseRow small{font-variant-numeric:tabular-nums}
+#caseLimit{font-size:14px;margin-top:6px}
+#caseShortcut{margin:5px 0 10px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#caseShortcut[hidden]{display:none}
+#caseNotice:focus-visible,#caseShortcut:focus-visible{outline:3px solid #a34121;outline-offset:3px}
+#cases .grid4>div{min-width:0}
+#cases .grid4 small{display:block;line-height:1.3}
+#cases .grid4 strong{white-space:nowrap}
+@media(max-width:420px){#cases .grid4 small{min-height:2.65em}html:lang(zh) #cases .grid4 small{min-height:1.35em}}
+#caseNotice{scroll-margin-top:12px}
+#cases button{max-width:100%}
+@media(max-width:760px){
+  #cases .grid2{grid-template-columns:minmax(0,1fr)}
+  #workspace nav{gap:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px;align-items:stretch}
+  html[data-role39=audit] #workspace nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #workspace nav button{font-size:14px;line-height:1.25;min-height:50px;padding:5px 2px}
+  #cases .caseTop{padding:16px}
+  #cases .caseTop label{display:grid;gap:4px;width:100%;grid-template-columns:minmax(0,1fr)}
+  #casePet,#caseAmount{font-size:16px}
+  #cases .field35{max-width:none}
+  #cases .actions button{flex:1 1 114px}
+  #cases .caseHeading h1{font-size:21px}
+  #workspace #when{max-width:calc(100% - 104px)}
+}
+@media(max-width:420px){
+  html:lang(en) #workspace nav button{font-size:13px}
+  html:lang(en) #workspace #when{max-width:calc(100% - 135px)}
+  .identity span{padding-left:7px;margin-left:0}
+  .identity{gap:6px}
+  .mast .actions .badge{white-space:normal;max-width:72%}
+  #cases .grid4 small{font-size:13px}
+  #cases .grid4 strong{font-size:17px}
+  #cases .caseTop .row{gap:5px}
+}

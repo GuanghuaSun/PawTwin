@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawTwin · 双宠明信片</title>
+<link rel="stylesheet" href="/transparency.css">
+<style>
+body{margin:0;color:#103e36;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;background:#faf8f1}
+#info{background:#114d42;color:white;position:sticky;top:0;z-index:5}
+#info div,.history{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;width:min(1160px,92%);margin:auto;gap:5px}
+#info div{min-height:44px;font-weight:600;font-size:14px}
+#info button,.history button{min-height:42px;background:transparent;border:none;text-decoration:underline;text-underline-offset:4px;font-weight:bold;color:inherit;cursor:pointer}
+#info button{color:#ffe1a0}
+.history{justify-content:flex-end;margin:10px auto 32px}
+input{border:1px solid #bbcbbd;border-radius:8px;padding:7px;background:#fffefa;color:inherit}
+button,input{font:inherit}
+#info button:focus-visible{outline:3px solid #f8d48a;outline-offset:1px}
+#ticket button:focus-visible,#ticket input:focus-visible{outline:3px solid #a34121;outline-offset:3px}
+body:not(.mailMode) #info .tools{max-width:100%}
+#transparency{scroll-margin-top:68px;width:min(1060px,92%);margin:auto}
+#notice{position:fixed;z-index:20;bottom:22px;left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(580px,86%);padding:14px;border-radius:12px;background:#fff0db;color:#7d3410;box-shadow:0 4px 18px #082e2522}
+#notice a{color:inherit}
+#resync{min-height:44px;border:0;border-radius:8px;background:#154d40;color:white;padding:8px 12px;cursor:pointer}
+#notice span{display:block;margin-bottom:8px}
+#notice a{display:inline-block;margin-left:8px}
+#info .tools{display:flex;align-items:center;gap:8px}
+#ticket{width:min(450px,82vw);border:1px solid #ccdcd1;border-radius:16px;padding:20px;color:#103e36;background:#fffefa}
+#ticket::backdrop{background:#092d2780}
+#ticket h2{margin:0}#ticket h3{margin:.8em 0}
+#ticket section{padding:12px 0;border-bottom:1px solid #cedad0}
+#ticket p{margin:8px 0}#ticket input{width:100%;box-sizing:border-box;font:15px/1.5 Consolas,monospace;margin:8px 0}
+#ticket button,#lookup button{border:1px solid #c2d3c6;border-radius:9px;cursor:pointer;padding:8px 14px;min-height:42px;color:#105748;background:white;margin:4px 0}
+#ticket .ok{background:#105748;color:#fff}
+#ticket button:disabled{opacity:.55}
+#lookup{width:min(1040px,90%);margin:14px auto;background:#ffedc8;padding:8px;border-radius:12px;text-align:center;scroll-margin-top:56px}
+#keymsg{font-weight:600;color:#84311a}
+@media(max-width:580px){#info div{font-size:12px;width:95%}#info button{padding:0}.history{font-size:13px}}
+#mail48{padding:4px 14px!important;color:#164c3d!important;background:#fce7b9!important;border-radius:18px;min-height:34px!important;text-decoration:none!important}
+body.mailMode #mount,body.mailMode #transparency,body.mailMode .history,body.mailMode #lookup,body.mailMode #jump,body.mailMode #find{display:none!important}
+#info .tools{flex-wrap:wrap}#info #label{flex-shrink:0}
+@media(max-width:640px){
+ #info div{gap:3px;padding-block:3px}
+ #info .tools{gap:8px;max-width:100%}
+ #info button{font-size:12px}#info #mail48{padding-inline:10px!important}
+ #label{font-size:11px}
+}
+@media(max-width:485px){body:not(.mailMode) #info #label{display:none}#info .tools{width:100%;justify-content:space-between}body.mailMode #info .tools{width:auto}}
+</style>
+<div id="info"><div><span id="label">模拟体验 · 无扣款</span><span class="tools"><button id="mail48">宠物笔友</button><button id="find">凭码查单</button><button id="jump">共用基金月报 ↓</button></span></div></div>
+<div id="letters48" hidden></div>
+<div id="mount"></div>
+<dialog id="ticket" aria-labelledby="ttitle">
+ <h2 id="ttitle"></h2><p id="guide"></p>
+ <section id="newkey" hidden><button class="ok" id="issue"></button>
+  <input id="issued" autocomplete="off" readonly hidden spellcheck="false">
+ </section>
+ <section><label for="code" id="hint"></label>
+  <input id="code" type="password" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button class="ok" id="check"></button> <button id="revoke"></button>
+ </section>
+ <p role="status" id="keymsg"></p>
+ <button id="close"></button>
+</dialog>
+<div hidden id="lookup"><span id="lookupnote"></span> <button id="exit"></button></div>
+<section id="transparency" aria-label="月报" tabindex="-1"></section>
+<div class="history">
+ <label for="period">查看月份 · UTC</label>
+ <input type="month" id="period" min="1970-01">
+ <button id="latest">回到当前记录</button>
+</div>
+<div id="notice" role="alert" hidden><span></span> <button type="button" id="resync" hidden>核对进度</button> <a href="/">重新进入</a></div>
+<script type="module" src="/owner.js"></script>
+</html>

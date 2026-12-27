@@ -1,0 +1,2270 @@
+{
+  "gallery/cat/cat01.jpg": {
+    "attribution": "BigBlobfish",
+    "author": "BigBlobfish",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "40328d9dcb9646eaf6066202abb0882c000b2473",
+    "original_sha256": "a30d1d1bdd27cea279a99de5265bddc74196759de9ea7bd84f7cee5ade121e38",
+    "original_size": [
+      1500,
+      2000
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Ragdoll_Cat_Face.jpg",
+    "page_id": 157059809,
+    "retrieved_utc": "2026-12-26T01:25:06.255533+00:00",
+    "sha256": "8b01dfb5a642faa46269cfc384b1fa70e2a4b710b1de01d56d25f22f20b3a267",
+    "size": [
+      1080,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1144179880",
+    "source_timestamp": "2024-12-24T14:07:51Z",
+    "species": "cat",
+    "title": "Ragdoll Cat Face.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ragdoll_Cat_Face.jpg"
+  },
+  "gallery/cat/cat02.jpg": {
+    "attribution": "Kryštof Jelínek",
+    "author": "Kryštof Jelínek",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "837fb4639d4e9d691be3823a6f6c625cb44b3760",
+    "original_sha256": "edf205a99ea9363744b0b00197bd7f420bc194b284e2c6e88083b8fb0690943b",
+    "original_size": [
+      4096,
+      3072
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Kocour_Ragdoll_le%C5%BE%C3%ADc%C3%AD_na_posteli.jpg",
+    "page_id": 176377551,
+    "retrieved_utc": "2026-12-26T01:25:31.330509+00:00",
+    "sha256": "f59632c918d630fefea76a8a781cb4825cefb6b161964104b83b24573718a591",
+    "size": [
+      1440,
+      1080
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1172926773",
+    "source_timestamp": "2025-10-09T11:04:39Z",
+    "species": "cat",
+    "title": "Kocour Ragdoll ležící na posteli.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Kocour_Ragdoll_le%C5%BE%C3%ADc%C3%AD_na_posteli.jpg"
+  },
+  "gallery/cat/cat03.jpg": {
+    "attribution": "Antti",
+    "author": "Antti",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "3ababd68c7a2a14b7b394d0cea63d17b6ffbe427",
+    "original_sha256": "c4da35c8586f7339e6e5d28b04f2b3fe9e00f2229eac9f920dd6c6e3010fc6b2",
+    "original_size": [
+      986,
+      1478
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Rawr_%285649835112%29.jpg",
+    "page_id": 105220712,
+    "retrieved_utc": "2026-12-26T01:26:15.656485+00:00",
+    "sha256": "089706fb9d9c7c7aa3c3d203759f564b00e54d6a57ba920fca4a982aec43d588",
+    "size": [
+      961,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=917483198",
+    "source_timestamp": "2021-05-12T19:24:00Z",
+    "species": "cat",
+    "title": "Rawr (5649835112).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Rawr_(5649835112).jpg"
+  },
+  "gallery/cat/cat04.jpg": {
+    "attribution": "Jules & Jenny from Lincoln, UK",
+    "author": "Jules & Jenny from Lincoln, UK",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "5fb4ccea7d149eed1f4e62088f77cf0ae594557f",
+    "original_sha256": "0922f2ec0c052371cba26afbd42a04bfb5688b4ddadafc8429bdf77ca8646206",
+    "original_size": [
+      1662,
+      1661
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Lazy_cats_%2839390544884%29_%282018%3B_cropped_2023%29.jpg",
+    "page_id": 137903608,
+    "retrieved_utc": "2026-12-26T01:26:36.998596+00:00",
+    "sha256": "c8da8df914b1ae0e2cedf50bfda1f6405985c73d0e69c00023402ce110b216b3",
+    "size": [
+      1440,
+      1439
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1241218645",
+    "source_timestamp": "2023-09-21T13:26:01Z",
+    "species": "cat",
+    "title": "Lazy cats (39390544884) (2018; cropped 2023).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lazy_cats_(39390544884)_(2018;_cropped_2023).jpg"
+  },
+  "gallery/cat/cat05.jpg": {
+    "attribution": "Elli",
+    "author": "Elli",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:29:11.843490+00:00",
+    "original_sha1": "6a963fc632e936a035eda72e91e363c1af993dc2",
+    "original_sha256": "418b501b1b073ea08f5870b0ebbc8c0268d17b6cd22939da11b6e9c4e1b90242",
+    "original_size": [
+      4080,
+      3072
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ragdoll_cat_resting_%28July_30%2C_2022%29.jpg",
+    "page_id": 123312276,
+    "retrieved_utc": "2026-12-26T01:29:39.908201+00:00",
+    "sha256": "9a54ec954105d96acc7bbb663a72a9c20aeb8d54728abc1af345f62fee993621",
+    "size": [
+      1440,
+      1084
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1259815943",
+    "source_timestamp": "2022-09-23T21:19:39Z",
+    "species": "cat",
+    "title": "Ragdoll cat resting (July 30, 2022).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ragdoll_cat_resting_(July_30,_2022).jpg"
+  },
+  "gallery/cat/cat06.jpg": {
+    "attribution": "minka6 from Beacon, NY, United States",
+    "author": "minka6 from Beacon, NY, United States",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:29:10.114713+00:00",
+    "original_sha1": "83142a7f7958cf274eb48da1d4468c93f04c4086",
+    "original_sha256": "a468bfab802c7e3acb03eb8a22d2f464e477c75fc5d9a619270e9dabc12aff4c",
+    "original_size": [
+      2832,
+      4256
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Minka%2C_the_best_part_of_2020_%2850559238333%29.jpg",
+    "page_id": 104010723,
+    "retrieved_utc": "2026-12-26T01:29:38.301850+00:00",
+    "sha256": "7a9d6cde5e7a00aebd9257d8feee1d2036855347a2114fdf1c5d9ca9fd529ae3",
+    "size": [
+      958,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1180897121",
+    "source_timestamp": "2021-04-20T14:15:09Z",
+    "species": "cat",
+    "title": "Minka, the best part of 2020 (50559238333).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Minka,_the_best_part_of_2020_(50559238333).jpg"
+  },
+  "gallery/cat/cat07.jpg": {
+    "attribution": "Rudolph.A.furtado",
+    "author": "Rudolph.A.furtado",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "7e793b945cc19b08571c29d7ce5f3e9e4e4feac3",
+    "original_sha256": "3c1bde7164d6befb71b42764991b820ca757026958dd4be57bfb4c29c3ec947e",
+    "original_size": [
+      2448,
+      3264
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Cat_matahari_sleeping_with_one_eye_open.Bizarre..jpg",
+    "page_id": 18673532,
+    "retrieved_utc": "2026-12-26T01:25:34.534980+00:00",
+    "sha256": "370779f28431b05458081f0b8b4048cd3685464ce81e0e91f9f698fc8c0546e4",
+    "size": [
+      1080,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1280198955",
+    "source_timestamp": "2012-03-12T11:02:38Z",
+    "species": "cat",
+    "title": "Cat matahari sleeping with one eye open.Bizarre..jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Cat_matahari_sleeping_with_one_eye_open.Bizarre..jpg"
+  },
+  "gallery/cat/cat08.jpg": {
+    "attribution": "A5121angie",
+    "author": "A5121angie",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "61f5a0fbb0208f42eab4f4a06974a95b14b12612",
+    "original_sha256": "1654323c16423b794194cee87a314dcc545b721e38291bdefe2763ab0b1a5f38",
+    "original_size": [
+      960,
+      1280
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/PersianCat_2025.jpg",
+    "page_id": 165235357,
+    "retrieved_utc": "2026-12-26T01:25:57.315918+00:00",
+    "sha256": "7b2bb91eb5d9da5b655d64da7f582449209ac8bfd554af1f4698bd885c494105",
+    "size": [
+      960,
+      1280
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1320243428",
+    "source_timestamp": "2025-05-14T15:52:31Z",
+    "species": "cat",
+    "title": "PersianCat 2025.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:PersianCat_2025.jpg"
+  },
+  "gallery/cat/cat09.jpg": {
+    "attribution": "Andrey",
+    "author": "Andrey",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "e960fbb05cba2e567237f65343187ce6fce9b2b1",
+    "original_sha256": "9212107fd7ab0531e98946c184e5cfc0e2ad33fc14830a4db8c69b42534ad708",
+    "original_size": [
+      2178,
+      2169
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Doll_face_silver_Persian.jpg",
+    "page_id": 8052425,
+    "retrieved_utc": "2026-12-26T01:26:18.651391+00:00",
+    "sha256": "cbe7875d8a690c60462d2891842d25511cf52091fdd0709aa7f2978792ee4d8c",
+    "size": [
+      1440,
+      1434
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1208071627",
+    "source_timestamp": "2009-10-13T14:38:59Z",
+    "species": "cat",
+    "title": "Doll face silver Persian.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Doll_face_silver_Persian.jpg"
+  },
+  "gallery/cat/cat10.jpg": {
+    "attribution": "Spike Summers",
+    "author": "Spike Summers",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "93fab1332c0e438a471e74a37f03df8175c63715",
+    "original_sha256": "c377a28ef3d20ab753e7d38aef8aafa800462f698e624aa0b253f44d87eec853",
+    "original_size": [
+      2000,
+      1447
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Persian_Cat_In_Flowers_%2850434591271%29.jpg",
+    "page_id": 95982393,
+    "retrieved_utc": "2026-12-26T01:26:40.116387+00:00",
+    "sha256": "5c574f6f770c755f0152ba977f56bca84c69b50d27dbd8fa552aa2165361d6db",
+    "size": [
+      1440,
+      1042
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1211660879",
+    "source_timestamp": "2020-11-10T12:32:45Z",
+    "species": "cat",
+    "title": "Persian Cat In Flowers (50434591271).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Persian_Cat_In_Flowers_(50434591271).jpg"
+  },
+  "gallery/cat/cat11.jpg": {
+    "attribution": "Stéphane Gallay",
+    "author": "Stéphane Gallay",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:40.842120+00:00",
+    "original_sha1": "0dd8d261efb12ddb55d3fb30b2db968f54109301",
+    "original_sha256": "ae2dc8b1800276686e888a9adf0efe27689ee803e419531ea6af4fc8fa97eaa2",
+    "original_size": [
+      5184,
+      3456
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Cat_on_floor_-_17503776749.jpg",
+    "page_id": 133960876,
+    "retrieved_utc": "2026-12-26T01:27:19.235782+00:00",
+    "sha256": "ef1d292920c15e32138d99280720cf79a61560f095df944fe876a0d2b5c1ce0c",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1172246050",
+    "source_timestamp": "2023-07-05T00:34:14Z",
+    "species": "cat",
+    "title": "Cat on floor - 17503776749.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Cat_on_floor_-_17503776749.jpg"
+  },
+  "gallery/cat/cat12.jpg": {
+    "attribution": "Tatatrebley",
+    "author": "Tatatrebley",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "caf6183bd4feef9d223f4233c1bdb6c8561ff522",
+    "original_sha256": "540221e16322dabd2d69262850e940a916c220522f7430a9d17a78b126c5fc6d",
+    "original_size": [
+      2048,
+      1536
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Chatbengalsnowlynx.jpg",
+    "page_id": 187046668,
+    "retrieved_utc": "2026-12-26T01:24:49.172463+00:00",
+    "sha256": "686be3da7983cd7adf35f3741d3c4b80f1401bb498303a5747f95f153cce6f13",
+    "size": [
+      1440,
+      1080
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1309646626",
+    "source_timestamp": "2026-03-25T21:25:28Z",
+    "species": "cat",
+    "title": "Chatbengalsnowlynx.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Chatbengalsnowlynx.jpg"
+  },
+  "gallery/cat/cat13.jpg": {
+    "attribution": "Sean McGrath from Saint John, NB, Canada",
+    "author": "Sean McGrath from Saint John, NB, Canada",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "a371bdca23bfb8b33a0aaece526386776ed9a80e",
+    "original_sha256": "de3b14202440d5defc55f808492cad326d58cdd399d84f6aad988b833d07173d",
+    "original_size": [
+      3872,
+      2592
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Bengal_cat%2C_12_weeks_old_%282308642374%29.jpg",
+    "page_id": 37613310,
+    "retrieved_utc": "2026-12-26T01:26:00.901855+00:00",
+    "sha256": "edd78a2c42a9e9a57251a98cd9d54bfc769d72ca3f67fc0a7329de2b870fc414",
+    "size": [
+      1440,
+      964
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1233946161",
+    "source_timestamp": "2015-01-01T07:01:11Z",
+    "species": "cat",
+    "title": "Bengal cat, 12 weeks old (2308642374).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Bengal_cat,_12_weeks_old_(2308642374).jpg"
+  },
+  "gallery/cat/cat14.jpg": {
+    "attribution": "chexov from Brussels, Belgium",
+    "author": "chexov from Brussels, Belgium",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "53e1a3c248dc0170a35ce8bcb60756a3cf16c461",
+    "original_sha256": "f464efd9db63c9470b12034df4ec16462312ae895cd728008b06fb7f30ee9c06",
+    "original_size": [
+      1280,
+      960
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Siamese_cat_sitting.jpg",
+    "page_id": 631290,
+    "retrieved_utc": "2026-12-26T01:25:15.250822+00:00",
+    "sha256": "0fcd96152d5e4b5b186e4a26ab6adf72e47db1cd716e7552f2e74a4afc0b4c01",
+    "size": [
+      1280,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1175874742",
+    "source_timestamp": "2006-03-13T05:45:19Z",
+    "species": "cat",
+    "title": "Siamese cat sitting.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Siamese_cat_sitting.jpg"
+  },
+  "gallery/cat/cat15.jpg": {
+    "attribution": "Martin Bahmann",
+    "author": "Martin Bahmann",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "4cf6fd57ddc21f6fac1ba22bbeb3be0625e30b5b",
+    "original_sha256": "6220dda3c320470c175e8d071f842fe4298ccbdff3f929e1f398be77dc47e9ef",
+    "original_size": [
+      1237,
+      1500
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Siam_chocolate_point.jpg",
+    "page_id": 7927040,
+    "retrieved_utc": "2026-12-26T01:25:40.292380+00:00",
+    "sha256": "a5b9a9312d80cf38b311dc74be849e4c5cf1b4c3a5cf92ec1309ebb39342a6c0",
+    "size": [
+      1188,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1228240304",
+    "source_timestamp": "2009-09-29T21:03:13Z",
+    "species": "cat",
+    "title": "Siam chocolate point.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Siam_chocolate_point.jpg"
+  },
+  "gallery/cat/cat16.jpg": {
+    "attribution": "sam.romilly",
+    "author": "sam.romilly",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "396db9514f216089eb6e374323f542e59d432735",
+    "original_sha256": "979b26076daac3a57eb977424d625b19a6fe805436ee6ccf224c9b4586557422",
+    "original_size": [
+      2500,
+      1875
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Salvador_%28358697071%29.jpg",
+    "page_id": 138901071,
+    "retrieved_utc": "2026-12-26T01:26:03.745805+00:00",
+    "sha256": "9ed4d452472e51a05932e6f980b980ceb5ba25600c957526ebde124d0a2c68aa",
+    "size": [
+      1440,
+      1080
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1310248158",
+    "source_timestamp": "2023-10-14T16:58:40Z",
+    "species": "cat",
+    "title": "Salvador (358697071).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Salvador_(358697071).jpg"
+  },
+  "gallery/cat/cat17.jpg": {
+    "attribution": "Catmoscow",
+    "author": "catmoscow",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "e3f3316914deea698f3204fd6b9413a6aaa90d6d",
+    "original_sha256": "fb0056beba8765c06aa926348bd916e013c2b338b61df411854d9b19ec11a563",
+    "original_size": [
+      1280,
+      960
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Russian_Blue_Cat.jpg",
+    "page_id": 4210851,
+    "retrieved_utc": "2026-12-26T01:25:51.974760+00:00",
+    "sha256": "e059690c7462d3f602b2e31b0218b927e046322f1da585cd1e294d6ba000d98f",
+    "size": [
+      1280,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1139812893",
+    "source_timestamp": "2008-06-13T12:57:40Z",
+    "species": "cat",
+    "title": "Russian Blue Cat.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Russian_Blue_Cat.jpg"
+  },
+  "gallery/cat/cat18.jpg": {
+    "attribution": "Jerry Pank from Dartford, United Kingdom",
+    "author": "Jerry Pank from Dartford, United Kingdom",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:42.256561+00:00",
+    "original_sha1": "6965e91499f3f459fb11fa2471b42fc936ac7ee9",
+    "original_sha256": "9f0fcde947431b2e0c84e744bce72cc63295932d07b9685f0a988954554b7f17",
+    "original_size": [
+      2816,
+      1880
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Jerry%2C_bird-watching.jpg",
+    "page_id": 7926901,
+    "retrieved_utc": "2026-12-26T01:27:29.708012+00:00",
+    "sha256": "25745bd21caeb6bac329ac31aeb7ae7a482845a5e8265c2a775f7c2987e8c7e2",
+    "size": [
+      1440,
+      961
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1184296111",
+    "source_timestamp": "2009-09-30T00:17:06Z",
+    "species": "cat",
+    "title": "Jerry, bird-watching.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Jerry,_bird-watching.jpg"
+  },
+  "gallery/cat/cat19.jpg": {
+    "attribution": "Lex Kravetski",
+    "author": "Lex Kravetski",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "01c74cc40ce25be5d47b01f5b9fdf796fe0a008d",
+    "original_sha256": "e863af29a336786afc571b089cf9af091310ebe0418716ff2d745cce300b5865",
+    "original_size": [
+      1871,
+      3000
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Cat_Portrait1.jpg",
+    "page_id": 126967114,
+    "retrieved_utc": "2026-12-26T01:24:54.754718+00:00",
+    "sha256": "b098f5cacb03859f965429fa64bbf34165c23e452cca742ab18c167ede3c4783",
+    "size": [
+      898,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1180044561",
+    "source_timestamp": "2022-12-24T16:58:08Z",
+    "species": "cat",
+    "title": "Cat Portrait1.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Cat_Portrait1.jpg"
+  },
+  "gallery/cat/cat20.jpg": {
+    "attribution": "Alex Brown from Cambridge, United Kingdom",
+    "author": "Alex Brown from Cambridge, United Kingdom",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "b0b8dbde89707c8d7e818f92f37710e4c0f8436e",
+    "original_sha256": "9072cf300eb61a5e37e0ccb741f991b16e2b9c21e2da523dd1d52cadb058675f",
+    "original_size": [
+      2247,
+      3370
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/%22Leo%22_by_alexbrn.jpg",
+    "page_id": 177022453,
+    "retrieved_utc": "2026-12-26T01:25:18.354199+00:00",
+    "sha256": "01d95c9146f0f09ced41e0438d828db95f49ef5d9226dfea93b302a51e5973ab",
+    "size": [
+      960,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1176336695",
+    "source_timestamp": "2025-10-19T20:15:38Z",
+    "species": "cat",
+    "title": "\"Leo\" by alexbrn.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%22Leo%22_by_alexbrn.jpg"
+  },
+  "gallery/cat/cat21.jpg": {
+    "attribution": "Benjamin Balázs from Hungary",
+    "author": "Benjamin Balázs from Hungary",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:26:34.914658+00:00",
+    "original_sha1": "c402d59aba3edaa0eebea67709f929a1c3a199bf",
+    "original_sha256": "4951a9911257dd3bfe2f2f4e1b887f4293ef7d27fb5dd53c3111724ff17b35ad",
+    "original_size": [
+      1590,
+      1051
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Alfred_the_Maine_Coon_half-asleep_%2812660123474%29.jpg",
+    "page_id": 124269195,
+    "retrieved_utc": "2026-12-26T01:28:12.933429+00:00",
+    "sha256": "931e786ebbd1e7db86c7ac6268f8c98142330a265397f7ca0751f0e2cc82670e",
+    "size": [
+      1440,
+      952
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=881105947",
+    "source_timestamp": "2022-10-16T19:06:09Z",
+    "species": "cat",
+    "title": "Alfred the Maine Coon half-asleep (12660123474).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Alfred_the_Maine_Coon_half-asleep_(12660123474).jpg"
+  },
+  "gallery/cat/cat22.jpg": {
+    "attribution": "Cobaltxstrike",
+    "author": "Cobaltxstrike",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "83ded65611f99a4bbaf07bba17117d67c45f5f45",
+    "original_sha256": "8dda60a907092a4c7c47bdc55adbb22dcd53e15d27e726ab746923f2ee66e83d",
+    "original_size": [
+      4608,
+      3072
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Tortie_maine_coon_in_grass.jpg",
+    "page_id": 191320489,
+    "retrieved_utc": "2026-12-26T01:25:22.513610+00:00",
+    "sha256": "e104a53c6001270871905233be325b917ea883c6724b2c7cc10fc588458360c1",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1300375122",
+    "source_timestamp": "2026-05-05T23:10:30Z",
+    "species": "cat",
+    "title": "Tortie maine coon in grass.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Tortie_maine_coon_in_grass.jpg"
+  },
+  "gallery/cat/cat23.jpg": {
+    "attribution": "Pawelkula83",
+    "author": "Pawelkula83",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "metadata_utc": "2026-12-26T01:26:30.773610+00:00",
+    "original_sha1": "53c2636c992ba42ee91f3acfe896873828428afd",
+    "original_sha256": "7e2bf966c247c49c43b4c1d8f3715d944b2c69cccf8680b46ace37d33eb48efa",
+    "original_size": [
+      2048,
+      1536
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Maine_Coon_kitten.jpg",
+    "page_id": 15354393,
+    "retrieved_utc": "2026-12-26T01:28:00.182842+00:00",
+    "sha256": "a5d523178bc917e71ffbd9e5653bbfcb5ddbeeebbe2ad8574a4c409bd3a28fca",
+    "size": [
+      1440,
+      1080
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1241853867",
+    "source_timestamp": "2011-05-30T19:37:43Z",
+    "species": "cat",
+    "title": "Maine Coon kitten.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Maine_Coon_kitten.jpg"
+  },
+  "gallery/cat/cat24.jpg": {
+    "attribution": "gnuckx",
+    "author": "gnuckx",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:26:34.914658+00:00",
+    "original_sha1": "4b98a0c2bb40b2bcff122900dd7f83760f5d2aea",
+    "original_sha256": "fe3b355ec247776c6ab4914816286705d860f5a00099a7f1a6b7e3307a18b7c4",
+    "original_size": [
+      2976,
+      2280
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Italy-Taormina-Chimsky_-_Creative_Commons_by_gnuckx_%283208425060%29.jpg",
+    "page_id": 24541504,
+    "retrieved_utc": "2026-12-26T01:28:15.813570+00:00",
+    "sha256": "af80f3b4d2e8a1e3378c2e2bbe4fa7efc937c8f922bd6bc57e2fbf4d9ee33adc",
+    "size": [
+      1440,
+      1103
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1288768352",
+    "source_timestamp": "2013-02-08T21:45:39Z",
+    "species": "cat",
+    "title": "Italy-Taormina-Chimsky - Creative Commons by gnuckx (3208425060).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Italy-Taormina-Chimsky_-_Creative_Commons_by_gnuckx_(3208425060).jpg"
+  },
+  "gallery/cat/cat25.jpg": {
+    "attribution": "dom fellowes from UK",
+    "author": "dom fellowes from UK",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:26:34.914658+00:00",
+    "original_sha1": "3ccdfab10d0d3c05b82bc35ebc6faf4b21719407",
+    "original_sha256": "ae7b0ffef348cc9f36927d06eeb073bb2967883554fb8c87ecb1ec69dc8b71bf",
+    "original_size": [
+      3024,
+      3024
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Lizzie%2C_Maine_Coon%2C_2018_%2844326302621%29_%28cropped_2024%29.jpg",
+    "page_id": 149130310,
+    "retrieved_utc": "2026-12-26T01:28:17.422545+00:00",
+    "sha256": "eb6f5bc1aa7d5bad179413724af67d20568600d99f1c93593f0222e185f71080",
+    "size": [
+      1440,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1248829012",
+    "source_timestamp": "2024-06-06T14:22:48Z",
+    "species": "cat",
+    "title": "Lizzie, Maine Coon, 2018 (44326302621) (cropped 2024).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lizzie,_Maine_Coon,_2018_(44326302621)_(cropped_2024).jpg"
+  },
+  "gallery/cat/cat26.jpg": {
+    "attribution": "Nacho Pintos from Barcelona",
+    "author": "Nacho Pintos from Barcelona",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:26:34.914658+00:00",
+    "original_sha1": "9b82332c7017ea6ee64264a71d7756ca51f64a39",
+    "original_sha256": "a3dd5cb2823181525b5489f20782d919181a7880c185aa8742b2f114c3c89068",
+    "original_size": [
+      3776,
+      2520
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/6_months_%288549001637%29.jpg",
+    "page_id": 124269143,
+    "retrieved_utc": "2026-12-26T01:28:20.370884+00:00",
+    "sha256": "65cc6a01977e9bd0c5ad9608090cc7fbe2cf574250f78a6ad44fc86a8b5af2e1",
+    "size": [
+      1440,
+      961
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=943391605",
+    "source_timestamp": "2022-10-16T19:04:32Z",
+    "species": "cat",
+    "title": "6 months (8549001637).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:6_months_(8549001637).jpg"
+  },
+  "gallery/cat/cat27.jpg": {
+    "attribution": "Kumweni",
+    "author": "Kumweni",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:26:34.914658+00:00",
+    "original_sha1": "adcf4ee2dd453bbc5dd4fa3c00e15562b0d911ca",
+    "original_sha256": "11cac32403e0d94a0a1bedc0a482a691ba859be073b93010948f5dbac4cf4ef3",
+    "original_size": [
+      2379,
+      2378
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Apple_Picking_%2824650251018%29_%282017%3B_cropped_2023%29.jpg",
+    "page_id": 132192570,
+    "retrieved_utc": "2026-12-26T01:28:22.009854+00:00",
+    "sha256": "e4997b5112c21beaf093edc174691b25f897c1dc994ba99caebd5ba05411322e",
+    "size": [
+      1440,
+      1439
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1057322791",
+    "source_timestamp": "2023-05-22T04:49:16Z",
+    "species": "cat",
+    "title": "Apple Picking (24650251018) (2017; cropped 2023).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_Picking_(24650251018)_(2017;_cropped_2023).jpg"
+  },
+  "gallery/cat/cat28.jpg": {
+    "attribution": "Rory MacLeod from Perth, Australia",
+    "author": "Rory MacLeod from Perth, Australia",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:26:34.914658+00:00",
+    "original_sha1": "455d9798aa9a85414baef3384fb59a22a816c185",
+    "original_sha256": "164028fd7c26b75d6bc127c1f47e969a6b6f34dc1d875686d7b974f130a76d3d",
+    "original_size": [
+      5184,
+      3281
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Einstein_%287996196819%29.jpg",
+    "page_id": 124268990,
+    "retrieved_utc": "2026-12-26T01:28:23.905843+00:00",
+    "sha256": "19a16e526a96c422bfd1e2a1108155e5ce585172017945d536251269d24f9f04",
+    "size": [
+      1440,
+      911
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1225599361",
+    "source_timestamp": "2022-10-16T19:01:55Z",
+    "species": "cat",
+    "title": "Einstein (7996196819).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Einstein_(7996196819).jpg"
+  },
+  "gallery/cat/cat29.jpg": {
+    "attribution": "SphynxDude",
+    "author": "SphynxDude",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "e8732b9f02f061c92f2e01b38ab33090c1fde7d7",
+    "original_sha256": "d85b9fbd5017ec16868e28ca4c451f07b6ac89377ff5899c3910a57dd432dd2f",
+    "original_size": [
+      3024,
+      4032
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Luna_The_Whiskerless_Cat_laying_on_a_blanket_on_a_gaming_chairr.jpg",
+    "page_id": 200138872,
+    "retrieved_utc": "2026-12-26T01:25:00.142367+00:00",
+    "sha256": "d467a75c766dd9eb653b3ade73285e50de94f486c6c2e3465bb2ab8b722b9fa1",
+    "size": [
+      1080,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1298831570",
+    "source_timestamp": "2026-09-24T12:41:58Z",
+    "species": "cat",
+    "title": "Luna The Whiskerless Cat laying on a blanket on a gaming chairr.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Luna_The_Whiskerless_Cat_laying_on_a_blanket_on_a_gaming_chairr.jpg"
+  },
+  "gallery/cat/cat30.jpg": {
+    "attribution": "Doug Miller",
+    "author": "Doug Miller",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "584139176ff72043d00d1d7546773230ee22928f",
+    "original_sha256": "cc07baca13b5f48f26e8c58f163255d8702fe8548fa4b678689be016fdc2d67f",
+    "original_size": [
+      1690,
+      1168
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Russian_Blue_Cat_American_type.jpg",
+    "page_id": 56827313,
+    "retrieved_utc": "2026-12-26T01:25:28.486560+00:00",
+    "sha256": "2482b7f608475cf72046396c8b3de4ea01af4465c2dfb917be79057fe934b1e6",
+    "size": [
+      1440,
+      995
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1208364695",
+    "source_timestamp": "2017-03-05T12:38:16Z",
+    "species": "cat",
+    "title": "Russian Blue Cat American type.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Russian_Blue_Cat_American_type.jpg"
+  },
+  "gallery/dog/dog01.jpg": {
+    "attribution": "Sciencia58",
+    "author": "Sciencia58",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "f37eb2e4f03d573b41e9d75de9eb22cb5358d9cc",
+    "original_sha256": "b197c042e1a6e412ed8df4be9b177d2173de9e37a7a6378b9fddf50c599b374d",
+    "original_size": [
+      2080,
+      1784
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Chihuahua_female_dog.jpg",
+    "page_id": 133957218,
+    "retrieved_utc": "2026-12-26T01:25:07.763814+00:00",
+    "sha256": "93d94c5063f917aad650d3fb51ea546859900cb12c2eab3cf242295a8cb72c7a",
+    "size": [
+      1440,
+      1235
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=856200736",
+    "source_timestamp": "2023-07-04T21:22:34Z",
+    "species": "dog",
+    "title": "Chihuahua female dog.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Chihuahua_female_dog.jpg"
+  },
+  "gallery/dog/dog02.jpg": {
+    "attribution": "Historytoby",
+    "author": "Historytoby",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "e6310bafe68b8b358f85d8898a70250ccf4b48ac",
+    "original_sha256": "3414fdebfa4632b7456a807c510be46b3e07b8b887023c58f8ee1881635f919e",
+    "original_size": [
+      3024,
+      4032
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Chihuahua_2.jpg",
+    "page_id": 58535528,
+    "retrieved_utc": "2026-12-26T01:25:33.076756+00:00",
+    "sha256": "f24c0785bc4c15f56b15aea62420a02060919913bb1694751b92f65c5c8f0cf8",
+    "size": [
+      1080,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1123217598",
+    "source_timestamp": "2017-05-06T08:50:52Z",
+    "species": "dog",
+    "title": "Chihuahua 2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Chihuahua_2.jpg"
+  },
+  "gallery/dog/dog03.jpg": {
+    "attribution": "Sylvie burr",
+    "author": "Sylvie burr",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "742efe2ddf426c69a74b9c336e6624c3e6130c1b",
+    "original_sha256": "15404162502bd3ef8414965f526be0a9723c42350636f17a189907f8182d14a3",
+    "original_size": [
+      4215,
+      3573
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Caramel_%22Ne_me_parlez_plus_du_b%C3%A9b%C3%A9_%21_%22_%28%22Don%27t_speak_me_about_THE_baby_%21%22_%2828819275968%29.jpg",
+    "page_id": 112773209,
+    "retrieved_utc": "2026-12-26T01:26:38.733100+00:00",
+    "sha256": "ca79c205d9e3f41e94f9dbdb513b9bc51210700840838b5adf7fb2aa6175862d",
+    "size": [
+      1440,
+      1221
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1105088448",
+    "source_timestamp": "2021-11-24T12:48:29Z",
+    "species": "dog",
+    "title": "Caramel \"Ne me parlez plus du bébé ! \" (\"Don't speak me about THE baby !\" (28819275968).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Caramel_%22Ne_me_parlez_plus_du_b%C3%A9b%C3%A9_!_%22_(%22Don%27t_speak_me_about_THE_baby_!%22_(28819275968).jpg"
+  },
+  "gallery/dog/dog04.jpg": {
+    "attribution": "Jean G from United States",
+    "author": "Jean G from United States",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:40.842120+00:00",
+    "original_sha1": "d75e6b5a54b71eaacc6430ad0b68ae54b638ca4a",
+    "original_sha256": "9bd484160eb4a89e0f3724f6a9c8efc7607c8533a6d14c657aa9df7b36786d63",
+    "original_size": [
+      3267,
+      2865
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Buddy_the_Chihuahua_%285597083289%29.jpg",
+    "page_id": 43223651,
+    "retrieved_utc": "2026-12-26T01:28:40.948873+00:00",
+    "sha256": "5e2b7586b00e857bcd908cdb6614407293efdbd31ac817e8d11212fefd99cb86",
+    "size": [
+      1440,
+      1263
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1039553133",
+    "source_timestamp": "2015-09-14T14:52:20Z",
+    "species": "dog",
+    "title": "Buddy the Chihuahua (5597083289).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Buddy_the_Chihuahua_(5597083289).jpg"
+  },
+  "gallery/dog/dog05.jpg": {
+    "attribution": "Don DeBold",
+    "author": "Don DeBold",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:42.256561+00:00",
+    "original_sha1": "41d7ab65a69800f62d5dfc352e22f6f1fb466c6d",
+    "original_sha256": "d2bf9660ef10e9e4306809c914334f36c79d5b4b4bf66b2bd05ccce5405d468f",
+    "original_size": [
+      3824,
+      3059
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Chihuahua_Guard_Dog.jpg",
+    "page_id": 32778171,
+    "retrieved_utc": "2026-12-26T01:28:46.502908+00:00",
+    "sha256": "35173ab6e05f16de03027d2bf12e0cafd445175df8413deeaed674c2eac217f8",
+    "size": [
+      1440,
+      1152
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1184934595",
+    "source_timestamp": "2014-05-14T18:08:16Z",
+    "species": "dog",
+    "title": "Chihuahua Guard Dog.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Chihuahua_Guard_Dog.jpg"
+  },
+  "gallery/dog/dog06.jpg": {
+    "attribution": "Rennett Stowe from USA",
+    "author": "Rennett Stowe from USA",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:42.256561+00:00",
+    "original_sha1": "5e2d87abee9287281cea43164ca544db5213e649",
+    "original_sha256": "65a3a6de09067cfed5a9cae4eb834041c650c981ec55f393f59aea5cd6e2df2f",
+    "original_size": [
+      3888,
+      2592
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Blue-eyed_chihuahua_%284264652822%29.jpg",
+    "page_id": 26301634,
+    "retrieved_utc": "2026-12-26T01:28:52.574917+00:00",
+    "sha256": "830a9b53f311c15fc6d9cd4e6e01fead3ef2e84edce8afca8db413ecf6a5d470",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1161289041",
+    "source_timestamp": "2013-05-25T12:52:41Z",
+    "species": "dog",
+    "title": "Blue-eyed chihuahua (4264652822).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue-eyed_chihuahua_(4264652822).jpg"
+  },
+  "gallery/dog/dog07.jpg": {
+    "attribution": "Pegerner",
+    "author": "Pegerner",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "7e0d4f8bed81a01cdf104c0de2233caffdfb676b",
+    "original_sha256": "55112e59606376da5982d398eb5083ebfaf553335867da35cb025eedf03fbb14",
+    "original_size": [
+      2448,
+      3264
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/A_purebred_mature_7_years_old_pug_dog_sitting.jpg",
+    "page_id": 202328112,
+    "retrieved_utc": "2026-12-26T01:24:47.824268+00:00",
+    "sha256": "a1d56a986c7419fbd94020a2ca36358c853baf4910b25f2e5e43dfd8b8818f7b",
+    "size": [
+      1080,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1295587822",
+    "source_timestamp": "2026-10-27T13:04:56Z",
+    "species": "dog",
+    "title": "A purebred mature 7 years old pug dog sitting.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A_purebred_mature_7_years_old_pug_dog_sitting.jpg"
+  },
+  "gallery/dog/dog08.jpg": {
+    "attribution": "Ettore Balocchi",
+    "author": "Ettore Balocchi",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "fb724525d46b5979bd5990461a1861b6f1fee6dd",
+    "original_sha256": "97b162e0ebd9af47865fe06a002e4619465d4aea5c972b1eef44ff66c0916520",
+    "original_size": [
+      2093,
+      1571
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Dog-017_%2815849757046%29.jpg",
+    "page_id": 63964669,
+    "retrieved_utc": "2026-12-26T01:25:58.924947+00:00",
+    "sha256": "1079864522b7e9579b03573dcf1bff031f9f3eb34f15d3105d6475f9f9001783",
+    "size": [
+      1440,
+      1081
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1207884322",
+    "source_timestamp": "2017-11-09T20:12:07Z",
+    "species": "dog",
+    "title": "Dog-017 (15849757046).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Dog-017_(15849757046).jpg"
+  },
+  "gallery/dog/dog09.jpg": {
+    "attribution": "Stefano Puddu",
+    "author": "Stefano Puddu",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "379dade201dd5b92e6f35357c4303182623f5aa4",
+    "original_sha256": "e9cbe4472ca1476c27960edbca59a635213aee5bc5fbbd0fd066d7239654428e",
+    "original_size": [
+      4288,
+      2848
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Otto_il_carlino.jpg",
+    "page_id": 19419443,
+    "retrieved_utc": "2026-12-26T01:26:42.007555+00:00",
+    "sha256": "4369a8378cdbe03a3538eec61ca060b331fed2a7be4d748dc471835177eee999",
+    "size": [
+      1440,
+      956
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1157138211",
+    "source_timestamp": "2012-05-12T19:22:25Z",
+    "species": "dog",
+    "title": "Otto il carlino.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Otto_il_carlino.jpg"
+  },
+  "gallery/dog/dog10.jpg": {
+    "attribution": "Jerryacutedoggy",
+    "author": "Jerryacutedoggy",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "b5c625d90005f86c31aaec910741c7459d4b5c20",
+    "original_sha256": "ee82bf48e32a3d04017b08d18573bd5e9dd727f856929d6ea9516815f4021426",
+    "original_size": [
+      2226,
+      2687
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/4_year_old_Yorkshire_Terrier.jpg",
+    "page_id": 200182198,
+    "retrieved_utc": "2026-12-26T01:24:50.502363+00:00",
+    "sha256": "12681731dbed7d832f3a60ba01019238b3369d3567187ffd690c65a96f328cab",
+    "size": [
+      1193,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1297357824",
+    "source_timestamp": "2026-09-25T01:57:26Z",
+    "species": "dog",
+    "title": "4 year old Yorkshire Terrier.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:4_year_old_Yorkshire_Terrier.jpg"
+  },
+  "gallery/dog/dog11.jpg": {
+    "attribution": "Triple Tri",
+    "author": "Triple Tri",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "5886c901c7735ec4bee3ccc699ec1621dd828253",
+    "original_sha256": "94c2a80c37188f8b1844c620c6ca36cdcee0b0232cf13495a6a1ea7ac0eb4df7",
+    "original_size": [
+      1280,
+      853
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/A_yorkie.jpg",
+    "page_id": 31376349,
+    "retrieved_utc": "2026-12-26T01:26:23.336205+00:00",
+    "sha256": "1411b9a7e37798367d9584b442cc1a8d15c5f42b1909baae9d47526f7492c5a5",
+    "size": [
+      1280,
+      853
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1180088296",
+    "source_timestamp": "2014-02-28T09:44:44Z",
+    "species": "dog",
+    "title": "A yorkie.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A_yorkie.jpg"
+  },
+  "gallery/dog/dog12.jpg": {
+    "attribution": "Dmitry Kalinin",
+    "author": "Dmitry Kalinin",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:40.842120+00:00",
+    "original_sha1": "e4e3ed6f09d02df6d93c4fd4c0d7e6f798773cfe",
+    "original_sha256": "f5960d2624f2f800f14464f0975dc5fb9c16d793c42057dc09a3ac2d246323d6",
+    "original_size": [
+      3386,
+      2257
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Adult_Yorkie.jpg",
+    "page_id": 31382784,
+    "retrieved_utc": "2026-12-26T01:26:44.775594+00:00",
+    "sha256": "3b7069f4a66cd4e75b301726b88b085403e9e92c2c644950b072ae55c6dea18d",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1180100810",
+    "source_timestamp": "2014-02-28T17:55:05Z",
+    "species": "dog",
+    "title": "Adult Yorkie.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Adult_Yorkie.jpg"
+  },
+  "gallery/dog/dog13.jpg": {
+    "attribution": "M.Peinado from Alcalá de Henares, España",
+    "author": "M.Peinado from Alcalá de Henares, España",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:40.842120+00:00",
+    "original_sha1": "13ce78f23b2bcde9f36806f24951fd4b733bb788",
+    "original_sha256": "0a876d12538e92dd770495fd1e70081fca0fc6f739a1a7f11a56de615992e695",
+    "original_size": [
+      3000,
+      2000
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/009188_-_Perro_%2812075334494%29.jpg",
+    "page_id": 97915369,
+    "retrieved_utc": "2026-12-26T01:27:05.067565+00:00",
+    "sha256": "57d242f43cb9565e22fb06f8f96d0ed9c5d3345c4ad855bf8d872845bac50e5b",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=922041560",
+    "source_timestamp": "2020-12-21T15:44:27Z",
+    "species": "dog",
+    "title": "009188 - Perro (12075334494).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:009188_-_Perro_(12075334494).jpg"
+  },
+  "gallery/dog/dog14.jpg": {
+    "attribution": "Damon D'Amato",
+    "author": "Damon D'Amato",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "d179694ddef83b8a4f8d8aab4048fe0b4646d5af",
+    "original_sha256": "8f19c27588360f8e78e6dc58d2ef6a8ca0d67368eb9660af869069b2661ae156",
+    "original_size": [
+      1316,
+      1728
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Pembroke_Welsh_Corgi_frontal.jpg",
+    "page_id": 2990328,
+    "retrieved_utc": "2026-12-26T01:25:44.923945+00:00",
+    "sha256": "f9d2b5627bdec3de3b185ac8633931d43191aaa579dd7b56b121ad15ec7dfae4",
+    "size": [
+      1097,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1121074222",
+    "source_timestamp": "2007-10-29T12:43:17Z",
+    "species": "dog",
+    "title": "Pembroke Welsh Corgi frontal.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Pembroke_Welsh_Corgi_frontal.jpg"
+  },
+  "gallery/dog/dog15.jpg": {
+    "attribution": "Eric Chan",
+    "author": "Eric Chan",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:29:07.359064+00:00",
+    "original_sha1": "ba0c1b7e560f54a6e769ef2ee129763845ba56a7",
+    "original_sha256": "11e2d4c3ada678756407254a9518b6b404ba85497ac44b8ff5c864d18dc97d5c",
+    "original_size": [
+      3354,
+      2245
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Yorkieplay.jpg",
+    "page_id": 31377654,
+    "retrieved_utc": "2026-12-26T01:29:34.903320+00:00",
+    "sha256": "b55254d659ae81d59bcfb583b7cabe3c8a2ecfbfb5bb372219f32d8bbccf37ce",
+    "size": [
+      1440,
+      964
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1180090473",
+    "source_timestamp": "2014-02-28T11:30:19Z",
+    "species": "dog",
+    "title": "Yorkieplay.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Yorkieplay.jpg"
+  },
+  "gallery/dog/dog16.jpg": {
+    "attribution": "Capersfish",
+    "author": "Capersfish",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "4e3e85b76448fded3ab1eabe8e49b625bbe73476",
+    "original_sha256": "c8983fb9c83d1d41908e1e85e0b8ed3f96caa4724a788b6bd2dfc212e291efa9",
+    "original_size": [
+      1170,
+      872
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/2_year_old_male_corgi.jpg",
+    "page_id": 173734273,
+    "retrieved_utc": "2026-12-26T01:24:56.049254+00:00",
+    "sha256": "35d1562c9f8a7c0b20b0fdbaa6a803622420e814223f54f733ecc572c5c04bcf",
+    "size": [
+      1170,
+      872
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1203623060",
+    "source_timestamp": "2025-08-27T18:59:16Z",
+    "species": "dog",
+    "title": "2 year old male corgi.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:2_year_old_male_corgi.jpg"
+  },
+  "gallery/dog/dog17.jpg": {
+    "attribution": "RedRue",
+    "author": "RedRue",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "f870d2fd90938ed28bb030873ee51f13ff3cbb44",
+    "original_sha256": "8fe938cdc56ed632ba2563eb315c3c582bfbf3bd0b0bb9a29e8fe4020b20b7b7",
+    "original_size": [
+      2037,
+      1524
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Lucky_Corgi.jpg",
+    "page_id": 16158085,
+    "retrieved_utc": "2026-12-26T01:25:20.792335+00:00",
+    "sha256": "53ccc1adde24b717951013123924a3d16b0a8a884da8b9846312e8ca6d2381c7",
+    "size": [
+      1440,
+      1077
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1297014722",
+    "source_timestamp": "2011-08-20T02:59:58Z",
+    "species": "dog",
+    "title": "Lucky Corgi.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lucky_Corgi.jpg"
+  },
+  "gallery/dog/dog18.jpg": {
+    "attribution": "Randall R. Saxton",
+    "author": "Randall R. Saxton",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "53014ab21301fc945e7e553e65afdee8d5986fd2",
+    "original_sha256": "f377988b37ad75927924df421affc1481948c3884a5d4fd56e38729a5144119f",
+    "original_size": [
+      6000,
+      4000
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Arwen%2C_Corgi.jpg",
+    "page_id": 31385448,
+    "retrieved_utc": "2026-12-26T01:26:08.192636+00:00",
+    "sha256": "d0134d769500f8b4ed25f4cf96e67faa9af88d6b4c5b41974a798162f2eb3cb5",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1180106702",
+    "source_timestamp": "2014-02-28T21:25:37Z",
+    "species": "dog",
+    "title": "Arwen, Corgi.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Arwen,_Corgi.jpg"
+  },
+  "gallery/dog/dog19.jpg": {
+    "attribution": "Ariannatarchini99",
+    "author": "Ariannatarchini99",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "be67c9e4587c6c51a4ae863becba24770c3a064e",
+    "original_sha256": "241dc8883e442dfa182800eec357aacafaa0c062d840e6ec60c13d3667d7e529",
+    "original_size": [
+      1904,
+      2538
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/C.I.B.-J_SID_A_SLOTH_AS_FRIEND_aka_KENZO.jpg",
+    "page_id": 186364368,
+    "retrieved_utc": "2026-12-26T01:25:23.936585+00:00",
+    "sha256": "d152ed795fc75e43f3a3744807eacc05e813912d7d81901ecd2816c7a817f736",
+    "size": [
+      1080,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1302993546",
+    "source_timestamp": "2026-03-17T19:10:34Z",
+    "species": "dog",
+    "title": "C.I.B.-J SID A SLOTH AS FRIEND aka KENZO.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:C.I.B.-J_SID_A_SLOTH_AS_FRIEND_aka_KENZO.jpg"
+  },
+  "gallery/dog/dog20.jpg": {
+    "attribution": "Neil McIntosh from Cambridge, United Kingdom",
+    "author": "Neil McIntosh from Cambridge, United Kingdom",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "0e58da43bb0dd15d76aa01c96a5dc5e2ebb8e72e",
+    "original_sha256": "ccdad408459c814204213a2ebb494472319cf2adc85d3501b6cfa4b42b2531e8",
+    "original_size": [
+      1920,
+      2560
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Akeena_%28503170949%29.jpg",
+    "page_id": 67120451,
+    "retrieved_utc": "2026-12-26T01:25:47.840369+00:00",
+    "sha256": "cc9243170dcbf2c73d175447aed075f89dc1b3777b0b6d5d44da9396e987c820",
+    "size": [
+      1080,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1077425953",
+    "source_timestamp": "2020-04-05T22:00:39Z",
+    "species": "dog",
+    "title": "Akeena (503170949).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Akeena_(503170949).jpg"
+  },
+  "gallery/dog/dog21.jpg": {
+    "attribution": "localpups",
+    "author": "localpups",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "1053f2fd716c2005277d18b355c43ef919220e6a",
+    "original_sha256": "10f16c329b4e2b67053fcba93c7dfc8c2975078f97f8e552def20e59ceb0baff",
+    "original_size": [
+      3456,
+      5184
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/3218-siberian-husky-dog_%2819881570453%29.jpg",
+    "page_id": 70357631,
+    "retrieved_utc": "2026-12-26T01:26:32.762557+00:00",
+    "sha256": "a7f063e443aedc0378b7b4d3178aae629524cae355929790958e598865cff4f1",
+    "size": [
+      960,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1037222979",
+    "source_timestamp": "2018-06-29T21:59:52Z",
+    "species": "dog",
+    "title": "3218-siberian-husky-dog (19881570453).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:3218-siberian-husky-dog_(19881570453).jpg"
+  },
+  "gallery/dog/dog22.jpg": {
+    "attribution": "Lilly M",
+    "author": "Lilly M",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/",
+    "metadata_utc": "2026-12-26T01:29:02.894677+00:00",
+    "original_sha1": "90a0929ab13c25093108b00089097b6dab419bae",
+    "original_sha256": "0bb11dc7b3965f322aa18e7fc30fcd5d7f0a5f866d209b81bd557145f0d4d58d",
+    "original_size": [
+      2600,
+      1601
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Husky_0002.jpg",
+    "page_id": 1425701,
+    "retrieved_utc": "2026-12-26T01:29:27.804332+00:00",
+    "sha256": "88844ebcd40ebd5d5c26e11bb8e87321a5e3e7be02f50f37476ffd8df75969e9",
+    "size": [
+      1440,
+      887
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1305501019",
+    "source_timestamp": "2006-12-02T21:31:13Z",
+    "species": "dog",
+    "title": "Husky 0002.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Husky_0002.jpg"
+  },
+  "gallery/dog/dog23.jpg": {
+    "attribution": "Flickr user tanakawho . Photo uploaded to commons by user ltshears",
+    "author": "Flickr user tanakawho . Photo uploaded to commons by user ltshears",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "6b7a3c605a21005d62acdcc91e6601ff7f4a62aa",
+    "original_sha256": "c9fa440fce33731801cf4790223e04d8caa5e8fbb8ab706b90a497256369972a",
+    "original_size": [
+      800,
+      1067
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Samoyed_Image_001.jpg",
+    "page_id": 1746073,
+    "retrieved_utc": "2026-12-26T01:26:12.637107+00:00",
+    "sha256": "c634e4cd457b30c511eb362ae36cac24aad5e4562f4e1352cacaf2b9778928ee",
+    "size": [
+      800,
+      1067
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1304229122",
+    "source_timestamp": "2007-03-05T04:17:15Z",
+    "species": "dog",
+    "title": "Samoyed Image 001.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Samoyed_Image_001.jpg"
+  },
+  "gallery/dog/dog24.jpg": {
+    "attribution": "PeCeT_full",
+    "author": "PeCeT_full",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "f2341e454be6a7f38ffdaa919e3d70a7f01322b3",
+    "original_sha256": "d6845a0f25c1c0b56b794fa0eafb1f6abc52d453d7b18afdb1f8ef419f71d1eb",
+    "original_size": [
+      5472,
+      3648
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Samoyed_in_the_woods_%2854052050412%29.jpg",
+    "page_id": 153682671,
+    "retrieved_utc": "2026-12-26T01:25:27.062403+00:00",
+    "sha256": "644c642431dceb15bb9dad3a826c5e29fafec6f5f03bb431176a48db2a890d3a",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1139235238",
+    "source_timestamp": "2024-10-08T19:39:26Z",
+    "species": "dog",
+    "title": "Samoyed in the woods (54052050412).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Samoyed_in_the_woods_(54052050412).jpg"
+  },
+  "gallery/dog/dog25.jpg": {
+    "attribution": "Jasen Miller from St. Louis, North America",
+    "author": "Jasen Miller from St. Louis, North America",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:29:02.894677+00:00",
+    "original_sha1": "290d9f0a31f322bc4683dbc5dfc86562ba8be6ca",
+    "original_sha256": "08f96f79cf29bc852c81922da83241db3101c642244c9c4a2402356b5b2b160f",
+    "original_size": [
+      3872,
+      2592
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Blueeyes_2014-06-28_05-01.jpg",
+    "page_id": 33619313,
+    "retrieved_utc": "2026-12-26T01:29:29.161968+00:00",
+    "sha256": "3dea9eee8a4a6bce787531dc9d99eefee6bd26a38739f5d690b81765384e237d",
+    "size": [
+      1440,
+      964
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1037221068",
+    "source_timestamp": "2014-06-29T12:24:36Z",
+    "species": "dog",
+    "title": "Blueeyes 2014-06-28 05-01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Blueeyes_2014-06-28_05-01.jpg"
+  },
+  "gallery/dog/dog26.jpg": {
+    "attribution": "Maja Dumat",
+    "author": "Maja Dumat",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:40.842120+00:00",
+    "original_sha1": "49eeb7b89ed9db591b30224154ec1eac5f6979fd",
+    "original_sha256": "38e16286ab0ad8246992268324f9d917f54d9733fa9d1e8ee99190e6d83894ab",
+    "original_size": [
+      3233,
+      2166
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/1Shiba_Inu_Kazumi.jpg",
+    "page_id": 31427540,
+    "retrieved_utc": "2026-12-26T01:27:15.912906+00:00",
+    "sha256": "975a218dce991950217c6ce54106f49d43f72c85f7e445e947c913e1fb81d803",
+    "size": [
+      1440,
+      965
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1180202714",
+    "source_timestamp": "2014-03-03T15:45:12Z",
+    "species": "dog",
+    "title": "1Shiba Inu Kazumi.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:1Shiba_Inu_Kazumi.jpg"
+  },
+  "gallery/dog/dog27.jpg": {
+    "attribution": "Franco Vannini",
+    "author": "Franco Vannini",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "af8a1596ecd42d476731bd39c83a037541972970",
+    "original_sha256": "26113d058f509a7fec414e22ef23e953a9602fc7851dbd302c1997045a342b92",
+    "original_size": [
+      3840,
+      2560
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Amorosa_-_Flickr_-_Franco_Vannini.jpg",
+    "page_id": 92937833,
+    "retrieved_utc": "2026-12-26T01:25:42.244600+00:00",
+    "sha256": "a9b8df3d7fdbf2f3f4615677f90e170bdcda76eac33c6075d650a463d68bfa06",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=887849009",
+    "source_timestamp": "2020-08-07T00:48:34Z",
+    "species": "dog",
+    "title": "Amorosa - Flickr - Franco Vannini.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Amorosa_-_Flickr_-_Franco_Vannini.jpg"
+  },
+  "gallery/dog/dog28.jpg": {
+    "attribution": "Beatrice Milek",
+    "author": "Beatrice Milek",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "metadata_utc": "2026-12-26T01:29:25.453499+00:00",
+    "original_sha1": "56ce1d4ca4f2342447457d3d2b20bf7608a89c1f",
+    "original_sha256": "089ca521b2f0501c37bbb8fd8a384542c9eda41f85cef167216ffbffd539b135",
+    "original_size": [
+      1600,
+      1200
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Golden_Retriever_12weeks.JPG",
+    "page_id": 9548946,
+    "retrieved_utc": "2026-12-26T01:30:05.768720+00:00",
+    "sha256": "9d04518e4fb9e006d3102365325f4cda4f4178ff3c36e9036bd7ea7fdb417074",
+    "size": [
+      1440,
+      1080
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1127485663",
+    "source_timestamp": "2010-02-23T12:17:47Z",
+    "species": "dog",
+    "title": "Golden Retriever 12weeks.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_12weeks.JPG"
+  },
+  "gallery/dog/dog29.jpg": {
+    "attribution": "college.library",
+    "author": "college.library",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:29:01.090637+00:00",
+    "original_sha1": "974dc71b87f6402c48f868639c6495db523a41bd",
+    "original_sha256": "17f7358787644f5865ea9b47ae94469dd1ac043c2b0c84e4269857383d3da30d",
+    "original_size": [
+      2270,
+      3027
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Contemplative_Caleb_%2831753190055%29.jpg",
+    "page_id": 59051286,
+    "retrieved_utc": "2026-12-26T01:29:23.368005+00:00",
+    "sha256": "3cf280413a12bbed6936c6b8760addecfd832b06d08ef4e34e0da9a62224a6d3",
+    "size": [
+      1080,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1036791214",
+    "source_timestamp": "2017-05-18T20:59:43Z",
+    "species": "dog",
+    "title": "Contemplative Caleb (31753190055).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Contemplative_Caleb_(31753190055).jpg"
+  },
+  "gallery/dog/dog30.jpg": {
+    "attribution": "Virginia State Parks staff",
+    "author": "Virginia State Parks staff",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:29:01.090637+00:00",
+    "original_sha1": "2ba3c66e462baddbb58240a0de7e945507b16271",
+    "original_sha256": "251def0b3c5f5b6781a31e027186e747afb731d86f8e5960e68ef9868ad79c44",
+    "original_size": [
+      4288,
+      2848
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/FL_%286198561492%29.jpg",
+    "page_id": 29261825,
+    "retrieved_utc": "2026-12-26T01:29:25.181574+00:00",
+    "sha256": "1e64d6c190089d8986bc8cc14cde7718393ca51fbc277219043d496007b71c1e",
+    "size": [
+      1440,
+      956
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1173577635",
+    "source_timestamp": "2013-10-29T01:00:49Z",
+    "species": "dog",
+    "title": "FL (6198561492).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:FL_(6198561492).jpg"
+  },
+  "queries/cat.jpg": {
+    "attribution": "Cgomez766",
+    "author": "Cgomez766",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "ff7a474ba4ed70f32a7a394c2b3352c9aa164639",
+    "original_sha256": "7260735751e9b2f682f49b0964be55dcce1f779b7a9c781fc6f17734fd88b4dc",
+    "original_size": [
+      1280,
+      1214
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Gato_Ragdoll_Breedingcat.jpg",
+    "page_id": 148652591,
+    "retrieved_utc": "2026-12-26T01:24:43.598371+00:00",
+    "sha256": "38d0a85aee19ec41f1640c73953d1a24d0753f70033046d23d2682255467686f",
+    "size": [
+      1280,
+      1214
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1268254712",
+    "source_timestamp": "2024-05-23T16:20:24Z",
+    "species": "cat",
+    "title": "Gato Ragdoll Breedingcat.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Gato_Ragdoll_Breedingcat.jpg"
+  },
+  "queries/cat_2.jpg": {
+    "attribution": "Eepiphany",
+    "author": "Eepiphany",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:37.643784+00:00",
+    "original_sha1": "70505a5ee156995b02f3447788a7e28e4a5a09bd",
+    "original_sha256": "b02e31968b5ba6e943151eed7ef32ddb2b2d4912e10ae80a97686ee49939a1d8",
+    "original_size": [
+      1080,
+      1074
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Maine_coon_ung_hane_svart_smoke.jpg",
+    "page_id": 200109802,
+    "retrieved_utc": "2026-12-26T01:24:57.413931+00:00",
+    "sha256": "71a3c56da1f83344663e3657bb2f52975337c2d7d5916e8fab744e78387362d0",
+    "size": [
+      1080,
+      1074
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1323436307",
+    "source_timestamp": "2026-09-24T02:41:05Z",
+    "species": "cat",
+    "title": "Maine coon ung hane svart smoke.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Maine_coon_ung_hane_svart_smoke.jpg"
+  },
+  "queries/dog.jpg": {
+    "attribution": "Dirk Vorderstraße",
+    "author": "Dirk Vorderstraße",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "metadata_utc": "2026-12-26T01:29:01.090637+00:00",
+    "original_sha1": "241f5a195232f7e7f42183e869241df89171330a",
+    "original_sha256": "ce3f2a42091066597a76efd2de2ab5c8d224488a6bee8e67983d27d95125abcf",
+    "original_size": [
+      1500,
+      1000
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Golden_retriever_ruede_studio.jpg",
+    "page_id": 20174272,
+    "retrieved_utc": "2026-12-26T01:29:20.354545+00:00",
+    "sha256": "eeeb3d132d0be1c00db1b3f794363c3040464a4fb82273d2d2b351db17b4f1a9",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1127854898",
+    "source_timestamp": "2012-07-07T17:03:21Z",
+    "species": "dog",
+    "title": "Golden retriever ruede studio.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Golden_retriever_ruede_studio.jpg"
+  },
+  "queries/dog_2.jpg": {
+    "attribution": "JensSch",
+    "author": "JensSch",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "metadata_utc": "2026-12-26T01:29:02.894677+00:00",
+    "original_sha1": "ebf5082686d9a30bfd78363c150ca4a72a9ea787",
+    "original_sha256": "89483b39e736a94989ea95d5c15c17b964924bb628bfbfa8e4773e9b55ef5fbb",
+    "original_size": [
+      1200,
+      900
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Alisch_001.jpg",
+    "page_id": 10059911,
+    "retrieved_utc": "2026-12-26T01:29:26.482756+00:00",
+    "sha256": "eabe34544c2caeff0c1357d7f8995b0a1fbc36c8b58cee815bb64cd8654679d8",
+    "size": [
+      1200,
+      900
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1046040012",
+    "source_timestamp": "2010-04-19T13:25:32Z",
+    "species": "dog",
+    "title": "Alisch 001.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Alisch_001.jpg"
+  },
+  "test/cat01.jpg": {
+    "attribution": "Steve Jurvetson",
+    "author": "Steve Jurvetson",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:26:29.319765+00:00",
+    "original_sha1": "41d1e3d6752fddb407d58bb769583c9a6334911c",
+    "original_sha256": "707baf9394f9aa87b1f80a58314ef8f6c6b8953596977ee8a5e8f109f53a87f5",
+    "original_size": [
+      2589,
+      2096
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Mutants_are_Cute%21_%287100099155%29.jpg",
+    "page_id": 46547510,
+    "retrieved_utc": "2026-12-26T01:27:58.662586+00:00",
+    "sha256": "2fb2a9c998182364e158a82a273839f60cbac5fa5ef0095b889b6bbe6d36b78d",
+    "size": [
+      1440,
+      1166
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1317468122",
+    "source_timestamp": "2016-01-23T04:21:55Z",
+    "species": "cat",
+    "title": "Mutants are Cute! (7100099155).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mutants_are_Cute!_(7100099155).jpg"
+  },
+  "test/cat02.jpg": {
+    "attribution": "Andy Burgess",
+    "author": "Andy Burgess",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:29:11.843490+00:00",
+    "original_sha1": "3d78cfb4edb41af7d7e208258fc7df2ed8737f65",
+    "original_sha256": "945a5ded243941534dfa1314d6b26a663a65f8acb93ec4e189c2b408b569dbb2",
+    "original_size": [
+      1600,
+      954
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Ragdoll_%284200198725%29.jpg",
+    "page_id": 105219619,
+    "retrieved_utc": "2026-12-26T01:29:41.324221+00:00",
+    "sha256": "d6b68928663caf3bfa0107404d3e0f29617e8d227bee136368144a79aa7133dd",
+    "size": [
+      1440,
+      859
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=914210533",
+    "source_timestamp": "2021-05-12T18:42:01Z",
+    "species": "cat",
+    "title": "Ragdoll (4200198725).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ragdoll_(4200198725).jpg"
+  },
+  "test/cat03.jpg": {
+    "attribution": "Fernando Ruiz Altamirano from San Pedro de la Paz, Chile",
+    "author": "Fernando Ruiz Altamirano from San Pedro de la Paz, Chile",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:26:45.648671+00:00",
+    "original_sha1": "c24ec9c5c198ee5a64b9e14300d657e388cf9463",
+    "original_sha256": "aaefeebe8de3761c7cdbbe35553d7ed712f6421366899aab416e62ee97b6715c",
+    "original_size": [
+      2312,
+      1408
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Ferruiz_-_Gatito_Persa_%28by%29.jpg",
+    "page_id": 3436567,
+    "retrieved_utc": "2026-12-26T01:28:32.831276+00:00",
+    "sha256": "1889d3c6f552b0780dbf2b0fe7a3850669c53cc089221a8a97c26849a20d1fc1",
+    "size": [
+      1440,
+      877
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=946215106",
+    "source_timestamp": "2008-01-22T12:33:44Z",
+    "species": "cat",
+    "title": "Ferruiz - Gatito Persa (by).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ferruiz_-_Gatito_Persa_(by).jpg"
+  },
+  "test/cat04.jpg": {
+    "attribution": "Volkan_83",
+    "author": "Volkan_83",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:26:45.648671+00:00",
+    "original_sha1": "db3d0fbd65506bd9d39e9f5062af8096c395e3cf",
+    "original_sha256": "ad0620c2ca8c393d1e126ade593faa11e579ff40943aa443f33ebcaa2ff1d58d",
+    "original_size": [
+      2592,
+      3872
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Persian_Chinchilla_Black_shaded_kitten_%286823768123%29.jpg",
+    "page_id": 138898555,
+    "retrieved_utc": "2026-12-26T01:28:34.316561+00:00",
+    "sha256": "57783039790d33bce85cce2ac242f9f82e4d9d0e0e25800c91b699047edcafb6",
+    "size": [
+      964,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=884980813",
+    "source_timestamp": "2023-10-14T16:01:28Z",
+    "species": "cat",
+    "title": "Persian Chinchilla Black shaded kitten (6823768123).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Persian_Chinchilla_Black_shaded_kitten_(6823768123).jpg"
+  },
+  "test/cat05.jpg": {
+    "attribution": "Fiantantya235",
+    "author": "Fiantantya235",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata_utc": "2026-12-26T01:24:40.842120+00:00",
+    "original_sha1": "58f06e05692d431291fb12266273485b5392a087",
+    "original_sha256": "b097afe22a25286d6791b53319a812c41751d4406e23986efc2468bb69f324dd",
+    "original_size": [
+      3264,
+      2448
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Bengal_cat_sleeping.jpg",
+    "page_id": 201716579,
+    "retrieved_utc": "2026-12-26T01:27:03.573955+00:00",
+    "sha256": "707ce943082e4baa41cd08af861938cc231985a7db02cfe4781df82de20cc53d",
+    "size": [
+      1440,
+      1080
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1303752204",
+    "source_timestamp": "2026-10-14T03:21:42Z",
+    "species": "cat",
+    "title": "Bengal cat sleeping.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Bengal_cat_sleeping.jpg"
+  },
+  "test/cat06.jpg": {
+    "attribution": "Bravevesperia8",
+    "author": "Bravevesperia8",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata_utc": "2026-12-26T01:24:40.842120+00:00",
+    "original_sha1": "ba99e9ca1ed0a7383c087bbf7dfe6f12f7852168",
+    "original_sha256": "dd1cf2fcdefe1671073940d10734339745ea52a7d280702fb4ddce8afa5019c4",
+    "original_size": [
+      1811,
+      3024
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Cat_flehmen_response.jpg",
+    "page_id": 196422646,
+    "retrieved_utc": "2026-12-26T01:27:25.543792+00:00",
+    "sha256": "d0930e070e6da471c9bdd8c8e5d788279d633a3b3b29b357a71ed5b5430f6812",
+    "size": [
+      862,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1253615985",
+    "source_timestamp": "2026-07-29T07:00:15Z",
+    "species": "cat",
+    "title": "Cat flehmen response.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Cat_flehmen_response.jpg"
+  },
+  "test/cat07.jpg": {
+    "attribution": "Diego Torres Silvestre from Sao Paulo, Brazil",
+    "author": "Diego Torres Silvestre from Sao Paulo, Brazil",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:26:39.275938+00:00",
+    "original_sha1": "e70b2480134f9959977dd3b7ca9332b3bf50fccd",
+    "original_sha256": "98f507e26fe2110c5fbef407c2feb0989d2ce930059e4b496abd1c3401ac250b",
+    "original_size": [
+      1944,
+      2592
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Family%27s_new_member._%285713614696%29.jpg",
+    "page_id": 64683943,
+    "retrieved_utc": "2026-12-26T01:28:26.747679+00:00",
+    "sha256": "34d25d34da639de2f8080469d0345d712ed52a3d956688653d76e1554c25c6a0",
+    "size": [
+      1080,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1178229853",
+    "source_timestamp": "2017-12-08T19:03:29Z",
+    "species": "cat",
+    "title": "Family's new member. (5713614696).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Family%27s_new_member._(5713614696).jpg"
+  },
+  "test/cat08.jpg": {
+    "attribution": "Elma from Reykjavík",
+    "author": "Elma from Reykjavík",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "a49267f9a81984b0d9bae33ee8589e645d20b6b2",
+    "original_sha256": "3266cca5f2dcff86b44fc74ce31549ad2a8053983bf83c4255a1e18b5e6f224e",
+    "original_size": [
+      1332,
+      1610
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/CH._Eagel-Storm_Aratan_%282952346420%29.jpg",
+    "page_id": 35007822,
+    "retrieved_utc": "2026-12-26T01:25:46.268234+00:00",
+    "sha256": "ed8d90bbdc07b098dab718096bf233ae224421f1ad45da91a5a29aedb152e8e8",
+    "size": [
+      1191,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1197249685",
+    "source_timestamp": "2014-08-29T10:33:53Z",
+    "species": "cat",
+    "title": "CH. Eagel-Storm Aratan (2952346420).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:CH._Eagel-Storm_Aratan_(2952346420).jpg"
+  },
+  "test/cat09.jpg": {
+    "attribution": "Wikimaster97 and SecretMaster101",
+    "author": "Wikimaster97 and SecretMaster101",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "metadata_utc": "2026-12-26T01:26:34.914658+00:00",
+    "original_sha1": "51474500e3ac7d3d43abb4fcc914e66c319249c1",
+    "original_sha256": "2d23af4f915da8edc3fff8f8226356db132a542d12a8a2d89cbd31552d928a75",
+    "original_size": [
+      2560,
+      1920
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Maine_Coon_2.JPG",
+    "page_id": 4223163,
+    "retrieved_utc": "2026-12-26T01:28:18.795125+00:00",
+    "sha256": "9d17dc61d022b870156535d80f419be937c4a69d85146735b2fb0d5a5ca078ec",
+    "size": [
+      1440,
+      1080
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1227385440",
+    "source_timestamp": "2008-06-15T17:45:52Z",
+    "species": "cat",
+    "title": "Maine Coon 2.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Maine_Coon_2.JPG"
+  },
+  "test/cat10.jpg": {
+    "attribution": "John Brighenti from Rockville, MD, United States",
+    "author": "John Brighenti from Rockville, MD, United States",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:26:44.063396+00:00",
+    "original_sha1": "e49bd3d4a82202fa0c1dc105bc9ef0807ff81370",
+    "original_sha256": "2f8dd7fe29a91923e7e56537a4d1fc41b47e655dc2d43e7080c68e191b5d1e2f",
+    "original_size": [
+      2867,
+      2048
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Russian_Blue_cat_%2850744136351%29.jpg",
+    "page_id": 98813474,
+    "retrieved_utc": "2026-12-26T01:28:29.956878+00:00",
+    "sha256": "c3235b868b002dca49e6c04ec284cb72e8dec4a8405f9b732888548dcc13d1a1",
+    "size": [
+      1440,
+      1029
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1137841328",
+    "source_timestamp": "2021-01-13T05:52:10Z",
+    "species": "cat",
+    "title": "Russian Blue cat (50744136351).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Russian_Blue_cat_(50744136351).jpg"
+  },
+  "test/dog01.jpg": {
+    "attribution": "Stefygone5",
+    "author": "Stefygone5",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "b532be0c044a0d797a51257b82da75f2e6c7ca11",
+    "original_sha256": "4002b63a9fb036f54277cced10ac8f4ea9320ad0a09a1d5973007b7b0766ab58",
+    "original_size": [
+      896,
+      1200
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/1791588524950_chihuahua.jpg",
+    "page_id": 202421862,
+    "retrieved_utc": "2026-12-26T01:25:56.092702+00:00",
+    "sha256": "eef26db30b349b8f137e29b5707c868c10eac5b702b7cd1235a59d4c15bd8e52",
+    "size": [
+      896,
+      1200
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1294962638",
+    "source_timestamp": "2026-10-29T20:05:53Z",
+    "species": "dog",
+    "title": "1791588524950 chihuahua.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:1791588524950_chihuahua.jpg"
+  },
+  "test/dog02.jpg": {
+    "attribution": "Mathious Ier",
+    "author": "Mathious Ier",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "1238abb1464c6564ff6327b9365447326dcb288b",
+    "original_sha256": "86fad0698a330caedc5f2749494145c6bcf344d7b7d353a421f7750d838c7c58",
+    "original_size": [
+      3408,
+      1576
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Black_Chihuahua_LANA.jpg",
+    "page_id": 173159173,
+    "retrieved_utc": "2026-12-26T01:26:17.175771+00:00",
+    "sha256": "6588e656e2348a509b4f2253899c92274339c7de8c1daac9f57174a637deab59",
+    "size": [
+      1562,
+      722
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1087660669",
+    "source_timestamp": "2025-08-20T15:54:49Z",
+    "species": "dog",
+    "title": "Black Chihuahua LANA.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Black_Chihuahua_LANA.jpg"
+  },
+  "test/dog03.jpg": {
+    "attribution": "Vox Efx",
+    "author": "Vox Efx",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:29:07.359064+00:00",
+    "original_sha1": "727321b1e72c5e222cc56447dab6f50a425871a7",
+    "original_sha256": "5e4752875c81699aca26483f1fe1f42adaf96a4817fc20a82c31a493188bfdf1",
+    "original_size": [
+      3140,
+      2093
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Trixie_2.jpg",
+    "page_id": 31376574,
+    "retrieved_utc": "2026-12-26T01:29:36.633799+00:00",
+    "sha256": "d482c1d57e912737b7dc473547b897821992814c9799d7fa769fb3982c752e8e",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1180088456",
+    "source_timestamp": "2014-02-28T10:03:24Z",
+    "species": "dog",
+    "title": "Trixie 2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Trixie_2.jpg"
+  },
+  "test/dog04.jpg": {
+    "attribution": "inajeep from US",
+    "author": "inajeep from US",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:29:01.090637+00:00",
+    "original_sha1": "67a0a0187f691291ef81501dfc32aa1ff37cdc24",
+    "original_sha256": "8ae0b70255da65134ba069515c8ac57c33a97e73cb90fa1a7c632d661f911030",
+    "original_size": [
+      1920,
+      2560
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Golden_Retriever_close_up.jpg",
+    "page_id": 352173,
+    "retrieved_utc": "2026-12-26T01:29:21.861273+00:00",
+    "sha256": "2b29aa31b7c3326e4f1e9b37d02a41d5f9485930475c2d471e5eba3b9291cfea",
+    "size": [
+      1080,
+      1440
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1036791107",
+    "source_timestamp": "2006-03-14T09:15:52Z",
+    "species": "dog",
+    "title": "Golden Retriever close up.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_close_up.jpg"
+  },
+  "test/dog05.jpg": {
+    "attribution": "Ron Armstrong from Helena, MT, USA",
+    "author": "Ron Armstrong from Helena, MT, USA",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:39.301352+00:00",
+    "original_sha1": "80ec77e366587271455a3a5f5d6acdf589c89e9e",
+    "original_sha256": "a9dc8266a3cc78db33695c06c82286dbce47f5fb373d71b84db7acfb0d26034b",
+    "original_size": [
+      2048,
+      1371
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Pembroke_Welsh_Corgi_agility.jpg",
+    "page_id": 2031100,
+    "retrieved_utc": "2026-12-26T01:26:30.715700+00:00",
+    "sha256": "b206db88db08e9c5325bbaf258a4a7f7fe226860b1f4067607b7c70f692324d1",
+    "size": [
+      1440,
+      964
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1206565514",
+    "source_timestamp": "2007-04-30T12:54:23Z",
+    "species": "dog",
+    "title": "Pembroke Welsh Corgi agility.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Pembroke_Welsh_Corgi_agility.jpg"
+  },
+  "test/dog06.jpg": {
+    "attribution": "Opioła Jerzy (Poland)",
+    "author": "Opioła Jerzy (Poland)",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/",
+    "metadata_utc": "2026-12-26T01:24:40.842120+00:00",
+    "original_sha1": "29abaa7ac0465a3bd97079c6b23128823d64c386",
+    "original_sha256": "5c412cb659a043f9bc8d2295e29d8053fcb5de8fd5ed0a731422b351f24d01b2",
+    "original_size": [
+      2036,
+      1527
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Canis_lupus_a1.jpg",
+    "page_id": 750988,
+    "retrieved_utc": "2026-12-26T01:27:12.942884+00:00",
+    "sha256": "57db20a5cdaf1072744f23510816e9a443cd55339972a49260867af02b393f97",
+    "size": [
+      1440,
+      1080
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1112402292",
+    "source_timestamp": "2006-05-02T10:11:32Z",
+    "species": "dog",
+    "title": "Canis lupus a1.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Canis_lupus_a1.jpg"
+  },
+  "test/dog07.jpg": {
+    "attribution": "Lorie Shaull / Lorie Shaull",
+    "author": "Lorie Shaull / Lorie Shaull",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:42.256561+00:00",
+    "original_sha1": "cea3a9a62eac16b8fa303efbf49a73398710b207",
+    "original_sha256": "f632c5121e1e858c650e10c71ebc913efbf4e0e56441927185b85c49b08b2d61",
+    "original_size": [
+      5438,
+      3625
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/A_Siberian_husky_sled_dog_curled_up_in_the_snow_in_Long_Lake.jpg",
+    "page_id": 146193186,
+    "retrieved_utc": "2026-12-26T01:28:48.360255+00:00",
+    "sha256": "5eb02df2d0b7d760b95b5f749a17be4a39439c7d5ec3b20d02eb32d9c92e0606",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1139783280",
+    "source_timestamp": "2024-03-08T20:52:24Z",
+    "species": "dog",
+    "title": "A Siberian husky sled dog curled up in the snow in Long Lake.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A_Siberian_husky_sled_dog_curled_up_in_the_snow_in_Long_Lake.jpg"
+  },
+  "test/dog08.jpg": {
+    "attribution": "Nolasco Cárdenas",
+    "author": "Nolasco Cárdenas",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:24:42.256561+00:00",
+    "original_sha1": "1a7d7648f19c4319365413f63b3e8a1e01df20a5",
+    "original_sha256": "34c3d06a2fb3c952d8e80f6e077f86ab4ef8c006d2dba88e12ddcfd51470bf7a",
+    "original_size": [
+      1600,
+      1059
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Samoyed2.jpg",
+    "page_id": 22661765,
+    "retrieved_utc": "2026-12-26T01:28:50.950230+00:00",
+    "sha256": "c8217b0f0334f506da3b95f0750504d1068ea8e6680d4191370ecef1415c6bb8",
+    "size": [
+      1440,
+      953
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1264130905",
+    "source_timestamp": "2012-11-13T04:53:00Z",
+    "species": "dog",
+    "title": "Samoyed2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Samoyed2.jpg"
+  },
+  "test/dog09.jpg": {
+    "attribution": "daveynin",
+    "author": "daveynin",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "metadata_utc": "2026-12-26T01:29:05.642922+00:00",
+    "original_sha1": "e1e56d861990ac5f595d49fa9cb6f6bfd00885cd",
+    "original_sha256": "656ae3f1a5c8a0641cb4c5475a70df017469924824cb652d3b62d0e3e9895661",
+    "original_size": [
+      2592,
+      1728
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/JeVa_the_Shiba_Inu.jpg",
+    "page_id": 31410189,
+    "retrieved_utc": "2026-12-26T01:29:31.998305+00:00",
+    "sha256": "b64edc601466e95ffb47909d8f4664959a19134d5acd19cdd42588d3cb3e81c0",
+    "size": [
+      1440,
+      960
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1180170670",
+    "source_timestamp": "2014-03-02T14:24:05Z",
+    "species": "dog",
+    "title": "JeVa the Shiba Inu.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:JeVa_the_Shiba_Inu.jpg"
+  },
+  "test/dog10.jpg": {
+    "attribution": "MichaelMcPhee",
+    "author": "MichaelMcPhee",
+    "changes": "Orientation corrected, resized as needed, metadata removed, RGB JPEG re-encoded.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "metadata_utc": "2026-12-26T01:29:25.453499+00:00",
+    "original_sha1": "f22c6ccf2b5dfd393d6e049aac4fd6792a9721e3",
+    "original_sha256": "ba0d5ad474d1e05b0acb4c1110f6d404582b672493e105a510d4a4dff9076e2f",
+    "original_size": [
+      2048,
+      1536
+    ],
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Callie_the_golden_retriever_puppy.jpg",
+    "page_id": 7179352,
+    "retrieved_utc": "2026-12-26T01:30:07.082566+00:00",
+    "sha256": "d59ea82945900f4396dc580884cfde5813bd3c05e7f2c38c1fd875a07c1d9de9",
+    "size": [
+      1440,
+      1080
+    ],
+    "source_revision_url": "https://commons.wikimedia.org/w/index.php?oldid=1110929988",
+    "source_timestamp": "2009-07-01T19:57:50Z",
+    "species": "dog",
+    "title": "Callie the golden retriever puppy.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Callie_the_golden_retriever_puppy.jpg"
+  }
+}

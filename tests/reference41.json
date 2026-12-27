@@ -1,0 +1,722 @@
+{
+  "queries/cat.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat04.jpg",
+        0.737792
+      ],
+      [
+        "gallery/cat/cat02.jpg",
+        0.670182
+      ],
+      [
+        "gallery/cat/cat05.jpg",
+        0.669803
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat04.jpg",
+        0.974367
+      ],
+      [
+        "gallery/cat/cat06.jpg",
+        0.862409
+      ],
+      [
+        "gallery/cat/cat10.jpg",
+        0.859451
+      ]
+    ]
+  },
+  "queries/cat_2.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat22.jpg",
+        0.69116
+      ],
+      [
+        "gallery/cat/cat26.jpg",
+        0.674275
+      ],
+      [
+        "gallery/cat/cat06.jpg",
+        0.648376
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat16.jpg",
+        0.747105
+      ],
+      [
+        "gallery/cat/cat22.jpg",
+        0.708599
+      ],
+      [
+        "gallery/cat/cat29.jpg",
+        0.690538
+      ]
+    ]
+  },
+  "queries/dog.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog30.jpg",
+        0.618041
+      ],
+      [
+        "gallery/dog/dog29.jpg",
+        0.566893
+      ],
+      [
+        "gallery/dog/dog27.jpg",
+        0.533642
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog23.jpg",
+        0.867696
+      ],
+      [
+        "gallery/dog/dog05.jpg",
+        0.829197
+      ],
+      [
+        "gallery/dog/dog29.jpg",
+        0.804091
+      ]
+    ]
+  },
+  "queries/dog_2.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog25.jpg",
+        0.749175
+      ],
+      [
+        "gallery/dog/dog22.jpg",
+        0.673818
+      ],
+      [
+        "gallery/dog/dog20.jpg",
+        0.667936
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog25.jpg",
+        0.940617
+      ],
+      [
+        "gallery/dog/dog13.jpg",
+        0.882509
+      ],
+      [
+        "gallery/dog/dog15.jpg",
+        0.80641
+      ]
+    ]
+  },
+  "test/cat01.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat05.jpg",
+        0.605197
+      ],
+      [
+        "gallery/cat/cat04.jpg",
+        0.597078
+      ],
+      [
+        "gallery/cat/cat06.jpg",
+        0.593922
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat24.jpg",
+        0.902489
+      ],
+      [
+        "gallery/cat/cat08.jpg",
+        0.833986
+      ],
+      [
+        "gallery/cat/cat12.jpg",
+        0.829622
+      ]
+    ]
+  },
+  "test/cat02.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat03.jpg",
+        0.450348
+      ],
+      [
+        "gallery/cat/cat01.jpg",
+        0.410532
+      ],
+      [
+        "gallery/cat/cat05.jpg",
+        0.404515
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat28.jpg",
+        0.965025
+      ],
+      [
+        "gallery/cat/cat05.jpg",
+        0.940802
+      ],
+      [
+        "gallery/cat/cat16.jpg",
+        0.906662
+      ]
+    ]
+  },
+  "test/cat03.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat01.jpg",
+        0.503419
+      ],
+      [
+        "gallery/cat/cat07.jpg",
+        0.495867
+      ],
+      [
+        "gallery/cat/cat05.jpg",
+        0.493915
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat06.jpg",
+        0.701849
+      ],
+      [
+        "gallery/cat/cat09.jpg",
+        0.634593
+      ],
+      [
+        "gallery/cat/cat12.jpg",
+        0.562889
+      ]
+    ]
+  },
+  "test/cat04.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat09.jpg",
+        0.719308
+      ],
+      [
+        "gallery/cat/cat11.jpg",
+        0.60411
+      ],
+      [
+        "gallery/cat/cat10.jpg",
+        0.590865
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat03.jpg",
+        0.975513
+      ],
+      [
+        "gallery/cat/cat01.jpg",
+        0.954058
+      ],
+      [
+        "gallery/cat/cat05.jpg",
+        0.91486
+      ]
+    ]
+  },
+  "test/cat05.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat13.jpg",
+        0.494475
+      ],
+      [
+        "gallery/cat/cat28.jpg",
+        0.396947
+      ],
+      [
+        "gallery/cat/cat26.jpg",
+        0.385002
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat15.jpg",
+        0.950331
+      ],
+      [
+        "gallery/cat/cat03.jpg",
+        0.944992
+      ],
+      [
+        "gallery/cat/cat07.jpg",
+        0.929344
+      ]
+    ]
+  },
+  "test/cat06.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat18.jpg",
+        0.614131
+      ],
+      [
+        "gallery/cat/cat30.jpg",
+        0.56334
+      ],
+      [
+        "gallery/cat/cat06.jpg",
+        0.551429
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat05.jpg",
+        0.951499
+      ],
+      [
+        "gallery/cat/cat23.jpg",
+        0.92113
+      ],
+      [
+        "gallery/cat/cat04.jpg",
+        0.89212
+      ]
+    ]
+  },
+  "test/cat07.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat05.jpg",
+        0.488405
+      ],
+      [
+        "gallery/cat/cat06.jpg",
+        0.473845
+      ],
+      [
+        "gallery/cat/cat14.jpg",
+        0.442721
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat23.jpg",
+        0.909345
+      ],
+      [
+        "gallery/cat/cat29.jpg",
+        0.89855
+      ],
+      [
+        "gallery/cat/cat16.jpg",
+        0.88175
+      ]
+    ]
+  },
+  "test/cat08.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat25.jpg",
+        0.791084
+      ],
+      [
+        "gallery/cat/cat26.jpg",
+        0.69009
+      ],
+      [
+        "gallery/cat/cat24.jpg",
+        0.635912
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat30.jpg",
+        0.644695
+      ],
+      [
+        "gallery/cat/cat02.jpg",
+        0.641664
+      ],
+      [
+        "gallery/cat/cat09.jpg",
+        0.62358
+      ]
+    ]
+  },
+  "test/cat09.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat25.jpg",
+        0.859058
+      ],
+      [
+        "gallery/cat/cat28.jpg",
+        0.763781
+      ],
+      [
+        "gallery/cat/cat26.jpg",
+        0.68099
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat28.jpg",
+        0.944089
+      ],
+      [
+        "gallery/cat/cat27.jpg",
+        0.919072
+      ],
+      [
+        "gallery/cat/cat16.jpg",
+        0.905896
+      ]
+    ]
+  },
+  "test/cat10.jpg": {
+    "dinov2": [
+      [
+        "gallery/cat/cat30.jpg",
+        0.510784
+      ],
+      [
+        "gallery/cat/cat20.jpg",
+        0.406586
+      ],
+      [
+        "gallery/cat/cat21.jpg",
+        0.300782
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/cat/cat27.jpg",
+        0.848527
+      ],
+      [
+        "gallery/cat/cat29.jpg",
+        0.760548
+      ],
+      [
+        "gallery/cat/cat16.jpg",
+        0.731941
+      ]
+    ]
+  },
+  "test/dog01.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog06.jpg",
+        0.572666
+      ],
+      [
+        "gallery/dog/dog05.jpg",
+        0.443161
+      ],
+      [
+        "gallery/dog/dog02.jpg",
+        0.39708
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog17.jpg",
+        0.607458
+      ],
+      [
+        "gallery/dog/dog16.jpg",
+        0.444746
+      ],
+      [
+        "gallery/dog/dog07.jpg",
+        0.442722
+      ]
+    ]
+  },
+  "test/dog02.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog04.jpg",
+        0.554466
+      ],
+      [
+        "gallery/dog/dog02.jpg",
+        0.500217
+      ],
+      [
+        "gallery/dog/dog22.jpg",
+        0.386733
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog25.jpg",
+        0.944686
+      ],
+      [
+        "gallery/dog/dog11.jpg",
+        0.856789
+      ],
+      [
+        "gallery/dog/dog15.jpg",
+        0.856525
+      ]
+    ]
+  },
+  "test/dog03.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog15.jpg",
+        0.692571
+      ],
+      [
+        "gallery/dog/dog11.jpg",
+        0.65655
+      ],
+      [
+        "gallery/dog/dog13.jpg",
+        0.644038
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog23.jpg",
+        0.860281
+      ],
+      [
+        "gallery/dog/dog05.jpg",
+        0.822372
+      ],
+      [
+        "gallery/dog/dog29.jpg",
+        0.776066
+      ]
+    ]
+  },
+  "test/dog04.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog29.jpg",
+        0.729234
+      ],
+      [
+        "gallery/dog/dog27.jpg",
+        0.583959
+      ],
+      [
+        "gallery/dog/dog30.jpg",
+        0.575097
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog14.jpg",
+        0.745207
+      ],
+      [
+        "gallery/dog/dog20.jpg",
+        0.685689
+      ],
+      [
+        "gallery/dog/dog10.jpg",
+        0.661888
+      ]
+    ]
+  },
+  "test/dog05.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog14.jpg",
+        0.411369
+      ],
+      [
+        "gallery/dog/dog17.jpg",
+        0.318445
+      ],
+      [
+        "gallery/dog/dog26.jpg",
+        0.301141
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog01.jpg",
+        0.92876
+      ],
+      [
+        "gallery/dog/dog02.jpg",
+        0.845623
+      ],
+      [
+        "gallery/dog/dog28.jpg",
+        0.822193
+      ]
+    ]
+  },
+  "test/dog06.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog21.jpg",
+        0.759933
+      ],
+      [
+        "gallery/dog/dog25.jpg",
+        0.562953
+      ],
+      [
+        "gallery/dog/dog20.jpg",
+        0.539886
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog25.jpg",
+        0.902007
+      ],
+      [
+        "gallery/dog/dog15.jpg",
+        0.846894
+      ],
+      [
+        "gallery/dog/dog13.jpg",
+        0.830844
+      ]
+    ]
+  },
+  "test/dog07.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog21.jpg",
+        0.389609
+      ],
+      [
+        "gallery/dog/dog25.jpg",
+        0.319736
+      ],
+      [
+        "gallery/dog/dog24.jpg",
+        0.271295
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog11.jpg",
+        0.928827
+      ],
+      [
+        "gallery/dog/dog25.jpg",
+        0.885264
+      ],
+      [
+        "gallery/dog/dog15.jpg",
+        0.84449
+      ]
+    ]
+  },
+  "test/dog08.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog24.jpg",
+        0.698351
+      ],
+      [
+        "gallery/dog/dog23.jpg",
+        0.57413
+      ],
+      [
+        "gallery/dog/dog21.jpg",
+        0.352553
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog17.jpg",
+        0.627654
+      ],
+      [
+        "gallery/dog/dog19.jpg",
+        0.564097
+      ],
+      [
+        "gallery/dog/dog29.jpg",
+        0.546451
+      ]
+    ]
+  },
+  "test/dog09.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog02.jpg",
+        0.494208
+      ],
+      [
+        "gallery/dog/dog04.jpg",
+        0.470431
+      ],
+      [
+        "gallery/dog/dog21.jpg",
+        0.402955
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog21.jpg",
+        0.81016
+      ],
+      [
+        "gallery/dog/dog13.jpg",
+        0.781432
+      ],
+      [
+        "gallery/dog/dog25.jpg",
+        0.768621
+      ]
+    ]
+  },
+  "test/dog10.jpg": {
+    "dinov2": [
+      [
+        "gallery/dog/dog28.jpg",
+        0.729938
+      ],
+      [
+        "gallery/dog/dog29.jpg",
+        0.63854
+      ],
+      [
+        "gallery/dog/dog30.jpg",
+        0.507172
+      ]
+    ],
+    "hsv": [
+      [
+        "gallery/dog/dog17.jpg",
+        0.784115
+      ],
+      [
+        "gallery/dog/dog02.jpg",
+        0.703477
+      ],
+      [
+        "gallery/dog/dog21.jpg",
+        0.680035
+      ]
+    ]
+  }
+}

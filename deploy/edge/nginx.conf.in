@@ -1,0 +1,112 @@
+# Dedicated nginx process, direct TLS, no CDN or upstream authentication.
+worker_processes 1;
+daemon off;
+pid {{RUNDIR}}/edge.pid;
+error_log /dev/null crit;
+events { worker_connections 256; }
+http {
+    access_log off;
+    server_tokens off;
+    client_header_timeout 8s;
+    client_body_timeout 15s;
+    send_timeout 20s;
+    keepalive_timeout 10s;
+    keepalive_requests 64;
+    reset_timedout_connection on;
+    client_body_temp_path {{RUNDIR}}/body;
+    proxy_temp_path {{RUNDIR}}/proxy;
+    fastcgi_temp_path {{RUNDIR}}/fastcgi;
+    uwsgi_temp_path {{RUNDIR}}/uwsgi;
+    scgi_temp_path {{RUNDIR}}/scgi;
+
+    map "$request_method:$request_uri" $route {
+        default deny;
+        ~^GET:/(owner|desk|audit|app\.js|style\.css|role\.js|studio\.js|studio\.css|owner\.js|transparency\.js|transparency\.css|desk\.js|base\.css|ledger\.js|budget\.css|budget\.js)?$ page;
+        ~^GET:/(framing\.js|bookmark\.js|mail48\.js|mail48\.css|card48\.js|office48\.js|office48\.css|photo/(cat|dog)(0[1-9]|[12][0-9]|30)\.jpg)$ page;
+        ~^POST:/(room|renew|close|alive|begin|action|view|report|issue|check|revoke|stop|desk|trail|save|approve|withdraw|pals)$ api;
+    }
+    map $route $expected_origin {
+        api "https://{{AUTHORITY}}";
+        default $http_origin;
+    }
+    map $route $expected_type {
+        api application/json;
+        default "";
+    }
+    map $route $api_ip { api $binary_remote_addr; default ""; }
+    map $request_uri $room_ip { /room $binary_remote_addr; default ""; }
+    map $request_uri $creation { /room "new"; default ""; }
+    map $request_uri $action_ip { /action $binary_remote_addr; default ""; }
+    limit_req_zone $room_ip zone=rooms:1m rate=6r/m;
+    limit_req_zone $creation zone=overall:1m rate=18r/m;
+    limit_req_zone $api_ip zone=api:1m rate=10r/s;
+    limit_conn_zone $binary_remote_addr zone=address:1m;
+    limit_conn_zone $action_ip zone=actions:1m;
+    limit_conn_zone $server_name zone=total:1m;
+    limit_req_status 429;
+    limit_conn_status 429;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers 'ECDHE+AESGCM:ECDHE+CHACHA20';
+    ssl_session_tickets off;
+
+    add_header Strict-Transport-Security "max-age=300" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header X-Frame-Options DENY always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header Cache-Control "no-store" always;
+
+    server {
+        listen {{BIND}} ssl default_server;
+        ssl_reject_handshake on;
+        return 403;
+    }
+    server {
+        listen {{BIND}} ssl;
+        server_name {{HOST}};
+        ssl_certificate {{CERT}};
+        ssl_certificate_key {{KEY}};
+        proxy_hide_header Cache-Control;
+        proxy_hide_header Referrer-Policy;
+        proxy_hide_header X-Content-Type-Options;
+
+        # Validate browser-facing fields before switching to the private HTTP origin.
+        if ($http_host != "{{AUTHORITY}}") { return 403; }
+        if ($route = deny) { return 404; }
+        if ($http_origin != $expected_origin) { return 403; }
+        if ($http_content_type != $expected_type) { return 415; }
+        if ($http_transfer_encoding != "") { return 400; }
+        if ($http_content_encoding != "") { return 415; }
+
+        limit_req zone=rooms burst=5 nodelay;
+        limit_req zone=overall burst=7 nodelay;
+        limit_req zone=api burst=28 nodelay;
+        limit_conn address 14;
+        limit_conn actions 5;
+        limit_conn total 18;
+
+        # Only forward application headers. Never trust client-supplied forwarding chains.
+        proxy_http_version 1.1;
+        proxy_pass_request_headers off;
+        proxy_set_header Host "127.0.0.1:{{PORT}}";
+        proxy_set_header Origin "http://127.0.0.1:{{PORT}}";
+        proxy_set_header Connection close;
+        proxy_set_header Content-Type $expected_type;
+        proxy_set_header X-Room $http_x_room;
+        proxy_set_header X-Session $http_x_session;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_max_temp_file_size 0;
+        proxy_next_upstream off;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 45s;
+        proxy_send_timeout 20s;
+
+        client_max_body_size 4096;
+        location = /action {
+            client_max_body_size 20975616;
+            proxy_pass http://127.0.0.1:{{PORT}};
+        }
+        location / { proxy_pass http://127.0.0.1:{{PORT}}; }
+    }
+}

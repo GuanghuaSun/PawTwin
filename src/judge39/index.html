@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title data-zh="PawTwin · 评委体验">PawTwin · Judge preview</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="32" aria-hidden="true" fill="currentColor">
+      <ellipse cx="6" cy="14" rx="4" ry="5.6" transform="rotate(-30 6 14)"/>
+      <ellipse cx="13" cy="7" rx="4" ry="5.6"/><ellipse cx="23" cy="7" rx="4" ry="5.6"/>
+      <ellipse cx="30" cy="14" rx="4" ry="5.6" transform="rotate(30 30 14)"/>
+      <path d="M8 23Q18 5 28 23C39 39 23 31 18 31S-3 39 8 23"/>
+    </svg>
+    PawTwin
+  </div>
+  <div class="tools">
+    <span class="mode" data-zh="模拟演练 · 扣款 RM 0">Simulation · RM 0 charged</span>
+    <button type="button" id="language" lang="zh-CN">中文</button>
+  </div>
+</header>
+<main class="wrap">
+  <p id="message" role="status" hidden></p>
+  <section id="intro" aria-labelledby="title">
+    <div class="hero">
+      <div>
+        <p class="kicker" data-zh="PawTwin · 纪念工坊与宠物笔友">PawTwin Studio · Pen Pals</p>
+        <h1 id="title"><span data-zh="找到它的分身，">Find a twin.</span><br><em data-zh="收一封回信。">Meet a pen pal.</em></h1>
+        <p class="lead" data-zh="用 AI 寻找相似的猫狗，把相遇做成一份纪念。没有宠物也可以直接写信。试着支持一只小伙伴，看看救助站怎样用好每一笔钱。">Match a pet with AI and keep a little piece of the moment. No pet? Pick a pen pal and exchange letters. Follow a simulated gift all the way to a shelter update.</p>
+        <button class="primary" id="start"><span data-zh="创建临时体验空间">Start a private demo</span><span aria-hidden="true">→</span></button>
+        <p class="meta" data-zh="服务器在内存中处理照片副本，也可直接用示例。模拟记录 30 分钟到期，可提前清除。全程无扣款。">The server processes a photo copy in memory. Use a sample if you prefer. Demo records expire after 30 minutes. Delete sooner at any time. No charge.</p>
+      </div>
+      <div id="showcase" hidden>
+        <div class="mount"><!-- sample-prints --></div>
+        <div id="editions" role="group" aria-label="PawTwin Studio">
+          <button data-zh="明信片" aria-pressed="true">Postcard</button>
+          <button data-zh="纪念海报" aria-pressed="false">Poster</button>
+          <button data-zh="手机壁纸" aria-pressed="false">Wallpaper</button>
+        </div>
+        <details><summary data-zh="示例照片与许可">Sample photo credits</summary>
+          <p data-zh="真实照片，已调整尺寸并拼版。昵称为演示用名。">Real photos, resized and composed. Pet names are illustrative.</p><ul><!-- sample-credits --></ul></details>
+      </div>
+      <svg class="print" aria-hidden="true" viewBox="0 0 480 330" fill="none">
+        <defs>
+          <clipPath id="left"><rect x="35" y="45" width="184" height="204" rx="6"/></clipPath>
+          <clipPath id="right"><rect x="226" y="45" width="184" height="204" rx="6"/></clipPath>
+        </defs>
+        <g transform="rotate(6 229 156)">
+          <rect x="43" y="25" width="405" height="267" rx="10" fill="#f8be69"/>
+          <rect x="51" y="33" width="389" height="251" rx="6" stroke="#704729" stroke-dasharray="4 6"/>
+        </g>
+        <g transform="rotate(-5 225 160)">
+          <rect x="22" y="35" width="405" height="267" rx="8" fill="#153e3426"/>
+          <rect x="20" y="28" width="405" height="267" rx="8" fill="#fffdf7" stroke="#e6ddcb"/>
+          <g clip-path="url(#left)">
+            <path d="M35 45h184v204H35z" fill="#e0eada"/>
+            <circle cx="135" cy="147" r="80" fill="#b9d7bc"/>
+            <path d="M63 262Q58 205 99 190L164 190Q202 210 195 264" fill="#e07a45"/>
+            <path d="M72 147Q56 107 72 76Q82 70 116 103Q132 100 148 103Q179 75 187 79Q198 115 187 143Q201 193 137 207Q62 209 72 147" fill="#ed9453"/>
+            <path d="M77 117L77 92L94 109M167 110L182 93L184 117" fill="#953f26"/>
+            <path d="M125 101Q132 136 139 101M110 104Q116 128 121 103M142 102Q146 127 154 104" fill="#aa4f30"/>
+            <path d="M98 178Q114 167 131 152Q148 167 164 178L145 204Q136 218 117 252H92Q93 230 106 209" fill="#fff5d8"/>
+            <path d="M94 150Q101 142 109 150M151 150Q159 142 166 150M119 179Q128 185 131 175Q137 185 144 179M87 170L54 166M89 177L55 182M171 169L199 165M169 178L200 184" stroke="#273f37" stroke-width="3" stroke-linecap="round"/>
+            <path d="M122 167Q130 161 140 167L131 176Z" fill="#663627"/>
+          </g>
+          <g clip-path="url(#right)">
+            <path d="M226 45h184v204H226z" fill="#f8d8a5"/>
+            <circle cx="316" cy="152" r="80" fill="#eebc76"/>
+            <path d="M253 260Q264 180 315 188Q375 180 389 260" fill="#bd733e"/>
+            <path d="M258 149Q258 87 316 88Q376 86 375 158Q377 205 319 217Q251 200 258 149" fill="#f4b85f"/>
+            <path d="M304 90Q312 126 288 154Q262 170 292 202L296 263H341L346 201Q374 178 344 154Q317 130 329 89" fill="#fff5d8"/>
+            <path d="M282 97Q246 85 237 147Q247 192 266 159L273 121ZM352 97Q391 82 400 146Q396 179 372 162L364 119Z" fill="#8c482c"/>
+            <path d="M277 148Q283 139 292 147M340 147Q348 140 356 148" stroke="#273f37" stroke-width="4" stroke-linecap="round"/>
+            <path d="M303 184Q316 176 331 184Q333 203 316 204Q301 204 303 184" fill="#d56756"/>
+            <path d="M296 182Q309 189 317 175Q326 190 337 182" stroke="#273f37" stroke-width="3" stroke-linecap="round"/>
+            <path d="M303 164Q317 159 332 164Q332 174 317 178Q303 173 303 164" fill="#273f37"/>
+            <path d="M271 213Q319 233 366 212" stroke="#125a49" stroke-width="11"/>
+            <circle cx="319" cy="230" r="9" fill="#efb045" stroke="#91512a" stroke-width="2"/>
+          </g>
+          <path d="M39 272H143M300 272H409" stroke="#9cb1a2" stroke-dasharray="3 5"/>
+          <text x="222" y="278" font-family="Georgia,serif" font-size="18" font-style="italic" fill="#174537" text-anchor="middle">PawTwin Post</text>
+        </g>
+        <g transform="translate(408 63) rotate(13)">
+          <circle r="38" fill="#fff5de" stroke="#ac4827" stroke-width="3" stroke-dasharray="2 3"/>
+          <circle r="31" stroke="#ac4827" stroke-width="1.7"/>
+          <path d="M0 16Q-27-2-15-12Q-8-19 0-9Q8-19 15-12Q27-2 0 16" fill="#be542e"/>
+        </g>
+      </svg>
+    </div>
+    <ol class="route">
+      <li><b data-zh="看看哪里像">Find the resemblance</b><p data-zh="比较前三名，看看哪些画面区域影响了匹配。">Explore three matches and see which parts of the photo matter.</p></li>
+      <li><b data-zh="给它写封信">Send a note</b><p data-zh="带走免费作品，替自己或宠物收一封创作回信。">Create a free keepsake and get a fictional letter for you or your pet.</p></li>
+      <li><b data-zh="追踪模拟资助">Follow a gift</b><p data-zh="任选定向照护或共用粮食基金，从机构核实到复核公开。">Try individual care or the shared food fund. Staff prepare the records and a reviewer shares them.</p></li>
+    </ol>
+  </section>
+  <section id="room" aria-labelledby="roomTitle" hidden>
+    <div class="space">
+      <div>
+        <p class="kicker" data-zh="一个临时空间 · 两类账目">One private room · Two separate funds</p>
+        <h1 id="roomTitle" tabindex="-1" data-zh="依次体验三个角色">Try the three roles</h1>
+        <p data-zh="从 01 开始，每个角色都会打开新标签页。用浏览器的标签页列表回到这里。请勿刷新，刷新会失去管理权限。">Start with 01. Each role opens in a new tab. Use your browser’s tab list to return here. Keep this tab open without reloading it.</p>
+      </div>
+      <div class="clock"><span data-zh="距离自动清除">Auto-delete in</span><time id="timer" role="timer"></time></div>
+    </div>
+    <div class="roles">
+      <article>
+        <span class="ordinal">01</span><h2 data-zh="主人与笔友">Pet owner or friend</h2>
+        <p data-zh="用示例猫 Milo 找分身，选 Maple，做纪念品并写信。也可以直接选笔友。试一笔定向模拟资助，保留主人端。">Try the Milo sample, pick Maple and make a keepsake. Write a letter or choose a pen pal directly. Try a gift and leave the owner tab open.</p>
+        <button data-role="owner" class="primary"><span data-zh="打开主人端">Open owner view</span> ↗</button>
+      </article>
+      <article>
+        <span class="ordinal">02</span><h2 data-zh="机构填报员">Shelter staff</h2>
+        <p data-zh="给笔友的资助选「定向个案」，核实净额后登记口粮支出。共用粮食基金则用填报端的月报。">For a pen pal, open Pet cases, verify the net amount and log food. For the shared food fund, use the worksheet.</p>
+        <button data-case-role="desk" class="primary"><span data-zh="填报定向个案">Open pet cases</span> ↗</button>
+        <button data-role="desk"><span data-zh="打开填报端">Open worksheet</span> ↗</button>
+      </article>
+      <article>
+        <span class="ordinal">03</span><h2 data-zh="复核员">Reviewer</h2>
+        <p data-zh="核对定向个案草稿，批准后切回主人端刷新「救助进展」。共用基金请选下方的复核端。">Check the case draft. After approval, refresh Progress in the owner tab. For the shared fund, open the monthly review.</p>
+        <button data-case-role="audit" class="primary"><span data-zh="复核定向个案">Review pet cases</span> ↗</button>
+        <button data-role="audit"><span data-zh="打开复核端">Open review</span> ↗</button>
+      </article>
+    </div>
+    <section class="walkthrough">
+      <h2 data-zh="演练一笔定向资助">Try one gift for a pen pal</h2>
+      <p data-zh="自愿模拟，扣款和机构实收均为 RM 0。请在模拟第 90 天前操作。">Optional simulation. RM 0 charged or received. Try this before day 90 of the story.</p>
+      <ol>
+        <li><b data-zh="01 · 主人端">01 · Owner</b><span data-zh="选 RM 20，扣除假设费用 RM 1.60。">Choose RM 20 with an assumed RM 1.60 fee.</span></li>
+        <li><b data-zh="02 · 填报端">02 · Staff</b><span data-zh="核实 RM 18.40，输入 10.00 并登记口粮。">Verify RM 18.40. Enter 10.00 and select Log food.</span></li>
+        <li><b data-zh="03 · 复核端">03 · Reviewer</b><span data-zh="批准后回主人端，核对可用余额 RM 8.40。">Approve the draft. Check the RM 8.40 balance in the owner tab.</span></li>
+      </ol>
+    </section>
+    <details class="example">
+      <summary data-zh="另一个选项 · 共用粮食基金月报示例">Another option · Shared food fund worksheet</summary>
+      <h2 data-zh="仅供共用粮食基金月报 · 一笔 RM 20 确认">Shared food fund only · Practice figures for one RM 20 gift</h2>
+      <p data-zh="扣除 RM 1.60 假设费用。供餐记录单独填写，不能从金额推算。">Assumes RM 1.60 in fees. Feeding is entered separately and cannot be inferred from spending.</p>
+      <dl>
+        <div><dt data-zh="净额">Net amount</dt><dd>18.40</dd></div>
+        <div><dt data-zh="用款">Spending</dt><dd>12.00</dd></div>
+        <div><dt data-zh="结余">Balance</dt><dd>6.40</dd></div>
+        <div><dt data-zh="凭据代号">Reference</dt><dd>FUND-01</dd></div>
+        <div><dt data-zh="目标动物日">Target</dt><dd>20</dd></div>
+        <div><dt data-zh="供餐动物日">Animal-days fed</dt><dd>15</dd></div>
+        <div><dt data-zh="缺粮天数">Shortage days</dt><dd>1</dd></div>
+        <div><dt data-zh="日志代号">Log reference</dt><dd>LOG-01</dd></div>
+      </dl>
+    </details>
+    <div class="controls">
+      <p data-zh="服务重启后可换发入口。已保存账本保留至到期，原角色标签页和未保存的内容会失效。">After a restart, renew access here. The saved ledger lasts until expiry. Old role tabs and unsaved changes will be lost.</p>
+      <button id="renew" data-zh="换发三个入口">Renew access</button>
+      <button id="close" data-zh="结束并清除">End and delete</button>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to start the demo. 请启用 JavaScript。</noscript>
+</main>
+<footer class="wrap">
+  <b data-zh="真实扣款与到账均为 RM 0.00">Charged and received · RM 0.00</b>
+  <span data-zh="暖爪之家为虚构机构。供餐记录仅供演练。">Warm Paws is fictional. Feeding records are simulated.</span>
+</footer>
+</body>
+</html>
