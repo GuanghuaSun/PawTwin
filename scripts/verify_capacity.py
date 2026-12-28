@@ -41,7 +41,7 @@ def exercise():
             fund47.action(*place, "pledge", {"gross": choice["gross"]})
             order = view()["orders"][0]
             require(view()["held"] == 1840 and view()["available"] == i*1840, "Check hold")
-            fund47.action(*place, "verify", {"id": order["id"]})
+            fund47.action(*place, "verify", {"id": order["id"], "net": 1840})
         profile = view()
         count = len(profile["orders"])
         require(count == 2 and profile["net"] == 3680 and profile["remaining"] == 1320, "Review case cap")

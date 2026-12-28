@@ -12,14 +12,14 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from src import competition_flow, gallery27, pals47, rooms39, run39
+from src import competition_flow, gallery27, pals47, rooms39, run39, serve55
 
 
 class CaseTests(TestCase):
     def setUp(self):
         self.state = Path(self.enterContext(TemporaryDirectory())).resolve()
         self.now = 1800000000
-        self.enterContext(rooms39.routing())
+        self.enterContext(rooms39.routing(test_only=True))
         self.rooms = self.start()
         self.keys = self.rooms.create()
 
@@ -109,6 +109,118 @@ class CaseTests(TestCase):
         self.assertEqual(pal["letters"][0]["parent"], parent)
         self.assertIsNone(pal["due"])
 
+    def test_verification_rejects_legacy_or_inexact_net_without_consuming_revision(self):
+        self.meet()
+        owner = self.mutate("pledge", gross=2000)
+        before = self.query("desk")
+        ref = before["pals"][0]["fund"]["orders"][0]["id"]
+        request = dict(op="verify", pet="cat04", version=before["version"])
+        # Include the id-only protocol, a matching float, a gross entry and one-sen errors.
+        invalid = [{}, {"id": ref}, {"net": 1840}, {"id": ref, "amount": 1840},
+                   {"id": ref, "net": 1840, "extra": 0}, {"id": [], "net": 1840},
+                   {"id": "", "net": 1840}]
+        invalid.extend({"id": ref, "net": n} for n in
+                       (None, True, False, 1840.0, "1840", "18.40", [], {}, -1, 0, 1740, 1839, 1841, 2000))
+        for data in invalid:
+            with self.subTest(data=data):
+                with self.assertRaises(ValueError):
+                    self.query("desk", **request, data=data)
+                self.assertEqual(self.query("desk"), before)
+                self.assertEqual(self.query(), owner)
+        with self.assertRaises(ValueError):
+            self.mutate("void", "desk", id=ref, net=1840)
+        self.assertEqual(self.query("desk"), before)
+        data = {"id": ref, "net": 1840}
+        for role in ("owner", "audit"):
+            with self.assertRaises(PermissionError):
+                self.query(role, **request, data=data)
+        verified = self.query("desk", **request, data=data)
+        self.assertEqual(verified["version"], before["version"] + 1)
+        fund = verified["pals"][0]["fund"]
+        self.assertEqual((fund["held"], fund["net"], fund["available"]), (0, 1840, 1840))
+        for op in ("verify", "void"):
+            with self.assertRaises(ValueError):
+                self.mutate(op, "desk", **(data if op == "verify" else {"id": ref}))
+            self.assertEqual(self.query("desk"), verified)
+
+    def test_verification_matches_one_order_not_another_open_order_or_the_total(self):
+        self.meet()
+        self.mutate("pledge", gross=500)
+        self.mutate("pledge", gross=1000)
+        before = self.query("desk")
+        refs = {o["gross"]: o["id"] for o in before["pals"][0]["fund"]["orders"]}
+        for net in (870, 1255):
+            with self.assertRaises(ValueError):
+                self.mutate("verify", "desk", id=refs[500], net=net)
+            self.assertEqual(self.query("desk"), before)
+        fund = self.mutate("verify", "desk", id=refs[500], net=385)["pals"][0]["fund"]
+        self.assertEqual((fund["held"], fund["available"]), (870, 385))
+        fund = self.mutate("verify", "desk", id=refs[1000], net=870)["pals"][0]["fund"]
+        self.assertEqual((fund["held"], fund["available"]), (0, 1255))
+
+    def test_verification_requires_current_pet_room_revision_and_role_link(self):
+        self.meet()
+        first = self.mutate("pledge", gross=1000)
+        ref = first["pals"][0]["fund"]["orders"][0]["id"]
+        self.meet("dog30")
+        self.mutate("pledge", pet="dog30", gross=1000)
+        before = self.query("desk")
+        data = dict(id=ref, net=870)
+        with self.assertRaises(ValueError):
+            self.mutate("verify", "desk", pet="dog30", **data)
+        with self.assertRaises(ValueError):
+            self.query("desk", op="verify", pet="cat04", version=first["version"], data=data)
+        self.assertEqual(self.query("desk"), before)
+
+        other = self.rooms.create()
+        read = {"op": "read"}
+        for op, args in (("meet", dict(owner=False, nick="A")), ("pledge", dict(gross=1000))):
+            version = self.rooms.request("/pals", read, other["owner"])["version"]
+            self.rooms.request("/pals", dict(op=op, pet="cat04", version=version, data=args), other["owner"])
+        there = self.rooms.request("/pals", read, other["desk"])
+        request = dict(op="verify", pet="cat04", version=there["version"], data=data)
+        with self.assertRaises(ValueError):
+            self.rooms.request("/pals", request, other["desk"])
+        self.assertEqual(self.rooms.request("/pals", read, other["desk"]), there)
+        old = self.keys["desk"]
+        self.keys = self.rooms.request("/renew", {}, self.keys["manage"])
+        request["version"] = before["version"]
+        with self.assertRaises(PermissionError):
+            self.rooms.request("/pals", request, old)
+        self.assertEqual(self.query("desk"), before)
+        self.now += 30
+        with self.assertRaises(PermissionError):
+            self.query("desk", **request)
+
+    def test_ceiling_order_has_its_own_net_and_can_be_settled_after_gifts_close(self):
+        self.meet()
+        for _ in range(2):
+            order = self.mutate("pledge", gross=2000)["pals"][0]["fund"]["orders"][0]
+            fund = self.mutate("verify", "desk", id=order["id"], net=1840)["pals"][0]["fund"]
+        self.assertEqual((fund["net"], fund["remaining"]), (3680, 1320))
+        self.assertEqual(fund["options"][-1], dict(gross=1464, fee=144, net=1320))
+        order = self.mutate("pledge", gross=1464)["pals"][0]["fund"]["orders"][0]
+        ref = order["id"]
+        before = self.query("desk")
+        fund = before["pals"][0]["fund"]
+        self.assertEqual((fund["held"], fund["remaining"], fund["options"]), (1320, 0, []))
+        for net in (1840, 1464, 1319, 1321):
+            with self.assertRaises(ValueError):
+                self.mutate("verify", "desk", id=ref, net=net)
+            self.assertEqual(self.query("desk"), before)
+        restored = self.mutate("void", "desk", id=ref)["pals"][0]["fund"]
+        self.assertEqual((restored["remaining"], restored["held"]), (1320, 0))
+        new = self.mutate("pledge", gross=1464)["pals"][0]["fund"]["orders"][0]
+        for _ in range(3):
+            self.mutate("advance")
+        before = self.query("desk")
+        self.assertEqual(before["pals"][0]["fund"]["status"], "expired")
+        with self.assertRaises(ValueError):
+            self.mutate("verify", "desk", id=ref, net=1320)
+        self.assertEqual(self.query("desk"), before)
+        fund = self.mutate("verify", "desk", id=new["id"], net=1320)["pals"][0]["fund"]
+        self.assertEqual((fund["held"], fund["net"], fund["available"], fund["remaining"]), (0, 5000, 5000, 0))
+
     def test_pending_verification_draft_reject_and_publish(self):
         self.meet()
         self.mutate("schedule", enabled=True)
@@ -118,7 +230,7 @@ class CaseTests(TestCase):
         self.assertEqual((fund["held"], fund["net"], fund["available"]), (1840, 0, 0))
         with self.assertRaises(ValueError):
             self.mutate("food", "desk", amount=100)
-        self.mutate("verify", "desk", id=ref)
+        self.mutate("verify", "desk", id=ref, net=1840)
         self.mutate("food", "desk", amount=1000)
         audit = self.query("audit")["pals"][0]
         self.assertEqual(audit["draft"], {"kind": "food", "amount": 1000})
@@ -181,7 +293,7 @@ class CaseTests(TestCase):
         self.mutate("void", "desk", id=ref)
         self.assertEqual(self.query()["pals"][0]["fund"]["remaining"], 1320)
         with self.assertRaises(ValueError):
-            self.mutate("verify", "desk", id=ref)
+            self.mutate("verify", "desk", id=ref, net=1320)
         for _ in range(3):
             self.mutate("advance")
         self.assertEqual(self.query()["pals"][0]["fund"]["status"], "expired")
@@ -214,7 +326,7 @@ class CaseTests(TestCase):
 
     def test_image_transport_allowlist_and_role_http(self):
         with patch.object(run39, "resources", return_value={}):
-            server = self.enterContext(run39.Server("127.0.0.1", 0, 0, self.rooms, lambda _: "ready"))
+            server = self.enterContext(serve55.Server("127.0.0.1", 0, 0, self.rooms, lambda _: "ready"))
         thread = Thread(target=server.serve_forever, args=(.02,), daemon=True)
         thread.start()
         self.addCleanup(thread.join)
@@ -236,7 +348,7 @@ class CaseTests(TestCase):
         for role in ("owner", "desk", "audit"):
             self.assertEqual(json.loads(call("/pals", 200, self.keys[role])[1])["pals"][0]["id"], "cat04")
         call("/pals", 403, self.keys["manage"])
-        for path in ("/photo/cat00.jpg", "/photo/%2e.jpg", "/photo/cat31.jpg", "/photo/cat04.jpg?"):
+        for path in ("/photo/cat00.jpg", "/photo/%2e.jpg", "/photo/cat31.jpg", "/photo/cat04.jpg?unknown"):
             call(path, 404)
         with BytesIO() as buf, Image.new("RGB", (900, 700), "orange") as sample:
             sample.save(buf, "JPEG")

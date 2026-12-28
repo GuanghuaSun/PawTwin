@@ -5,6 +5,13 @@ const rm=sen=>"RM "+amt(sen);
 const escape=value=>String(value).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"})[c]);
 const terminal=kind=>["closed","adopted"].includes(kind);
 
+// No floating point rounding or partial parsing. A valid amount has at most
+// five characters. The field allows a sixth so pasting 18.401 cannot pass.
+function netInSen(raw){
+  const parts=/^(\d{1,2})(?:\.(\d{1,2}))?$/.exec(raw);
+  return parts?Number(parts[1])*100+Number((parts[2]||"").padEnd(2,"0")):null;
+}
+
 async function send(data){
   const res=await fetch("/pals",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
   if(!res.ok)throw Object.assign(Error("Case action failed"),{status:res.status});
@@ -14,6 +21,8 @@ async function send(data){
 export function mountCases(t){
   const audit=document.documentElement.dataset.role39==="audit";
   const panel=byId("caseDetail"), notice=byId("caseNotice"), modal=byId("caseReview");
+  const netField=byId("caseNet"), reconciliation=byId("caseReconcile");
+  let expectedNet=null, netProblem="";
   let state, catalog, selected="", queued, busy=false, last="", failed=false;
   const expenses=new Map();
   const current=()=>state?.pals.find(p=>p.id===selected);
@@ -170,17 +179,42 @@ export function mountCases(t){
     }
   }
 
+  function netError(code=""){
+    netProblem=code;
+    if(code)netField.setAttribute("aria-invalid","true");
+    else netField.removeAttribute("aria-invalid");
+    byId("caseNetError").textContent=code==="mismatch"?
+      t("净额不符，尚未提交。请核对这笔订单扣费后的净额。","Net amount mismatch. Check this order’s net after fees. Nothing was submitted."):
+      code==="format"?t("请输入大于零的模拟净额，最多两位小数。","Enter a positive simulated net with at most two decimal places."):"";
+  }
+  function describeVerification(){
+    byId("caseQuestion").textContent=caption("verify")+" · "+title(queued.pet);
+    byId("caseText").textContent=queued.data.id+" · "+t("预计模拟净额 ","Expected simulated net ")+
+      rm(expectedNet)+t("。实际到账 RM 0.00。",". Actual funds received RM 0.00.");
+    netError(netProblem);
+  }
+  function clearReview(){
+    queued=null;
+    expectedNet=null;
+    netField.value="";
+    netField.disabled=true;
+    netError();
+    reconciliation.hidden=true;
+  }
   function confirm(button){
+    if(modal.open)return;
+    clearReview();
     const op=button.dataset.caseOp, p=current(), f=p.fund;
     let summary="", data={};
     if(["verify","void"].includes(op)){
       const o=f.orders.find(x=>x.id===button.dataset.order);
       data={id:o.id};
+      if(op==="verify")expectedNet=o.net;
       summary=`${o.id} · ${t("净额","Net")} ${rm(o.net)}`;
     }else if(["food","care"].includes(op)){
       const raw=byId("caseAmount").value.trim();
-      const amount=Math.round(Number(raw)*100);
-      if(!/^\d{1,2}(\.\d{1,2})?$/.test(raw)||amount<=0||amount>f.available){
+      const amount=netInSen(raw);
+      if(amount===null||amount<=0||amount>f.available){
         alert("invalid",true);
         byId("caseAmount").focus();
         notice.scrollIntoView({block:"nearest"});
@@ -196,9 +230,16 @@ export function mountCases(t){
           t("将立即生效，无法撤销。","This takes effect immediately and cannot be undone."));
     }
     queued={op,pet:p.id,data,version:state.version};
-    byId("caseQuestion").textContent=caption(op)+" · "+title(p.id);
-    byId("caseText").textContent=summary+" "+t("实际到账 RM 0.00。","Actual funds received RM 0.00.");
+    if(op==="verify"){
+      reconciliation.hidden=false;
+      netField.disabled=false;
+      describeVerification();
+    }else{
+      byId("caseQuestion").textContent=caption(op)+" · "+title(p.id);
+      byId("caseText").textContent=summary+" "+t("实际到账 RM 0.00。","Actual funds received RM 0.00.");
+    }
     modal.showModal();
+    if(op==="verify")netField.focus();
   }
 
   panel.addEventListener("click",event=>{
@@ -211,18 +252,38 @@ export function mountCases(t){
   panel.addEventListener("change",event=>{
     if(event.target.id==="casePet"){selected=event.target.value;alert();render();byId("casePet").focus()}
   });
+  netField.oninput=()=>netError();
+  netField.onkeydown=event=>{
+    if(event.key==="Enter"&&!event.isComposing){
+      event.preventDefault();
+      if(!event.repeat)byId("caseConfirm").click();
+    }
+  };
   byId("caseConfirm").onclick=()=>{
     const request=queued;
-    queued=null;
+    if(!modal.open||!request)return;
+    if(request.op==="verify"){
+      const net=netInSen(netField.value);
+      if(net===null||net<=0||net!==expectedNet){
+        netError(net===null||net<=0?"format":"mismatch");
+        netField.focus();
+        netField.select();
+        return;
+      }
+      request.data.net=net;
+    }
     modal.close();
-    if(request)load(request);
+    clearReview();
+    load(request);
   };
-  byId("caseCancel").onclick=()=>modal.close();
+  byId("caseCancel").onclick=()=>{modal.close();clearReview()};
+  modal.onclose=()=>{if(!modal.open)clearReview()};
   byId("caseReload").onclick=()=>load();
   return {refresh:()=>load(),translate(){
     const amount=byId("caseAmount")?.value;
     alert(last,failed);
     render();
+    if(modal.open&&queued?.op==="verify")describeVerification();
     if(amount!==undefined&&byId("caseAmount"))byId("caseAmount").value=amount;
   }};
 }

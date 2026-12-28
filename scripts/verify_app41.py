@@ -122,12 +122,12 @@ def main():
         inputs.extend((k, nb / "pawtwin-commons32" / k) for k in sorted(expected) if k.startswith("test/"))
     check(len(inputs) == (24 if args.input else 4), "Wrong test set")
     sys.path.insert(0, str(ROOT))
-    from src import competition_search as search, competition_vectors as vectors, gallery27, rooms39, run39
+    from src import competition_search as search, competition_vectors as vectors, gallery27, rooms39, serve55
 
-    with TemporaryDirectory(prefix="pt-check-") as td, rooms39.routing():
+    with TemporaryDirectory(prefix="pt-check-") as td, rooms39.routing(test_only=True):
         vectors.DEFAULT_CACHE = Path(td) / "cache.bin"
         rooms = rooms39.Rooms(td)
-        with run39.Server("127.0.0.1", 0, 0, rooms, search.status) as app:
+        with serve55.Server("127.0.0.1", 0, 0, rooms, search.status) as app:
             for method in ("hsv", "dinov2"):
                 search.warmup(method)
             thread = Thread(target=app.serve_forever, kwargs={"poll_interval": .05}, daemon=True)

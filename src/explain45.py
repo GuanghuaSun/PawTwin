@@ -6,6 +6,7 @@ from math import isfinite
 import numpy as np
 from PIL import Image, ImageStat
 
+from .inference29 import probe_batch
 from .preprocessing import center_crop
 from .retrieval import HSV
 from .vit import PREPROCESS
@@ -46,7 +47,7 @@ def _input_square(photo):
         return resized.crop((x, y, x+shortest, y+shortest))
 
 
-def _measure(photo, encoder, preview):
+def _measure(photo, encoder, preview, *, need_baseline):
     """Four probes in one batch, regardless of the number of returned matches."""
     with ExitStack() as stack:
         square = stack.enter_context(_input_square(photo))
@@ -58,10 +59,11 @@ def _measure(photo, encoder, preview):
                 masked = stack.enter_context(square.copy())
                 masked.paste(pixel, (x, y, x+112, y+112))
                 probes.append(masked)
-        baseline = encoder.encode(square)
-        variants = encoder.batch(probes)
-        if (baseline.shape != (384,) or variants.shape != (4, 384)
-                or not np.isfinite(baseline).all() or not np.isfinite(variants).all()):
+        baseline = encoder.encode(square) if need_baseline else None
+        with probe_batch():
+            variants = encoder.batch(probes)
+        if (variants.shape != (4, 384) or not np.isfinite(variants).all()
+                or (need_baseline and (baseline.shape != (384,) or not np.isfinite(baseline).all()))):
             raise ValueError("Invalid DINOv2 features")
         return preview(field), baseline, variants
 
@@ -81,10 +83,13 @@ def _strongest(drops):
     return None
 
 
-def evidence(photo, method, encoder, pairs, preview):
+def evidence(photo, method, encoder, pairs, preview, *, baseline_scores=None):
     """Return plain JSON scalars and a preview. No model state or upload is retained."""
     if method == "dinov2":
-        url, original, variants = _measure(photo, encoder, preview)
+        if baseline_scores is not None and (len(baseline_scores) != len(pairs)
+                or any(not isfinite(s) or not -1 <= s <= 1 for s in baseline_scores)):
+            raise ValueError("Invalid shortlist scores")
+        url, original, variants = _measure(photo, encoder, preview, need_baseline=baseline_scores is None)
     elif method == "hsv":
         with center_crop(photo) as field:
             url = preview(field)
@@ -92,11 +97,11 @@ def evidence(photo, method, encoder, pairs, preview):
         raise ValueError("Unsupported method")
     colors = HSV.encode(photo)
     items = []
-    for reference, palette in pairs:
+    for i, (reference, palette) in enumerate(pairs):
         color_score, swatches = _colors(colors, palette)
         score, drops = color_score, []
         if method == "dinov2":
-            score = _similarity(original, reference)
+            score = _similarity(original, reference) if baseline_scores is None else baseline_scores[i]
             drops = [round(score - _similarity(row, reference), 6) for row in variants]
         items.append(dict(score=round(score, 6), color_score=color_score, colors=swatches,
                           drops=drops, strongest=_strongest(drops) if drops else None))

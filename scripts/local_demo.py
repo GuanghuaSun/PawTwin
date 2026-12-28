@@ -21,12 +21,20 @@ ARCHIVES = {
     "pawtwin-dinov2-small.zip": "bd3e30414af3a4c5ddb6262ac5def51a3375f63a3bc11bb009dda533d0f84e0f",
 }
 FONT_TEST = """
-from src.competition_card import _font, _east_asian_font, _supports, FONTS
+from src.competition_card import _font, _east_asian_font, _supports, _source, FONTS
 face = _east_asian_font(24)
 if not face or not _supports(face, '宠物笔友'):
     raise SystemExit('No working CJK font. Check Noto Sans CJK or the WSL Windows font mount.')
-if not all(isinstance(getattr(_font(style, 24), 'path', None), str) for style in FONTS):
-    raise SystemExit('Check DejaVu core and extra fonts or the WSL Windows font mount.')
+# Cached font data uses a BytesIO stream. Check the actual source and rendered glyphs.
+for style in FONTS:
+    if not _source(style):
+        raise SystemExit('Check DejaVu core and extra fonts or the WSL Windows font mount.')
+    latin = _font(style, 24)
+    missing = bytes(latin.getmask(chr(0x10ffff)))
+    for letter in 'PawTwin08':
+        glyph = latin.getmask(letter)
+        if not glyph.getbbox() or bytes(glyph) == missing:
+            raise SystemExit('Check Latin font coverage for ' + style + '.')
 """
 
 
@@ -51,7 +59,7 @@ def stage(tmp, wheels, packs, check):
     for name, pin in files.items():
         copy(ROOT / name, app / name, pin)
     packages = json.loads((app / "deploy/packages.json").read_bytes())["packages"]
-    if len(packages) != 12 or (app / "VERSION").read_text().strip() != "1.0.0-rc.8.2":
+    if len(packages) != 18 or (app / "VERSION").read_text().strip() != "1.0.0-rc.8.3":
         raise ValueError("Use a complete, verified RC8 source checkout")
     for item in packages.values():
         name = item["wheel"]
@@ -88,6 +96,12 @@ def prepare(tmp, args):
                PAWTWIN_BIND=HOST, PAWTWIN_PORT=str(args.port), PAWTWIN_PUBLIC_PORT=str(args.port),
                PAWTWIN_STATE=str(tmp / "state"), PAWTWIN_DINO_BACKEND="torch",
                OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="2", OMP_NUM_THREADS="2")
+    secret=tmp/"private-key"
+    secret.mkdir(mode=0o700)
+    with (secret/"key").open("xb") as sink:
+        os.fchmod(sink.fileno(),0o600)
+        sink.write(os.urandom(32))
+    env["PAWTWIN_KEY_FILE"]=str(secret/"key")
     py = tmp / "env/bin/python"
 
     def run(hint, *command):
@@ -124,7 +138,9 @@ def serve(tmp, args):
     py, app, env = prepare(tmp, args)
     print("Warming HSV and DINOv2 on the CPU...", flush=True)
     log = tmp / "startup.log"
-    with log.open("wb") as out, child([py, "-B", "-u", "-m", "src.run39"], app, env,
+    # Apply the same glibc policy as the private service, only to the server process.
+    service = dict(env, MALLOC_ARENA_MAX="2", MALLOC_MMAP_THRESHOLD_="4194304")
+    with log.open("wb") as out, child([py, "-B", "-u", "-m", "src.serve55"], app, service,
                                       stdout=out, stderr=subprocess.STDOUT) as proc:
         deadline = monotonic() + 180
         while proc.poll() is None and monotonic() < deadline:

@@ -76,6 +76,7 @@ class VisionEncoder:
                 x = self.transform(images=group, return_tensors="pt", input_data_format="channels_last")
                 y = self.model(pixel_values=x.pixel_values)
                 vectors.append(getattr(y, PREPROCESS[self.name]["output"]).numpy())
+                del x, y
         return unit_vectors(np.concatenate(vectors), len(images), DIMENSIONS[self.name])
 
     def __call__(self, image):

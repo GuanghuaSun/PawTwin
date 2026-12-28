@@ -10,7 +10,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 FILES = {
     "nginx.conf.in": "e92db47f3c7d63468856842d53e01400a1f73a7da9b85ebc783ef2e30c6b099f",
-    "pawtwin.service": "5a3cd6daa0a4ae1a8a5b44d2fde864815e5962fe291b87019e52c7604a4aee16",
+    "pawtwin.service": "27efb863a02b86efc4d526282240b196134750f3c51140f91ebef57c3e5f9743",
     "pawtwin-edge.service": "97a8c8a73b892c8acc3af9f5737c9643444db774726321da94c6b7ac9e0f6a03",
 }
 RUNTIME = "/run/pawtwin-edge"

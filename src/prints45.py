@@ -1,7 +1,10 @@
 """Draw the three keepsakes in memory, with per-photo provenance."""
 from __future__ import annotations
 
+from collections import OrderedDict
 from dataclasses import dataclass
+from threading import Lock
+from time import monotonic
 from io import BytesIO
 from math import cos, pi, sin
 import unicodedata
@@ -202,7 +205,62 @@ def _landscape(draw,w,top,bottom,p,theme):
         _sprig(draw,x+sign*.022*w,bottom-w*.02,.138*w,sign,p.ridge,p.sun,VANILLA)
 
 
-def _photo(canvas, photo, cx, cy, maxw, maxh, border, angle, p, tape=True):
+# Only isolated, verified gallery plates can be reused. No upload, caption or finished card.
+_PLATES = OrderedDict()
+_PLATE_LIMIT = 56 * 1024 * 1024
+_plate_size = 0
+_plate_lock = Lock()
+
+
+def _reference_plate(asset, spec, profile):
+    global _plate_size
+    maxw, maxh, border, angle, p, tape = spec
+    key = (asset.pixels, maxw, maxh, border, angle, (p.gold,p.sun) if tape else None)
+    with _plate_lock:
+        found = _PLATES.get(key)
+        if found is not None:
+            _PLATES.move_to_end(key)
+            if profile is not None:
+                profile["plateHit"] = 1
+            return found
+    # Decode solely from the catalog, outside the cache lock. Publish only the complete layer.
+    with asset.open() as original:
+        layer = _make_layer(original, *spec)
+    size = 4 * layer.width * layer.height
+    if size <= _PLATE_LIMIT:
+        with _plate_lock:
+            if key not in _PLATES:
+                while _plate_size + size > _PLATE_LIMIT:
+                    # Keep a scan of large posters from evicting every small reusable plate.
+                    # This preference operates only under pressure, with one shared byte cap.
+                    large = [(k, 4*v.width*v.height) for k,v in _PLATES.items()
+                             if 4*v.width*v.height > 3584*1024]
+                    if large and sum(b for _,b in large) > _PLATE_LIMIT//3:
+                        old = _PLATES.pop(large[0][0])
+                    else:
+                        _, old = _PLATES.popitem(last=False)
+                    _plate_size -= 4 * old.width * old.height
+                _PLATES[key] = layer
+                _plate_size += size
+    return layer
+
+
+def _photo(canvas, photo, cx, cy, maxw, maxh, border, angle, p, tape=True, *, right=False, profile=None):
+    spec = (maxw,maxh,border,angle,p,tape)
+    asset = getattr(photo,"_pawtwin_reference",None) if right else None
+    if asset is None:
+        layer = _make_layer(photo,*spec)
+    else:
+        layer = _reference_plate(asset, spec, profile)
+    try:
+        canvas.paste(layer,(round(cx-layer.width/2),round(cy-layer.height/2)),layer)
+    finally:
+        # A verified reference may be shared with the other worker.
+        if asset is None:
+            layer.close()
+
+
+def _make_layer(photo, maxw, maxh, border, angle, p, tape):
     # No cover crop. Place an entire tilted print and its shadow in a bounded local layer.
     if photo.getexif().get(274,1) != 1:
         photo=ImageOps.exif_transpose(photo)
@@ -219,7 +277,9 @@ def _photo(canvas, photo, cx, cy, maxw, maxh, border, angle, p, tape=True):
         pic=pic.convert("RGBA")
         layer.paste(pic,(pad*2,pad*2),pic.getchannel("A"))
     else:
-        layer.paste(pic.convert("RGB"),(pad*2,pad*2))
+        layer.paste(pic if pic.mode=="RGB" else pic.convert("RGB"),(pad*2,pad*2))
+    # The resized portrait is no longer needed while allocating rotation buffers.
+    pic.close()
     if tape:
         x=pad+w/2
         dx=min(3.7*pad,.32*w)
@@ -230,7 +290,7 @@ def _photo(canvas, photo, cx, cy, maxw, maxh, border, angle, p, tape=True):
             draw.line([(xt,yt+pad),(xt+.18*dx,yt)],fill=p.sun,width=max(2,pad//9))
     if angle:
         layer=layer.rotate(angle,resample=Image.Resampling.BICUBIC,expand=True)
-    canvas.paste(layer,(round(cx-layer.width/2),round(cy-layer.height/2)),layer)
+    return layer
 
 
 def _credits(draw,w,y,credits,ink,vertical=False):
@@ -258,7 +318,7 @@ def _credits(draw,w,y,credits,ink,vertical=False):
                  26 if compact else 33,w-(90 if compact else 225),minimum=17 if compact else 24)
 
 
-def _postcard(out,q,m,p,theme,name,twin,msg,credits):
+def _postcard(out,q,m,p,theme,name,twin,msg,credits,profile=None):
     d=ImageDraw.Draw(out)
     _paw(d,224,199,69,p.pop)
     _typeset(d,(646,190),"PawTwin",p.ink,"brand",141,663)
@@ -272,7 +332,8 @@ def _postcard(out,q,m,p,theme,name,twin,msg,credits):
     # Keep either portrait visible even for very different camera aspect ratios.
     for side,im in ((-1,q),(1,m)):
         width=min(1230,1020*im.width/im.height)
-        _photo(out,im,1500+side*(width/2+114),892,1230,1020,37,-side*2.5,p)
+        _photo(out,im,1500+side*(width/2+114),892,1230,1020,37,-side*2.5,p,
+               right=side>0, profile=profile)
     _seal(d,1500,911,102,p)
     _pair(d,1500,1630,2510,198,name,twin,p.ink,p.pop)
     _typeset(d,(1500,1817),msg,p.ink,"caption",80,2680)
@@ -299,9 +360,9 @@ def _plane(draw,x,y,r,color,highlight):
     draw.line([project(-.14,.5),project(.87,-.83)],fill=highlight,width=6)
 
 
-def _poster(out,q,m,p,theme,name,twin,msg,credits):
+def _poster(out,q,m,p,theme,name,twin,msg,credits,profile=None):
     d=ImageDraw.Draw(out)
-    d.rectangle((0,0,2999,3999),fill=p.dark)
+
     d.rectangle((86,86,2913,3913),outline=p.gold,width=4)
     d.rectangle((107,107,2892,3892),outline=p.hill,width=3)
     _stamp_text(d,1500,249,"PAWTWIN    /    PORTRAIT",49,p.gold)
@@ -324,7 +385,8 @@ def _poster(out,q,m,p,theme,name,twin,msg,credits):
         _paw(d,x,y,r,p.dark if theme!="night" else p.paper)
     for sign,photo in ((-1,q),(1,m)):
         width=min(1810,1000*photo.width/photo.height)
-        _photo(out,photo,1500+sign*min(340,1140-width/2),2050+sign*625,1810,1000,48,-3.0*sign,p,tape=False)
+        _photo(out,photo,1500+sign*min(340,1140-width/2),2050+sign*625,1810,1000,48,-3.0*sign,p,tape=False,
+               right=sign>0, profile=profile)
     _seal(d,1500,2050,98,p)
     _typeset(d,(1500,3470),msg,VANILLA,"caption",105,2520)
     for x in (225,2775):
@@ -332,7 +394,7 @@ def _poster(out,q,m,p,theme,name,twin,msg,credits):
     _credits(d,3000,3738,credits,VANILLA,True)
 
 
-def _wallpaper(out,q,m,p,theme,name,twin,msg,credits):
+def _wallpaper(out,q,m,p,theme,name,twin,msg,credits,profile=None):
     d=ImageDraw.Draw(out)
     # Leave the clock and bottom controls free of names, faces and attribution.
     for i in range(4):
@@ -343,7 +405,8 @@ def _wallpaper(out,q,m,p,theme,name,twin,msg,credits):
         _star(d,1106,856,63,p.pop)
     _landscape(d,1440,1164,2295,p,theme)
     for sign,photo in ((-1,q),(1,m)):
-        _photo(out,photo,720+133*sign,1500+sign*406,1000,645,28,-3.4*sign,p)
+        _photo(out,photo,720+133*sign,1500+sign*406,1000,645,28,-3.4*sign,p,
+               right=sign>0, profile=profile)
     _seal(d,720,1500,56,p)
     _pair(d,720,2420,1280,132,name,twin,p.ink,p.pop)
     _typeset(d,(720,2559),msg,p.ink,"caption",57,1320)
@@ -353,7 +416,7 @@ def _wallpaper(out,q,m,p,theme,name,twin,msg,credits):
     _typeset(d,(760,3010),"PawTwin",p.ink,"brand",61,295)
 
 
-def render_print(query, match, name, twin, theme, kind, message, *, credits, language="en") -> bytes:
+def render_print(query, match, name, twin, theme, kind, message, *, credits, language="en", profile=None) -> bytes:
     """Render a single keepsake. No personal data or photos enter a shared cache."""
     if theme not in EDITION or kind not in SIZES:
         raise ValueError("Unknown print style")
@@ -364,8 +427,13 @@ def render_print(query, match, name, twin, theme, kind, message, *, credits, lan
     message=_caption(message,DEFAULT_ZH if language == "zh" else DEFAULT_MESSAGE,MESSAGE_LIMIT)
     p=EDITION[theme]
     layout={"postcard":_postcard,"poster":_poster,"wallpaper":_wallpaper}[kind]
-    out=Image.new("RGB",SIZES[kind],p.paper)
-    layout(out,query,match,p,theme,name,twin,message,credits)
-    output=BytesIO()
-    out.save(output,format="JPEG",quality=93,subsampling=0,dpi=(300,300))
-    return output.getvalue()
+    out=Image.new("RGB",SIZES[kind],p.dark if kind=="poster" else p.paper)
+    try:
+        layout(out,query,match,p,theme,name,twin,message,credits,profile)
+        if profile is not None:
+            profile["encoding"]=monotonic()
+        with BytesIO() as output:
+            out.save(output,format="JPEG",quality=93,subsampling=0,dpi=(300,300))
+            return output.getvalue()
+    finally:
+        out.close()

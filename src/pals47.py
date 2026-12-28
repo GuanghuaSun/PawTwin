@@ -7,7 +7,7 @@ import unicodedata
 
 from PIL import Image
 
-from . import fund47, gallery27, mail47
+from . import fund47, gallery27, mail47, vault59
 from .competition_card import NAME_LIMIT
 from .retrieval import read_upload
 
@@ -101,7 +101,7 @@ def add_letter(db, room, pet, day, topic, note="", seen=False, parent=None, chap
         n = db.execute("SELECT count(*) FROM exchanges WHERE room=? AND pet=? AND topic=?",
                        (room, pet, topic)).fetchone()[0]
     db.execute("INSERT INTO exchanges(room,pet,day,topic,cycle,note,seen,parent) VALUES (?,?,?,?,?,?,?,?)",
-               (room, pet, day, topic, n, note, int(seen), parent))
+               (room, pet, day, topic, n, vault59.field(db,note,"note",room,pet,day,topic,n,parent), int(seen), parent))
 
 
 def schedule(db, room, now):
@@ -147,14 +147,17 @@ def snapshot(db, room, now, staff=False):
                 args = p["species"], bool(p["owner"]), topic, rec["cycle"]
                 lines, lines_en = mail47.reply(*args), mail47.reply_en(*args)
                 letters.append(dict(id=rec["seq"], day=rec["day"], topic=topic, lines=lines, parent=rec["parent"],
-                                    lines_en=lines_en, seen=bool(rec["seen"]), message=GREETINGS.get(topic, rec["note"])))
+                                    lines_en=lines_en, seen=bool(rec["seen"]),
+                                    message=GREETINGS.get(topic, vault59.field(db,rec["note"],"note",room,pet,
+                                        rec["day"],topic,rec["cycle"],rec["parent"],read=True))))
                 if topic == "month":
                     letters[-1]["chapter"] = rec["cycle"] + 1
                     # Newest first, so the final unread chapter is the earliest.
                     if not rec["seen"]:
                         bookmark = rec["cycle"] + 1
             days = db.execute("SELECT * FROM pal_days WHERE room=? AND pet=?", (room, pet)).fetchall()
-            item.update(owner=bool(p["owner"]), nick=p["nick"], due=p["due"], offset=p["offset"],
+            item.update(owner=bool(p["owner"]), nick=vault59.field(db,p["nick"],"nick",room,pet,read=True),
+                        due=p["due"], offset=p["offset"],
                         next_chapter=bookmark, can_schedule=can_schedule(day, item["fund"]["status"], issue),
                         letters=letters, active_days=len(days), pledge_days=sum(d["pledged"] for d in days))
         pals.append(item)
@@ -214,7 +217,8 @@ def change(db, room, pet, now, op, data):
         check(not pal and set(data) == fields and type(data["owner"]) is bool)
         check(db.execute("SELECT count(*) FROM pals WHERE room=?", (room,)).fetchone()[0] < 12)
         db.execute("INSERT INTO pals(room,pet,species,nick,owner,started) VALUES (?,?,?,?,?,?)",
-                   (room, pet, pet[:3], clean(data["nick"], NAME_LIMIT), data["owner"], now))
+                   (room, pet, pet[:3], vault59.field(db,clean(data["nick"], NAME_LIMIT),"nick",room,pet),
+                    data["owner"], now))
         if op == "resume":
             # A chapter selects a prewritten story only. Never look up any prior room.
             add_letter(db, room, pet, 0, "month", seen=True, chapter=data["chapter"])

@@ -13,7 +13,9 @@ Use [Shortlist Lab](PawTwin-Shortlist-Lab.ipynb) for a **CPU Run All with no att
 
 From the repository root, use `python3.14 -IB scripts/verify_capacity.py --report /path/to/pawtwin-shortlist.json` to verify these four scenarios against an in-memory ledger and an independent combinatorial count. The simulation pools hypothetical intentions across visitors. The live demo code isolates every tester in a separate room.
 
-The clean file has SHA-256 `f16eb1e31926c8114938e2556eb255f5d9586d120140ea34755ac5b8b965048f`. The numerical report uses the same format across both offline rehearsals and has SHA-256 `63224ac647d65c6b780cd2b69937c3aa4ca7835202cb1704245153c4f22161e2`. Reformatting JSON can change its file hash. Check parsed values before diagnosing numerical drift. Local execution alone cannot prove a hosted run.
+The clean file has SHA-256 `f16eb1e31926c8114938e2556eb255f5d9586d120140ea34755ac5b8b965048f`. The numerical report uses the same format across both offline rehearsals and has SHA-256 `63224ac647d65c6b780cd2b69937c3aa4ca7835202cb1704245153c4f22161e2`. Reformatting JSON can change its file hash. Check parsed values before diagnosing numerical drift. A private Kaggle draft produced a matching numerical export. Local replay alone cannot prove the identity of the hosted source, a saved public version or an end-to-end rerun of DINOv2. Verify the attached version and its output separately.
+
+Entry build 1 retains both notebooks without changes. The [additional image tests](../README.md#verify-retrieval-and-the-two-notebook-scopes) require the complete authorized inputs. Its staff worksheet also tests equal choice among the three suggestions for each of the 20 queries. Run `node scripts/check_entry.mjs` at the project root to compare the five worksheet scenarios with an independent count.
 
 ## Optional independent check from original images
 

@@ -1,7 +1,61 @@
 {
   "license_scope": "Wheel metadata or reviewed main license. Bundled components may differ.",
-  "lock_sha256": "496a3eb38b0f817a005da4092ca599d4bc1c79e0d8dc19f8e4a52587238686d2",
+  "lock_sha256": "f74ac1baace33a42432eb0b28b0b27a12fe4b4f355ce962672b98bfcfb8d67ea",
   "packages": {
+    "cffi": {
+      "direct": false,
+      "license": "MIT-0",
+      "license_basis": "License-Expression",
+      "metadata_sha256": "558bafb9093a8e790175d9ecff9688382981d744877dad86fd6770db0f4dc918",
+      "notice_sha256": {
+        "cffi-2.1.1.dist-info/licenses/LICENSE": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+      },
+      "package_page": "https://pypi.org/project/cffi/2.1.1/",
+      "requires": {
+        "pycparser": ""
+      },
+      "sha256": "b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96",
+      "upstream": "https://github.com/python-cffi/cffi",
+      "version": "2.1.1",
+      "wheel": "cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "wheel_bytes": 221525
+    },
+    "click": {
+      "direct": false,
+      "license": "BSD-3-Clause",
+      "license_basis": "License-Expression",
+      "metadata_sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc",
+      "notice_sha256": {
+        "click-8.5.1.dist-info/licenses/LICENSE.txt": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      },
+      "package_page": "https://pypi.org/project/click/8.5.1/",
+      "requires": {},
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "upstream": "https://github.com/pallets/click",
+      "version": "8.5.1",
+      "wheel": "click-8.5.1-py3-none-any.whl",
+      "wheel_bytes": 126163
+    },
+    "cryptography": {
+      "direct": true,
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "license_basis": "License-Expression",
+      "metadata_sha256": "ded529ae70bd0d96088af3745376f28a814adf41f465b5ec89d482dc112eed00",
+      "notice_sha256": {
+        "cryptography-51.0.1.dist-info/licenses/LICENSE": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+        "cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+        "cryptography-51.0.1.dist-info/licenses/LICENSE.BSD": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+      },
+      "package_page": "https://pypi.org/project/cryptography/51.0.1/",
+      "requires": {
+        "cffi": ">=2.0.0"
+      },
+      "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",
+      "upstream": "https://github.com/pyca/cryptography",
+      "version": "51.0.1",
+      "wheel": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "wheel_bytes": 4922676
+    },
     "filelock": {
       "direct": false,
       "license": "MIT",
@@ -33,6 +87,22 @@
       "version": "2026.9.0",
       "wheel": "fsspec-2026.9.0-py3-none-any.whl",
       "wheel_bytes": 221738
+    },
+    "h11": {
+      "direct": false,
+      "license": "MIT",
+      "license_basis": "License",
+      "metadata_sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+      "notice_sha256": {
+        "h11-0.16.0.dist-info/licenses/LICENSE.txt": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+      },
+      "package_page": "https://pypi.org/project/h11/0.16.0/",
+      "requires": {},
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "upstream": "https://github.com/python-hyper/h11",
+      "version": "0.16.0",
+      "wheel": "h11-0.16.0-py3-none-any.whl",
+      "wheel_bytes": 37515
     },
     "jinja2": {
       "direct": false,
@@ -148,39 +218,53 @@
       "wheel": "pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
       "wheel_bytes": 7142574
     },
+    "pycparser": {
+      "direct": false,
+      "license": "BSD-3-Clause",
+      "license_basis": "License-Expression",
+      "metadata_sha256": "ad8db5fe2b0e0a3b0e8419fe5041b80be92470a40b06bd9c1462a0a8bb637c92",
+      "notice_sha256": {
+        "pycparser-3.12.dist-info/licenses/LICENSE": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
+      },
+      "package_page": "https://pypi.org/project/pycparser/3.12/",
+      "requires": {},
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "upstream": "https://github.com/eliben/pycparser",
+      "version": "3.12",
+      "wheel": "pycparser-3.12-py3-none-any.whl",
+      "wheel_bytes": 62600
+    },
     "setuptools": {
       "direct": false,
       "license": "MIT",
-      "license_basis": "reviewed top-level license file",
-      "metadata_sha256": "4444a6b549a8ebb02e1739f4375af7756c841f96f0c31077a183273c7462bd10",
+      "license_basis": "wheel metadata License-Expression",
+      "metadata_sha256": "24939b84ead30ff4581918c8d5a95aafd377f6a8afc61f30ea18358a8786bfa4",
       "notice_sha256": {
-        "setuptools-78.1.0.dist-info/licenses/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "setuptools-84.2.1.dist-info/licenses/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
         "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
         "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
-        "setuptools/_vendor/importlib_metadata-8.0.0.dist-info/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-        "setuptools/_vendor/inflect-7.3.1.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
-        "setuptools/_vendor/jaraco.collections-5.1.0.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
-        "setuptools/_vendor/jaraco.context-5.3.0.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
-        "setuptools/_vendor/jaraco.functools-4.0.1.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
-        "setuptools/_vendor/jaraco.text-3.12.1.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
-        "setuptools/_vendor/more_itertools-10.3.0.dist-info/LICENSE": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
-        "setuptools/_vendor/packaging-24.2.dist-info/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
-        "setuptools/_vendor/packaging-24.2.dist-info/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
-        "setuptools/_vendor/packaging-24.2.dist-info/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
-        "setuptools/_vendor/platformdirs-4.2.2.dist-info/licenses/LICENSE": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
-        "setuptools/_vendor/tomli-2.0.1.dist-info/LICENSE": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
-        "setuptools/_vendor/typeguard-4.3.0.dist-info/LICENSE": "6163f7987dfb38d6bc320ce2b70b2f02b862bc41126516d552ef1cd43247e758",
-        "setuptools/_vendor/typing_extensions-4.12.2.dist-info/LICENSE": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
-        "setuptools/_vendor/wheel-0.45.1.dist-info/LICENSE.txt": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
-        "setuptools/_vendor/zipp-3.19.2.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+        "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+        "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+        "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+        "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+        "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+        "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+        "setuptools/config/NOTICE": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+        "setuptools/config/_validate_pyproject/NOTICE": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7"
       },
-      "package_page": "https://pypi.org/project/setuptools/78.1.0/",
+      "package_page": "https://pypi.org/project/setuptools/84.2.1/",
       "requires": {},
-      "sha256": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
       "upstream": "https://github.com/pypa/setuptools",
-      "version": "78.1.0",
-      "wheel": "setuptools-78.1.0-py3-none-any.whl",
-      "wheel_bytes": 1256108
+      "version": "84.2.1",
+      "wheel": "setuptools-84.2.1-py3-none-any.whl",
+      "wheel_bytes": 876263
     },
     "sympy": {
       "direct": false,
@@ -325,12 +409,33 @@
       "version": "4.16.0",
       "wheel": "typing_extensions-4.16.0-py3-none-any.whl",
       "wheel_bytes": 45571
+    },
+    "uvicorn": {
+      "direct": true,
+      "license": "BSD-3-Clause",
+      "license_basis": "License-Expression",
+      "metadata_sha256": "df447d346914b0797271b2a379470e3840de6b2dc0d2a0336e4c92872162a63a",
+      "notice_sha256": {
+        "uvicorn-0.58.0.dist-info/licenses/LICENSE.md": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371"
+      },
+      "package_page": "https://pypi.org/project/uvicorn/0.58.0/",
+      "requires": {
+        "click": ">=7.0",
+        "h11": ">=0.8"
+      },
+      "sha256": "438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e",
+      "upstream": "https://github.com/Kludex/uvicorn",
+      "version": "0.58.0",
+      "wheel": "uvicorn-0.58.0-py3-none-any.whl",
+      "wheel_bytes": 89603
     }
   },
   "roots": [
+    "cryptography",
     "numpy",
     "pillow",
-    "torch"
+    "torch",
+    "uvicorn"
   ],
   "scope": "Linux x86_64 CPython 3.14, CPU app and included tests only"
 }

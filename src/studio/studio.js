@@ -144,6 +144,23 @@ async function preparePhoto(file,signal) {
   return photo;
 }
 
+// Only the three original candidates were probed. Compare their scores in micro-units.
+export function needsUpscale([x,y,r,b]){
+  return Math.min(r-x,b-y)<256;
+}
+
+// A difference below 0.001 is shown as close, the same guard as the largest tile drop.
+export function shortlistLead(items, tile=null) {
+  if(items.length!==3||!(tile===null||Number.isInteger(tile)&&tile>=0&&tile<4))return null;
+  const scores=items.map(({score,drops},i)=>({
+    i, value:Math.round(score*1e6)-(tile===null?0:Math.round(drops[tile]*1e6))
+  }));
+  if(!scores.every(s=>Number.isSafeInteger(s.value)))return null;
+  scores.sort((a,b)=>b.value-a.value);
+  const gap=scores[0].value-scores[1].value;
+  return {index:gap<1000?null:scores[0].i, gap:gap/1e6};
+}
+
 export default function mount({data:d, parentElement, setTriggerValue}) {
   const root = parentElement.querySelector("#pawtwin");
   if (!root || !d) return;
@@ -151,6 +168,10 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
   const $ = s => root.querySelector(s);
   let en=d.lang==="en", busy=false, timer, preparation, species=d.species, crop=d.crop, amount=0, draft=d.name||"";
   let focus=d.focus || null, guide=Boolean(focus);
+  // Reconciliation may return the previous card when the write never arrived.
+  if(d.stage==="card" && !d.error && root._pending45 && d.printRevision===root._pending45.previous) {
+    d={...d,error:"not_applied"};
+  }
   const retryDraft=d.stage==="card" && d.error && root._pending45;
   if(retryDraft) draft=retryDraft.name;
   let noteDraft=retryDraft?retryDraft.message:(d.message||""), areaIndex;
@@ -195,7 +216,7 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
     if(type==="style"||type==="pick"){
       $(".busy").lastChild.textContent=t("正在制作高清作品…","Preparing your artwork…");
       if(type==="style"){
-        root._pending45=fields;
+        root._pending45={...fields,previous:d.printRevision};
         $("#download").removeAttribute("href");
         for(const el of root.querySelectorAll(".atelier input")) el.disabled=true;
       }
@@ -231,7 +252,7 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
         <h2>${t("从一张照片开始","Start with a photo")}</h2>
         ${keys.length ? `<div class="samples">${keys.map(k=>btn("sample",`<img src="${d.samples[k]}" alt="">${tags[k]}`,"sample",`data-key="${k}" aria-label="${t("使用示例","Try")} ${tags[k]}"`)).join("")}</div>
         <div class="sampleTitle">${t("或上传自己的照片","Or use your photo")}</div>` : ""}
-        <p>${t("请用有权使用的单宠照，避开人脸、地址和身份牌。副本仅在服务器内存中处理。","Use a photo you have rights to. Avoid faces, addresses and ID tags. The server processes a copy in memory.")}</p>
+        <p>${t("请使用已授权的单宠照，避开人脸、地址和身份牌。高清制图的恢复副本由服务器临时加密保存，详见帮助。","Use a photo you have rights to. Avoid faces, addresses and ID tags. The server temporarily saves an encrypted copy for HD recovery. See Help.")}</p>
         ${note()}
         ${file}<button class="drop" type="button" data-act="browse">
           <span class="uploadmark">${icon("upload",30)}</span>
@@ -249,7 +270,7 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
     const image=`<img src="${d.photo}" draggable="false" alt="${t("本次照片","Your photo")}">`;
     if(kind==="avatar") return `<div class="avatar">${image}</div>`;
     return btn("aim",image+'<span class="cut"></span><span class="modelField" hidden></span>',
-        "frame",`aria-describedby="framingHint" aria-label="${t("点选宠物位置，也可用方向键移动方框，按 Escape 恢复","Place a square around your pet. Arrow keys move it. Escape resets.")}"`);
+        "frame",`aria-describedby="framingHint sizeTip" aria-label="${t("点选宠物位置，也可用方向键移动方框，按 Escape 恢复","Place a square around your pet. Arrow keys move it. Escape resets.")}"`);
   }
   function drawFrame() {
     const [w,h]=d.frameSize;
@@ -272,6 +293,11 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
           "The outer frame goes on your print. Gold marks the DINOv2 view. HSV uses the middle 80% of each side.")
       : t("点照片选中宠物，或保留原构图。","Tap your pet to frame a square, or keep the original composition.");
     const [l,top,r,b]=boxes.print;
+    const tip=$("#sizeTip");
+    tip.hidden=!needsUpscale(boxes.print);
+    tip.textContent=tip.hidden?"":t(
+      `当前取景为 ${r-l} × ${b-top} 像素。DINOv2 需要放大画面。可减少裁剪、换用原图，或继续查找。`,
+      `This frame is ${r-l} × ${b-top} px. DINOv2 will enlarge it. Try a wider crop or the original photo, or continue.`);
     const pos=Math.round((l+r)*50/w)+"%, "+Math.round((top+b)*50/h)+"%";
     $("#framePosition").textContent=focus?t("取景中心 "+pos,"Frame center "+pos):"";
   }
@@ -302,6 +328,7 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
           ${btn("unframe",t("恢复原图","Reset framing"),"quiet",'id="unframe" hidden')}
         </div>
         <small id="framingHint"></small>
+        <small id="sizeTip" role="status" hidden></small>
         <span id="framePosition" class="srFrame" role="status"></span>
         <div class="spaced"><span>${d.source==="upload"?t("已上传","Your upload"):t("图库示例","Sample photo")}</span>${btn("browse",icon("refresh",16)+t("换张照片","Replace photo"),"quiet")}</div>
         ${photoCredits()}
@@ -322,6 +349,21 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
       <h2>${t("正在准备相似伙伴","Getting your twins ready")}</h2>
       <p>${t("正在加载 DINOv2 并核对应用图库，准备好后会自动继续。也可以先用 HSV 比较毛色。","Loading DINOv2 and checking the gallery. We’ll continue automatically. HSV color matching is also available.")}</p>
       <div class="stack">${btn("hsv",t("先用 HSV 仅比较毛色","Use HSV colors instead"),"outline")}${back("edit",t("返回调整","Adjust photo"))}</div></div>`;
+  }
+
+  function leadComparison(items,tile) {
+    const row=(title,leader)=>{
+      const name=leader.index===null?t("很接近","Too close"):esc(d.choices[leader.index].name);
+      const margin=leader.index===null?"&lt;0.001":leader.gap.toFixed(3);
+      return `<div><span>${title}</span><b>${name}</b><span>${t("差","Gap")} ${margin}</span></div>`;
+    };
+    const before=shortlistLead(items), after=shortlistLead(items,tile);
+    if(!before||!after)return "";
+    return `<div class="shortlist64">
+      <b>${t("只看原三位，谁领先？","Who leads among these three?")}</b>
+      ${row(t("原图","Original"),before)}${row(t("遮挡后","Masked"),after)}
+      <small>${t("差值取前两名的分数之差。未重排完整图库。","Gap between the top two scores. Other pets were not rescored.")}</small>
+    </div>`;
   }
 
   function lens() {
@@ -348,8 +390,8 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
       </div><div class="reading" aria-live="polite">
         <div class="kicker">${method()}　·　${t("余弦相似度","Cosine similarity")} ${item.score.toFixed(3)}</div>
         ${ai?`<p class="insight">${esc(insight)}</p>
-        <small>${t("点一个方格，查看用整图均色遮住它时的分数变化。","Choose a tile to see the effect of masking it with the image’s mean color.")}</small>
-        ${area===null?"":`<p class="delta">${locations[area]}　${item.score.toFixed(3)} → ${(item.score-delta).toFixed(3)}　${t("变化","Change")} ${delta>0?"−":delta<0?"+":""}${Math.abs(delta).toFixed(3)}</p>`}`:""}
+        <small>${t("点一个方格，查看用模型输入区的均色遮住它时的分数变化。","Choose a tile to see the effect of masking it with the mean color of the model’s input.")}</small>
+        ${area===null?"":`<p class="delta">${locations[area]}　${item.score.toFixed(3)} → ${(item.score-delta).toFixed(3)}　${t("变化","Change")} ${delta>0?"−":delta<0?"+":""}${Math.abs(delta).toFixed(3)}</p>${leadComparison(e.items,area)}`}`:""}
         <h3>${ai?t("另看相似颜色 · HSV","Also in common · HSV"):t("相似颜色 · HSV","Colors in common · HSV")}</h3>
         <div class="palette">${palette||t("两张照片未落入相同色组。","No shared color bins.")}</div>
         <small>${t("色块近似表示主要色组，百分比是它们对 HSV 相似度的贡献。","Swatches approximate the leading color groups. Percentages show each group’s share of HSV similarity.")} ${ai?t("颜色分析不参与 DINOv2 排序。","This separate color check does not affect DINOv2 ranking."):""}</small>
@@ -363,6 +405,7 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
       <div class="matchTitle"><div><h1>${t("哪一位最像它？","Who looks most alike?")}</h1>
       <p>${t("选一位伙伴一起创作，或比较下方的相似线索。","Choose a twin to create with, or explore the clues below.")} <span class="tag">${method()}</span></p></div>
       <div class="original">${frame("avatar")}${t("原照","Your pet")}</div></div>
+      <small>${t("选定伙伴后，服务器会加密保存制图素材和成图，最多可恢复 10 分钟。请保留原标签页。","After you choose a twin, the server encrypts the design inputs and artwork for recovery for up to 10 minutes. Keep this tab open.")}</small>
       <div class="trio" style="--count:${count}">${d.choices.map((c,i)=>btn("pick",`<span class="portrait"><img src="${c.url}" alt=""><b>0${i+1}</b></span>
         <strong>${esc(c.name)}</strong><span class="choose">${t("一起创作","Choose")} ${icon("next",17)}</span>`,"candidate",`data-id="${i}"`)).join("")}</div>
       <div id="clues">${lens()}</div>
@@ -589,6 +632,10 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
       gallery:d.stage==="edit"?"":t("图库或授权记录校验失败，已停止展示。请检查图库并重启应用。","The demo gallery failed verification. Check the gallery and restart."),
       empty:t("没有可用的同类伙伴，请换一张照片。","No matches found. Try another photo."),
       busy:t("工作室繁忙，照片仍在，请稍后重试。","The studio is busy. Your photo is still here. Please try again shortly."),
+      print_timeout:t("这次制作超时了。照片仍在，请重新选择作品。","Rendering timed out. Your photo is here. Please choose the artwork again."),
+      print_failed:t("作品暂时无法生成。照片仍在，请稍后再试。","Could not render the artwork. Your photo is here. Please try again shortly."),
+      print_storage:t("未能保存制作任务，请稍后再试。","Could not save the artwork request. Please try again shortly."),
+      not_applied:t("尚未应用更改。已保留昵称和寄语，请检查预览后再试。","Edits have not been applied. We kept your name and note. Check the preview and try again."),
       explanation:t("暂时无法复核相似线索，仍可选择伙伴。","Clues unavailable. You can still choose a twin."),
       details:t("请检查昵称和寄语，去掉表情或生僻字。昵称请用文字、数字或短横线。","Check your name and note. Remove emoji or unsupported characters. Use letters, numbers or hyphens for names."),
       amount:t("请选择模拟资助金额。","Select a demo amount."),
@@ -622,9 +669,11 @@ export default function mount({data:d, parentElement, setTriggerValue}) {
     return `<dialog aria-labelledby="helpTitle">${btn("close",icon("clear"),"quiet close",'aria-label="'+t("关闭","Close")+'"')}
       <h2 id="helpTitle">${t("关于 PawTwin","About PawTwin")}</h2>
       <h3>${t("怎么找伙伴？","How does matching work?")}</h3><p>${t("上传有权使用的单宠照，确认猫或狗。默认使用 DINOv2 比较外观，HSV 备用模式只比较颜色。系统无法验证照片中是否有宠物。","Use a single-pet photo you have rights to. Choose cat or dog. DINOv2 compares appearance. HSV compares colors only. Neither checks for pets.")}</p>
-      <h3>${t("照片会保存在哪里？","Where do photos go?")}</h3><p>${t("浏览器先转正照片、将长边限制为 1920 像素，重绘后仅发送副本，不发送文件名或原图 EXIF。应用服务端在会话中处理副本、昵称和寄语，用于匹配与创作，不用于训练。重新开始会清除当前应用视图中的照片和卡片，不会删除已下载文件。分享前请检查可见信息。","Your browser orients the image, limits the long edge to 1,920 px and sends a redrawn copy without the original filename or EXIF. The app server uses the copy, nickname and note in your session to match and create designs, never for training. Starting over clears the photo and card from this view. Downloads remain on your device. Check visible details before sharing.")}</p>
-      <h3>${t("模拟资助会扣款吗？","Does this charge me?")}</h3><p>${t("不会。图库采用开放许可的真实照片，宠物名为演示昵称，暖爪之家是虚构的机构。所有作品都免费。模拟账本保留单号、金额、状态、时间、随机会话摘要和限流汇总。","No. Real photos use illustrative pet names. Warm Paws is fictional. All designs are free. The demo ledger keeps order IDs, amounts, statuses, times, random session digests and rate-limit totals.")}</p>
-      <h3>${t("匿名统计包含什么？","What are anonymous counts?")}</h3><p>${t("默认关闭。勾选后，应用服务端汇总步骤、下载点击、跳过、首次制卡冷却状态、异常信号及操作与检索耗时区间。检索按模型区分，操作间隔可能包含停留或离开页面的时间。问卷独立自愿提交。统计不关联照片、名字或订单。重新开始会关闭统计，已汇总的数字保留。防重复下单始终生效。","Off by default. Opting in counts steps, clicks, skips, first-card cooldown, safety signals and time ranges on the app server. Timings include idle time and search by model. Surveys are voluntary and separate. Analytics have no photos, names or order IDs. Restarting switches counting off and keeps past totals. Duplicate order protection always applies.")}</p></dialog>`;
+      <h3>${t("照片会保存在哪里？","Where do photos go?")}</h3><p>${t("浏览器发送重绘的照片副本，长边不超过 1920 像素，不含原文件名或 EXIF。照片不用于训练。制作高清作品时，服务器会加密保存所选画面、制图设置、昵称、寄语和成图，供中断后恢复。请保留原标签页，不要刷新或换设备。","Your browser sends a redrawn copy up to 1,920 px on its longest side, without the original filename or EXIF. Photos are never used for training. For HD recovery, the server encrypts the selected image area, settings, nickname, message and artwork before storage. Keep this tab open. Reloading or switching devices loses access.")}</p>
+      <p>${t("恢复副本最多有效 10 分钟。浏览器确认收到、重新开始、换发入口或删除空间都会清除相应副本。停机时过期的记录在下次启动时清理。已下载的文件由你保管。","The recovery copy expires within 10 minutes. Acknowledging the image, starting over, renewing access or deleting the room clears that copy. If it expires during downtime, the service clears it on restart. You manage your downloads.")}</p>
+      <h3>${t("模拟资助会扣款吗？","Does this charge me?")}</h3><p>${t("不会。暖爪之家是虚构的机构，所有作品免费。服务器加密保存共用基金月报草稿和报告。个案支出草稿在批准前对资助人隐藏。个案编号、类别、模拟单号、金额、状态、时间和会话摘要以明文保存。请勿填写真实付款资料。","No. Warm Paws is fictional. All designs are free. The server encrypts shared fund monthly drafts and reports. Supporters cannot see case expenses before approval. Case IDs, categories, order IDs, amounts, statuses, times and session digests are stored in plain text. Do not enter real payment details.")}</p>
+      <h3>${t("服务会记录什么？","What does the service track?")}</h3><p>${t("本机运行监控汇总请求次数、耗时、错误和队列状态，不收集照片、私信或访问凭证。防重复下单始终生效。","Local monitoring summarizes request counts, timing, errors and queue status. It excludes photos, private letters and access credentials. Duplicate order protection stays on.")}</p>
+      ${d.study_done?"":`<h3>${t("匿名统计包含什么？","What are anonymous counts?")}</h3><p>${t("默认关闭。勾选后，应用服务端汇总步骤、下载点击、跳过、首次制卡冷却状态、异常信号及操作与检索耗时区间。检索按模型区分，操作间隔可能包含停留或离开页面的时间。问卷独立自愿提交。统计不关联照片、名字或订单。重新开始会关闭统计，已汇总的数字保留。防重复下单始终生效。","Off by default. Opting in counts steps, clicks, skips, first-card cooldown, safety signals and time ranges on the app server. Timings include idle time and search by model. Surveys are voluntary and separate. Analytics have no photos, names or order IDs. Restarting switches counting off and keeps past totals. Duplicate order protection always applies.")}</p>`}</dialog>`;
   }
 
   function render() {

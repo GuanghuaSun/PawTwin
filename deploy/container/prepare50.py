@@ -11,8 +11,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 LOCK = "deploy/requirements-linux-amd64.lock"
 PINS = {
-    LOCK: "496a3eb38b0f817a005da4092ca599d4bc1c79e0d8dc19f8e4a52587238686d2",
-    "deploy/packages.json": "aa22a8eea695d54c91dca4576d88b767282a9140b469a230f2b6a2f6a64abbb1",
+    LOCK: "f74ac1baace33a42432eb0b28b0b27a12fe4b4f355ce962672b98bfcfb8d67ea",
+    "deploy/packages.json": "5cbd04486e98a816b15eb8f89ed919d8ca529daf1708594304fac9f8333c9172",
     "assets.sha256": "fbd90fe95f8210a6418b280efbb1d8ac6b15c2364781ddce493cb7dedc6e747f",
     "tests/reference41.json": "b3c24417e79ce21dd04715ce4fa0ad36177f1a7f54497ca99cb21ebb5c1a03d1",
 }
@@ -23,9 +23,9 @@ deploy/notices/DINOv2-LICENSE.txt deploy/notices/README.md deploy/notices/PHOTO-
 MODULES = """
 __init__ competition_card competition_flow competition_search
 competition_vectors dino_cpu explain45 framing fund_metrics fund47 gallery27_pin gallery27
-inference29 link36 mail47 pals47 preprocessing prints45
+inference29 link36 mail47 pals47 preprocessing prints45 print_store58 print_schedule62 monitor59 vault59
 receipt36 retrieval rooms39 run36 run39 showcase45 studio_ui support
-trial34 ux_metrics vit
+trial34 ux_metrics vit serve55 asgi55
 """.split()
 WEB = {
     "connect36": "desk.html desk.js owner.html owner.js transparency.css transparency.js",
@@ -71,12 +71,14 @@ def stage(dest, wheels, fonts, root=ROOT):
              if p.is_file() and p.suffix in {".py", ".css", ".js", ".html", ".svg"}}
     require(files == {p for p in paths if p.startswith("src/")}, "Review the RC8 source allowlist")
     manifest = {name: copy(root / name, app / name, digest) for name, digest in paths.items()}
-    require((app / "VERSION").read_text("ascii").strip() == "1.0.0-rc.8.2", "Wrong release")
+    require((app / "VERSION").read_text("ascii").strip() == "1.0.0-rc.8.3", "Wrong release")
     deps = json.loads((app / "deploy/packages.json").read_bytes())
     packages = deps["packages"]
-    require(deps["lock_sha256"] == manifest[LOCK] and len(packages) == 12, "Wrong CPU lock")
+    require(deps["lock_sha256"] == manifest[LOCK] and len(packages) == 18
+            and {"uvicorn", "h11", "click", "cryptography"} <= packages.keys(), "Wrong CPU and ASGI lock")
     for item in packages.values():
         name = item["wheel"]
+        require(Path(name).name == name and name.endswith(".whl"), "Expected a wheel filename")
         target = dest / "wheels" / name
         copy(wheels / name, target, item["sha256"])
         require(target.stat().st_size == item["wheel_bytes"], "Wheel size mismatch")

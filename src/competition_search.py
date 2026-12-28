@@ -13,7 +13,7 @@ from time import monotonic, perf_counter
 import numpy as np
 from PIL import Image, ImageOps
 
-from .retrieval import SearchService
+from .retrieval import SearchService, ShortlistBaseline
 from . import gallery27
 from .gallery27_pin import GALLERY_SHA as _GALLERY_SHA
 from .competition_vectors import get_vectors
@@ -121,7 +121,7 @@ def build_index(references, species, encoder):
     return GalleryIndex(species, encoder, entries, [])
 
 
-def _timed_search(service, photo, original_hash):
+def _timed_search(service, photo, original_hash, generation=None):
     """Time only query preprocessing and feature extraction, once per search."""
     encoder = service.index.encoder
     elapsed = None
@@ -135,7 +135,7 @@ def _timed_search(service, photo, original_hash):
 
     # Shallow copies keep the weights and gallery shared, the timer request-local.
     index = replace(service.index, encoder=replace(encoder, encode=encode))
-    report = replace(service, index=index).search(photo, original_hash=original_hash)
+    report = replace(service, index=index).search(photo, original_hash=original_hash, generation=generation)
     report["encode_seconds"] = elapsed
     return report
 
@@ -145,6 +145,7 @@ class _Engine:
 
     def __init__(self, method):
         self.method = method
+        self._generation_key = object()
         self._lock = inference_gate(method)
         self._retired = False
         self._services = {}
@@ -218,6 +219,8 @@ class _Engine:
                     raise ValueError("Changed reference")
             image = asset.open()
             self.check_current()
+            # Only verified, immutable gallery assets may supply a shared right-hand layer.
+            image._pawtwin_reference = asset
             return image, asset.url
         except (OSError, ValueError) as error:
             self._invalidate("gallery_error")
@@ -246,7 +249,7 @@ class _Engine:
         if self.method == "dinov2" and max(photo.size) > 64 * min(photo.size):
             raise ValueError("Image is too narrow for a square crop")
 
-    def explain(self, photo, species, files):
+    def explain(self, photo, species, files, *, baseline=None):
         """Explain one server-side shortlist with the same resource gate as ranking."""
         from .explain45 import evidence
 
@@ -262,7 +265,12 @@ class _Engine:
         with self._lock.explanation():
             self.check_current()
             try:
-                result = evidence(photo, self.method, index.encoder, pairs, preview)
+                scores = None
+                if (self.method == "dinov2" and isinstance(baseline, ShortlistBaseline)
+                        and baseline.generation is self._generation_key and baseline.species == species
+                        and baseline.files == tuple(files) and baseline.digest == pixel_hash(photo)):
+                    scores = baseline.scores
+                result = evidence(photo, self.method, index.encoder, pairs, preview, baseline_scores=scores)
             except (OSError, RuntimeError, ValueError, ArithmeticError) as error:
                 # A failed explanation must not retire a working search service.
                 raise ModelUnavailable("No explanation available") from error
@@ -274,7 +282,7 @@ class _Engine:
         with self._lock:
             self.check_current()
             try:
-                result = _timed_search(self._services[species], photo, original_hash)
+                result = _timed_search(self._services[species], photo, original_hash, self._generation_key)
             except Exception as error:
                 self.check_current()
                 self._invalidate("model_error")

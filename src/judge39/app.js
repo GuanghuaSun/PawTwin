@@ -86,7 +86,7 @@ byId("close").onclick = () => {
   if (confirm(en ? "Delete this room and its simulated ledger now? This cannot be undone." : "立即清除本次演练空间和模拟账本？清除后无法恢复。")) act("close");
 };
 byId("renew").onclick = () => {
-  if (confirm(en ? "Replace all three role links? Old tabs lose access and unsaved changes. Saved records remain until expiry." : "换发三个入口？原标签页和未保存内容将失效。已保存记录保留至到期。")) act("renew");
+  if (confirm(en ? "Renew all three role links? First wait for recovery in the original tab and save your artwork. Old links and tabs will lose access. Unsaved edits and unclaimed print jobs will be deleted. The ledger keeps its original expiry." : "换发三个入口？请先在原标签页等待恢复并保存作品。换发将撤销原访问权限，删除未保存的修改和未签收的制图任务。账本保留至原到期时间。")) act("renew");
 };
 for (const button of document.querySelectorAll("[data-role],[data-case-role]")) {
   button.onclick = () => {

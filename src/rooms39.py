@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import sqlite3
 import stat
 from threading import Lock
 import time
@@ -45,14 +46,20 @@ class Ledger:
 
 
 @contextmanager
-def routing():
+def routing(*, test_only=False):
     # Install once for this dedicated server, never switch process globals per request.
-    original = support.DB
-    support.DB = Ledger()
-    try:
-        yield
-    finally:
-        support.DB = original
+    from . import vault59
+    from contextlib import nullcontext
+    # Only isolated fixture tests may use a short-lived, in-memory key.
+    scope = vault59.mounted(vault59.Vault(secrets.token_bytes(32))) if test_only else nullcontext()
+    with scope:
+        vault59.current()
+        original = support.DB
+        support.DB = Ledger()
+        try:
+            yield
+        finally:
+            support.DB = original
 
 
 @contextmanager
@@ -105,8 +112,11 @@ class Room:
     roles: dict = field(default_factory=dict)
     events: deque = field(default_factory=deque)
     retired: bool = False
+    prints: object = field(default=None,repr=False)
 
     def forget(self):
+        if self.prints:
+            self.prints.forget(self.manager)
         with selected(self.path):
             self.owners.expire(force=True)
         self.roles.clear()
@@ -144,6 +154,7 @@ class Rooms:
         self.lock = Lock()
         self.live = {}
         self.events = deque()
+        self.prints = None
         self.cleanup_ok = True
         for item in self.folder.iterdir():
             name = item.name
@@ -166,6 +177,15 @@ class Rooms:
                 deadline = self.ticks() + min(self.ttl, int(expires) - self.clock())
                 self.live[key] = Room(path, int(expires), key, deadline, retired=retired)
         self.sweep()
+
+    def enable_prints(self):
+        # The ASGI station calls this once after taking its exclusive state lock.
+        from .print_store58 import PrintStore
+        self.prints=PrintStore(self.folder.parent,self.clock)
+        for room in self.live.values():
+            room.prints=self.prints
+            room.owners.session_key=fingerprint
+        self.prints.recover(self)
 
     def remaining(self, room):
         # A backwards wall-clock correction must not extend an active demo.
@@ -190,6 +210,11 @@ class Rooms:
                 ok = False
             finally:
                 room.lock.release()
+        if self.prints:
+            try:
+                self.prints.sweep()
+            except (OSError,sqlite3.Error,ValueError):
+                ok=False
         self.cleanup_ok = ok
 
     def remove(self, room):
@@ -215,7 +240,9 @@ class Rooms:
             if not NAME.fullmatch(path.name):
                 raise ValueError("Invalid system clock")
             path.touch(mode=0o600, exist_ok=False)
-            room = Room(path, expires, key, self.ticks() + self.ttl)
+            room = Room(path, expires, key, self.ticks() + self.ttl, prints=self.prints)
+            if self.prints:
+                room.owners.session_key=fingerprint
             try:
                 link36.desk(path, run36.current())
                 ttl = self.remaining(room)
@@ -287,7 +314,12 @@ class Rooms:
             if role == "owner":
                 if path == "/begin" and len(room.owners.live) >= 2:
                     raise Capacity
-                if path != "/begin" and session not in room.owners.live:
+                if path != "/begin" and room.owners.session_key(session) not in room.owners.live:
                     raise PermissionError
-                return room.owners.request(path, data, session)
+                result=room.owners.request(path, data, session)
+                if path=="/begin" and self.prints:
+                    from .print_store58 import Delivery
+                    key=fingerprint(result["token"])
+                    room.owners.live[key].studio._delivery=Delivery(self.prints,room.manager,digest,key,room.expires)
+                return result
             return room.office.request(path, data, room.office.key)

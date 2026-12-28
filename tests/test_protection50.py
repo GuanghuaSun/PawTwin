@@ -1,12 +1,11 @@
 """Exercise RC8 room and ledger invariants exclusively on temporary synthetic data."""
 from concurrent.futures import ThreadPoolExecutor
-from email.message import Message
-from io import BytesIO
+import asyncio
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Barrier
 from unittest import TestCase
-from unittest.mock import Mock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 from src import mail47, receipt36, rooms39, run39, support
 
@@ -14,7 +13,7 @@ from src import mail47, receipt36, rooms39, run39, support
 class ProtectionTests(TestCase):
     def setUp(self):
         self.state = Path(self.enterContext(TemporaryDirectory())).resolve()
-        self.enterContext(rooms39.routing())
+        self.enterContext(rooms39.routing(test_only=True))
         self.now, self.ticks = 1800000000, 50
         self.rooms = self.restart()
         self.keys = self.rooms.create()
@@ -265,11 +264,13 @@ class ProtectionTests(TestCase):
         self.assertEqual(probe.check()[1], 503)
 
     def test_incomplete_body_cannot_create_a_room(self):
-        request = Mock(path="/room", headers=Message(), rfile=BytesIO(b"{}"))
-        request.headers["Host"] = "127.0.0.1:8739"
-        request.headers["Origin"] = "http://127.0.0.1:8739"
-        request.headers["Content-Type"] = "application/json"
-        request.headers["Content-Length"] = "3"
-        run39.Handler.do_POST(request)
-        request.respond.assert_called_once_with({}, 400)
-        request.server.rooms.request.assert_not_called()
+        from src.asgi55 import Application
+        request = Application(Mock(), {"127.0.0.1:8739"}, {}, Mock())
+        scope = dict(type="http", method="POST", path="/room", raw_path=b"/room", query_string=b"",
+                     headers=[(b"host", b"127.0.0.1:8739"), (b"origin", b"http://127.0.0.1:8739"),
+                              (b"content-type", b"application/json"), (b"content-length", b"3")])
+        send = AsyncMock()
+        receive = AsyncMock(return_value={"type": "http.request", "body": b"{}"})
+        asyncio.run(request(scope, receive, send))
+        self.assertEqual(send.await_args_list[0].args[0]["status"], 400)
+        request.rooms.request.assert_not_called()

@@ -8,6 +8,16 @@ const photo=id=>"/photo/"+id+".jpg";
 const newCount=p=>p.letters.filter(l=>!l.seen).length;
 const ended=f=>["closed","adopted"].includes(f.status);
 
+// Only reviewed care actions from this pen pal can contribute to the optional artwork.
+export function stampFor(f){
+  if(!Number.isSafeInteger(f?.spent)||f.spent<=0||!Number.isSafeInteger(f.net)||
+    f.net<f.spent||!Array.isArray(f.updates))return "";
+  const approved=f.updates.filter(u=>u.kind==="food"||u.kind==="care");
+  if(!approved.length||approved.some(u=>!Number.isSafeInteger(u.amount)||u.amount<1)||
+    approved.reduce((sum,u)=>sum+u.amount,0)!==f.spent)return "";
+  return new Set(approved.map(x=>x.kind)).size===2?"both":approved[0].kind;
+}
+
 export function bindMail(studio){
   const host=document.getElementById("letters48"), button=document.getElementById("mail48");
   const shell=host.attachShadow({mode:"open"});
@@ -15,6 +25,8 @@ export function bindMail(studio){
   const q=s=>shell.querySelector(s), main=q("main"), flash=q("aside");
   let lang="zh",state={pals:[]},catalog=null,id="",nick="",owner=false,species="dog",batch=0;
   let screen="list",topic="seat",chosen=null,replyTo=null,body="",price=null,advance=false;
+  let stamped=null;
+  const stampedHere=(p,l)=>stamped?.pet===p.id&&l&&stamped.issue===l.id&&stampFor(p.fund);
   let busy=false,closed=false,timer,returnTop=0,suggested="",resume=null;
   const t=(cn,en)=>lang==="en"?en:cn;
   const day=d=>t("第 "+d+" 天","Day "+d);
@@ -40,8 +52,8 @@ export function bindMail(studio){
     clearTimeout(timer);flash.textContent=s;flash.hidden=false;
     timer=setTimeout(()=>flash.hidden=true,5000);
   }
-  async function post(data){
-    const r=await fetch("/pals",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  async function post(data,signal){
+    const r=await fetch("/pals",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal});
     if(!r.ok||closed)throw Error();
     return r.json();
   }
@@ -69,8 +81,11 @@ export function bindMail(studio){
     if("pledge" in d)return q("#orders");
     if("sub" in d)return q("[data-sub]");
     if("lang" in d)return q("[data-lang]");
+    if("stamp" in d)return q("[data-stamp]");
+    if("stamped" in d)return q("#card");
     if("refresh" in d)return q("[data-refresh]");
     if("next" in d)return q(".pick");
+    if("surprise" in d)return q("h1");
     if("unlink" in d)return q("#note")||q(".prompts button");
     if(d.nav)return q("nav [aria-pressed=true]");
     if(d.price)return q("[data-pledge]");
@@ -79,8 +94,57 @@ export function bindMail(studio){
     }
     return control?.isConnected?control:landing();
   };
+  let away=null, pendingRead=null;
+  const onTrail=()=>!closed&&!busy&&!host.hidden&&screen==="trail"&&!advance&&!price&&pal();
+  function abandonRead(){
+    away=null;
+    pendingRead?.abort();
+    pendingRead=null;
+  }
+  // Reconcile the open progress panel once on return. Never repeat a gift or a calendar action.
+  async function visibility(){
+    if(document.hidden){
+      abandonRead();
+      if(onTrail())away=id;
+      return;
+    }
+    if(away!==id||!onTrail())return;
+    away=null;
+    const before=state, box=q("#progress64"), read=new AbortController();
+    if(!box)return;
+    pendingRead=read;
+    const valid=()=>pendingRead===read&&!document.hidden&&onTrail()&&state===before&&box.isConnected;
+    const timeout=setTimeout(()=>read.abort(),8000);
+    try{
+      const next=await post({op:"read"},read.signal);
+      if(!valid()||read.signal.aborted||!Number.isSafeInteger(next.version)||next.version<before.version)return;
+      const updated=next.pals.find(p=>p.id===id);
+      if(!updated)throw Error();
+      const changed=JSON.stringify(pal().fund)!==JSON.stringify(updated.fund);
+      // Preserve the other tabs, photo credit disclosure and their keyboard focus.
+      state=next;
+      const detail=q("[data-paltime]"), inbox=q("nav [data-nav=letters]");
+      if(detail)detail.textContent=pairLabel(updated);
+      if(inbox)inbox.textContent=inboxLabel(updated);
+      if(!changed)return;
+      const active=shell.activeElement;
+      const restore=active&&box.contains(active)&&(active.matches("[data-refresh]")?"[data-refresh]":'[data-nav="letters"]');
+      const y=scrollY;
+      box.innerHTML=finance(updated);
+      if(restore)box.querySelector(restore)?.focus({preventScroll:true});
+      window.scrollTo(0,y);
+      notify(t("救助进展已更新。","Care record updated."));
+    }catch{
+      if(valid())notify(t("暂时无法核对。请点刷新。","Could not check the case. Try Refresh."));
+    }finally{
+      clearTimeout(timeout);
+      if(pendingRead===read)pendingRead=null;
+    }
+  }
+  document.addEventListener("visibilitychange",visibility);
   async function run(fn,control,keyboard=false){
     if(busy||closed)return;
+    abandonRead();
     busy=true;main.inert=true;
     try{await fn()}catch{
       if(!closed){
@@ -107,7 +171,7 @@ export function bindMail(studio){
   function hide(){
     host.hidden=true;
     document.body.classList.remove("mailMode");
-    main.replaceChildren();flash.hidden=true;
+    main.replaceChildren();flash.hidden=true;stamped=null;
     button.textContent=t("宠物笔友","Pen Pals");
     body=nick=""; chosen=replyTo=price=resume=null;advance=false;
     window.scrollTo(0,returnTop);
@@ -117,7 +181,7 @@ export function bindMail(studio){
     const changed=lang!==value;
     lang=value;
     button.textContent=host.hidden?t("宠物笔友","Pen Pals"):t("回到工坊","Back to studio");
-    if(changed&&!host.hidden&&catalog)paint();
+    if(changed&&!host.hidden&&catalog){abandonRead();paint()}
   }
   function navigate(where,top=true){
     clearTimeout(timer);
@@ -127,7 +191,7 @@ export function bindMail(studio){
     if(top)window.scrollTo(0,0);
   }
   function select(pet,fromStudio=false){
-    id=pet; chosen=replyTo=resume=null;body="";topic="seat";owner=fromStudio;
+    stamped=null;id=pet; chosen=replyTo=resume=null;body="";topic="seat";owner=fromStudio;
     if(!fromStudio)nick="";
     navigate(pal()?"letters":"meet");
   }
@@ -181,6 +245,7 @@ export function bindMail(studio){
     resume=story;id=story.id;owner=story.owner;nick=body="";chosen=replyTo=null;topic="seat";
     navigate("meet");
   }
+  const availablePals=()=>Object.keys(catalog).filter(k=>catalog[k].species===species&&!state.pals.some(p=>p.id===k));
   function list(){
     const featured=species==="cat"?"cat04":"dog30";
     const ids=[featured,...Object.keys(catalog).sort().filter(k=>catalog[k].species===species&&k!==featured)];
@@ -189,10 +254,11 @@ export function bindMail(studio){
     return `${state.pals.length?`<div class="grid shelf">${state.pals.map(p=>`<button class="friend" data-pick="${p.id}">${portrait(catalog[p.id],"avatar")}<span><b>${esc(catalog[p.id].name)}</b><br>${newCount(p)?t(newCount(p)+" 封新信",newCount(p)+" unread"):day(p.day)}</span> →</button>`).join("")}</div>`:""}
       <div class="eyebrow">01　/　${t("遇见","SAY HELLO")}</div>
       <h1>${t("想给谁写第一封信？","Who would you like to write to?")}</h1>
-      <p>${t("自己收信，或替宠物捎个口信。","Write as yourself or on behalf of a pet.")}</p>
+      <p>${t("不用养宠物，也能收到写给你的信。先挑一位笔友，或让我们从还没通信的伙伴中随机选一位。","Write as yourself or for a pet. Pick a friend, or let chance introduce you to someone new.")}</p>
       ${storyEntry()}
       <div class="row"><button data-species="dog" ${pressed(species==="dog")}>${t("狗狗","Dogs")}</button>
       <button data-species="cat" ${pressed(species==="cat")}>${t("猫咪","Cats")}</button>
+      ${state.pals.length<12&&availablePals().length?`<button class="surprise64" data-surprise>${species==="cat"?t("随机认识一只猫","Surprise me with a cat"):t("随机认识一只狗","Surprise me with a dog")}</button>`:""}
       <button data-next class="link">${t("换三位","Next three")}　${batch+1}/10 ↻</button></div>
       <div class="grid">${items.map(m=>`<button class="pick" data-pick="${m.id}">${portrait(m)}<span><b>${esc(m.name)}</b>${t("选它","Choose")} →</span></button>`).join("")}</div>
       ${credits([...new Set([...existing,...items])])}`;
@@ -205,17 +271,19 @@ export function bindMail(studio){
       <p>${owner?t("这封信写给你的宠物。","This letter is for your pet."):t("这封信写给你。","This letter is for you.")} ${t("书签只打开本章，重新开始一段通信。不会恢复昵称、私信、资助或订阅。","The bookmark opens this chapter in a new conversation. No nickname, private letters, gifts or subscriptions carry over.")}</p>`:`<div class="eyebrow">${id===suggested?t("来自你的纪念作品","FROM YOUR KEEPSAKE"):t("初次见面","FIRST LETTER")}</div>
       <h1>${t("让 "+name+" 给谁回信？","Who should "+name+" write to?")}</h1>
       <div class="row"><button data-to="human" ${pressed(!owner)}>${t("写给我","Me")}</button><button data-to="pet" ${pressed(owner)}>${t("写给我的宠物","My pet")}</button></div>`}
-      <label>${owner?t("宠物昵称","Pet nickname"):t("你的昵称","Your nickname")} · ${t("选填","Optional")}<input maxlength="16" id="nick" autocomplete="off" value="${esc(nick)}" placeholder="${owner?t("小伙伴","Little friend"):t("朋友","Friend")}"></label>
-      <p>${t("只用昵称，不留联系方式。信件与模拟账目保存在当前体验空间，结束或到期即清除。机构看不到私人信件。","Use a nickname, no contact details. Letters and simulated records disappear when the demo ends or expires. Staff cannot read your letters.")}</p>
+      <label>${owner?t("宠物昵称","Pet nickname"):t("你的昵称","Your nickname")} · ${t("选填","Optional")}<input maxlength="16" id="nick" autocomplete="off" spellcheck="false" value="${esc(nick)}" placeholder="${owner?t("小伙伴","Little friend"):t("朋友","Friend")}"></label>
+      <p>${t("请用化名，不留联系方式。服务器加密保存昵称和自写短笺，删除空间或到期后清理。持有本空间主人入口的人都能读信，填报端和复核端不显示私信。","Use a nickname and leave out contact details. The server encrypts nicknames and custom notes until room deletion or expiry. Anyone with this room’s owner access can read your letters. Staff and reviewer views exclude them.")}</p>
       <button class="primary" data-meet ${state.pals.length>=12?"disabled":""}>${state.pals.length>=12?t("笔友册已满","Pen pal limit reached"):resume?t("打开本章","Open chapter"):t("开始通信","Start writing")} →</button>
       <p class="minor">${t("通信免费。没有真实寄送、领养或自动扣款。","Free to write. No real delivery, adoption or automatic charges.")}</p></div>
       <div><div class="meet-photo"><figure>${portrait(subject())}<figcaption>${name} <span>PAW MAIL</span></figcaption></figure></div>${credits([subject()])}</div></section>`;
   }
+  const pairLabel=p=>(p.owner?t("宠物之间的信","Pet to pet"):t("写给我的信","Letters to me"))+" · "+day(p.day)+" · "+t("模拟时间","Demo time");
+  const inboxLabel=p=>t("通信","Letters")+(newCount(p)?" · "+newCount(p):"");
   function tabs(p){
     const m=subject();
     return `<div class="pair">${portrait(m,"avatar")}<div><h2>${esc(p.nick)} &amp; ${esc(m.name)}</h2>
-    <small>${p.owner?t("宠物之间的信","Pet to pet"):t("写给我的信","Letters to me")} · ${day(p.day)} · ${t("模拟时间","Demo time")}</small></div></div>
-    <nav aria-label="${t("笔友与个案","Pen pal and care record")}">${[["letters",t("通信","Letters")+(newCount(p)?" · "+newCount(p):"")],["gift",t("定向资助","Support")],["trail",t("救助进展","Progress")]].map(([key,v])=>`<button data-nav="${key}" ${pressed(screen===key)}>${v}</button>`).join("")}</nav>`;
+    <small data-paltime>${pairLabel(p)}</small></div></div>
+    <nav aria-label="${t("笔友与个案","Pen pal and care record")}">${[["letters",inboxLabel(p)],["gift",t("定向资助","Support")],["trail",t("救助进展","Progress")]].map(([key,v])=>`<button data-nav="${key}" ${pressed(screen===key)}>${v}</button>`).join("")}</nav>`;
   }
   function letters(p){
     const l=current(p), name=esc(subject().name);
@@ -228,7 +296,7 @@ export function bindMail(studio){
     <h3>${t("今天想对 "+name+" 说什么？","A note for "+name)}</h3>
     ${parent?`<div class="quote">↖ ${esc(lines(parent)[0])} <button class="link" data-unlink>${t("取消引用","Unlink")}</button></div>`:""}
     <div class="prompts">${Object.entries(prompts()).map(([k,v])=>`<button data-topic="${k}" ${pressed(k===topic)}>${v}</button>`).join("")}</div>
-    ${topic==="note"?`<label>${t("最多 80 字，请勿填写个人信息","Up to 80 characters, no personal details")}<textarea rows="2" maxlength="80" id="note">${esc(body)}</textarea></label>`:""}
+    ${topic==="note"?`<label>${t("最多 80 字，请勿填写个人信息","Up to 80 characters, no personal details")}<textarea rows="2" maxlength="80" id="note" autocomplete="off" spellcheck="false">${esc(body)}</textarea></label>`:""}
     <button class="primary wide" data-send ${limit?"disabled":""}>${limit?t("已达通信上限","Letter limit reached"):t("寄出问候，收一封回信","Send & get a reply")} →</button>
     <p class="minor">${t("预写的想象故事，不代表真实近况。自写短笺使用通用回信，不分析私信内容。","Fictional, prewritten replies. Custom notes get a general reply without analyzing your message.")}</p></div>
     <section class="panel schedule"><div class="eyebrow">${t("30 天 · 定期回信","30 DAYS · MAIL PREVIEW")}</div>
@@ -243,6 +311,8 @@ export function bindMail(studio){
       <div class="row spread"><b>${day(l.day)} · ${l.topic==="month"?chapterLabel(l.chapter):t("回信","Reply")}</b><button data-save disabled>${t("保存高清 PNG","Save PNG")} ↓</button></div>
       ${l.message?`<div class="quote">${esc(p.nick)} · ${esc(textOf(l))}${previous?`<button data-letter="${previous.id}" class="link">↖ ${t("上一封","In reply to")} · ${esc(lines(previous)[0])}</button>`:""}</div>`:""}
       ${book?`<div class="storyCode"><span>${t("新空间 → 宠物笔友 → 用书签续读","New room → Pen Pals → Have a story bookmark?")}</span><code data-bookmark>${esc(book)}</code></div>`:""}
+      ${stampFor(p.fund)?`<div class="row spread"><button data-stamp ${pressed(stampedHere(p,l))}>${t("照护纪念邮戳","Care stamp")} · ${stampedHere(p,l)?t("已加盖","On"):t("未加盖","Off")}</button>
+      <small>${t("含昵称和已复核的模拟照护类别，不含金额和编号。","Includes your nickname and reviewed care category. No amount or order ID.")}</small></div>`:""}
       <canvas id="card" role="img" aria-label="${esc(lines(l).join(" "))}"></canvas>
       <div class="row spread"><button class="primary" data-reply>${t("回这封信","Reply")}</button>
       ${p.fund.options.length?`<button data-nav="gift">${t("自愿支持 ","Support ")}${name} →</button>`:`<button data-nav="trail">${t("查看进展","See progress")}</button>`}</div>
@@ -268,6 +338,7 @@ export function bindMail(studio){
     <section class="columns"><div class="panel">
     ${detail?`<div class="row spread"><h3>${t("已复核的模拟进展","Reviewed updates")}</h3><button data-refresh>${t("刷新","Refresh")} ↻</button></div>
     <p>${t("仅展示本空间内经复核员批准的记录。创作信不代表真实近况。","Only updates approved by the reviewer in this demo appear here. Letters are fictional.")}</p>
+    ${stampFor(f)&&current(p)?`<button data-stamped>${t("打开盖有照护邮戳的回信","Open stamped letter")} →</button>`:""}
     ${f.updates.map(u=>`<div class="entry"><small>${day(u.day)}</small><h4>${kind[u.kind]} ${u.amount?money(u.amount):""}</h4></div>`).join("")}
     <div class="entry">${day(0)} · ${t("建立模拟照护个案","Demo case opened")}</div>
     <button class="primary" data-nav="letters">${t("再写一封","Write another letter")} →</button>`:`
@@ -282,7 +353,7 @@ export function bindMail(studio){
     </div><div><section class="panel" id="orders"><h3>${t("定向模拟订单","Individual gift records")}</h3>
     ${f.orders.length?f.orders.map(o=>`<div class="entry"><div class="row spread"><b>${money(o.gross)} · ${stage[o.status]}</b><small>${day(o.day)}</small></div>
     <p>${t("费用","Fee")} ${money(o.fee)} · ${t("净额","Net")} ${money(o.net)}</p><small>${t("订单","Order")} ${o.id}</small></div>`).join(""):`<p>${t("还没有订单。写信、收信均免费。","No orders yet. Writing and receiving letters is free.")}</p>`}
-    ${f.held?`<p class="notice">${t("回到评委入口，依次打开机构填报端、复核端处理定向个案，再回来刷新进展。","Switch to the first tab. Choose 02 → Open pet cases, then 03 → Review pet cases. Come back to Progress and refresh.")}</p>`:""}
+    ${f.held?`<p class="notice">${t("回到评委入口，依次打开机构填报端、复核端处理定向个案，再回到进展页。切回标签页时会自动核对一次，也可手动刷新。","Switch to the first tab. Choose 02 → Open pet cases, then 03 → Review pet cases. Progress checks once when you return to the tab. You can also press Refresh.")}</p>`:""}
     ${!detail?`<button data-nav="trail">${t("查看救助进展","See progress")} →</button>`:""}
     </section><p class="minor">${t("实际扣款与到账均为 RM 0。所有个案只在本体验空间有效。","RM 0 charged or received. All cases belong to this temporary room.")}</p></div></section>`;
   }
@@ -290,11 +361,11 @@ export function bindMail(studio){
     if(closed||host.hidden)return;
     const p=pal();
     if(!p&&screen!=="list")screen=id&&catalog[id]?"meet":"list";
-    main.innerHTML=top()+(screen==="list"?list():screen==="meet"?meet():tabs(p)+(screen==="letters"?letters(p):finance(p))+credits([subject()]));
+    main.innerHTML=top()+(screen==="list"?list():screen==="meet"?meet():tabs(p)+(screen==="letters"?letters(p):screen==="trail"?`<div id="progress64">${finance(p)}</div>`:finance(p))+credits([subject()]));
     const canvas=q("#card");
     if(canvas){
       const l=current(p),save=q("[data-save]");
-      drawCard(canvas,{...subject(),photo:photo(id),lang,to:p.nick,lines:lines(l),issue:p.letters.length-p.letters.indexOf(l),bookmark:nextBookmark(p)})
+      drawCard(canvas,{...subject(),photo:photo(id),lang,stamp:stampedHere(p,l)||"",to:p.nick,lines:lines(l),issue:p.letters.length-p.letters.indexOf(l),bookmark:nextBookmark(p)})
         .then(ok=>{if(ok)save.disabled=false})
         .catch(()=>{if(canvas.isConnected){canvas.replaceWith(document.createTextNode(lines(l).join(" ")));notify(t("信卡生成失败，请刷新信箱。","Unable to draw this card. Refresh the mailbox."))}});
     }
@@ -305,6 +376,11 @@ export function bindMail(studio){
     if("list" in d){await sync();body=nick="";resume=null;id="";navigate("list");return}
     if("resume" in d){checkBookmark();return}
     if(d.species){species=d.species;batch=0;paint();return}
+    if("surprise" in d&&screen==="list"&&state.pals.length<12){
+      const candidates=availablePals();
+      if(candidates.length)select(candidates[Math.floor(Math.random()*candidates.length)]);
+      return;
+    }
     if("next" in d){batch=(batch+1)%10;paint();return}
     if(d.pick){select(d.pick);return}
     if(d.to&&!resume){owner=d.to==="pet";nick="";paint();return}
@@ -336,9 +412,17 @@ export function bindMail(studio){
       if(!p.letters.find(x=>x.id===seq).seen)await change("open",{id:seq});
       chosen=seq;paint();q(".paper").scrollIntoView({block:"center"});return;
     }
+    if("stamp" in d||"stamped" in d){
+      const l=current(p);
+      if(!l||!stampFor(p.fund))return;
+      stamped="stamp" in d&&stampedHere(p,l)?null:{pet:p.id,issue:l.id};
+      if("stamped" in d)navigate("letters",false);
+      else paint();
+      q(".paper")?.scrollIntoView({block:"center"});return;
+    }
     if("save" in d){
       const a=document.createElement("a");a.href=q("#card").toDataURL("image/png");
-      a.download="PawTwin-"+subject().name+"-"+current(p).id+".png";a.click();return;
+      a.download="PawTwin-"+subject().name+"-"+current(p).id+(stampedHere(p,current(p))?"-care":"")+".png";a.click();return;
     }
     if("sub" in d){
       advance=false;
@@ -380,7 +464,9 @@ export function bindMail(studio){
     if(e.target.id==="note")body=e.target.value;
   });
   return {language,close(){
-    closed=true;clearTimeout(timer);main.replaceChildren();flash.replaceChildren();
+    document.removeEventListener("visibilitychange",visibility);
+    abandonRead();
+    closed=true;stamped=null;clearTimeout(timer);main.replaceChildren();flash.replaceChildren();
     state={pals:[]};nick=body=id="";button.onclick=null;catalog=null;host.hidden=true;
   }};
 }

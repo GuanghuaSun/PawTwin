@@ -12,11 +12,11 @@ Guanghua Sun licenses the original writing in this edition of PawTwin under the 
 
 ## Giving credit
 
-> PawTwin RC8.2 · Guanghua Sun · 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+> PawTwin RC8.3 · Entry build 1 · Guanghua Sun · 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Where supplied, include the source link and retain copyright, license and disclaimer notices. Identify changes and preserve earlier change notices. Avoid implying endorsement. See the [scope and examples](SCOPE.md) for mixed files.
 
-The RC5 edition updated RC4 with server-side photo notices, room timers, HTTPS configuration and an input reconstruction guide. Later editions introduced the creative studio, pen-pal stories, case review and the Shortlist Lab analysis. This edition updates licensing and performance reporting. Earlier grants remain in place.
+The RC5 edition updated RC4 with server-side photo notices, room timers, HTTPS configuration and an input reconstruction guide. Later editions introduced the creative studio, pen-pal stories, case review and the Shortlist Lab analysis. RC8.2 included explicit licensing and performance reporting. This edition updates the walkthrough, supplementary photo tests, operating guidance and fundraising analysis. Earlier grants remain in place.
 
 ## Other components
 

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from . import support
+from . import support, vault59
 
 
 class LinkError(ValueError):
@@ -104,7 +104,9 @@ class _Month:
             VALUES (?, ?, ?, ?, ?)
             ON CONFLICT(month) DO UPDATE SET revision=excluded.revision, number=excluded.number,
                 draft=excluded.draft, approved=excluded.approved
-        """, (self.month, self.revision, self.number, json.dumps(draft), json.dumps(self.approved)))
+        """, (self.month, self.revision, self.number,
+              vault59.field(conn,json.dumps(draft),"draft",self.month,self.revision,self.number),
+              vault59.field(conn,json.dumps(self.approved),"approved",self.month,self.revision,self.number)))
 
 
 def _prepare(conn, month):
@@ -135,7 +137,8 @@ def _record(conn, state, action, report):
     # Only the approved public projection belongs in the correction log.
     conn.execute("""
         INSERT INTO review_events36(month, revision, action, report) VALUES (?, ?, ?, ?)
-    """, (state.month, state.revision, action, json.dumps(report)))
+    """, (state.month, state.revision, action,
+          vault59.field(conn,json.dumps(report),"history",state.month,state.revision,action)))
 
 
 def history(db: Path, month: str):
@@ -143,9 +146,11 @@ def history(db: Path, month: str):
     with support._ledger(db) as conn:
         _prepare(conn, month)
         rows = conn.execute("""
-            SELECT action, at, report FROM review_events36 WHERE month=? ORDER BY revision DESC
+            SELECT action, at, revision, report FROM review_events36 WHERE month=? ORDER BY revision DESC
         """, (month,))
-        return [dict(action=action, at=at, report=json.loads(report)) for action, at, report in rows]
+        return [dict(action=action, at=at, report=json.loads(
+            vault59.field(conn,report,"history",month,revision,action,read=True)))
+            for action,at,revision,report in rows]
 
 
 def _read(conn, month):
@@ -163,10 +168,10 @@ def _read(conn, month):
     ).fetchone()
     if saved:
         state.revision, state.number, draft, approved = saved
-        draft = json.loads(draft)
+        draft = json.loads(vault59.field(conn,draft,"draft",month,state.revision,state.number,read=True))
         if draft and draft["version"] == state.version:
             state.draft = draft["values"]
-        state.approved = json.loads(approved)
+        state.approved = json.loads(vault59.field(conn,approved,"approved",month,state.revision,state.number,read=True))
         # New receipts can wait. If a covered receipt went missing, suppress the report.
         if not state.covered.items() <= state.orders.items():
             state.approved = None

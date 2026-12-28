@@ -127,6 +127,15 @@ html:lang(en) #when{width:10em}
     <dialog id="caseReview" aria-labelledby="caseQuestion" aria-describedby="caseText">
      <h2 id="caseQuestion"></h2>
      <p class="muted" id="caseText"></p>
+     <div id="caseReconcile" hidden>
+      <label class="field35" for="caseNet">
+       <span data-en="Simulated net received (RM)">模拟到账净额（RM）</span>
+       <input id="caseNet" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="6"
+              aria-describedby="caseNetHelp caseNetError" required disabled>
+      </label>
+      <p id="caseNetHelp" class="muted" data-en="Enter only the full simulated net for this order after fees. Never enter real payment or personal details. This exercise does not verify a real payment.">只填这笔模拟订单扣费后的全部净额。请勿填写真实付款信息或个人资料。本次演练不核验实际收款。</p>
+      <p id="caseNetError" class="error35" role="alert"></p>
+     </div>
      <div class="actions"><button id="caseConfirm" class="primary" data-en="Confirm simulation">确认模拟操作</button>
      <button id="caseCancel" class="outline" autofocus data-en="Cancel">取消</button></div>
     </dialog>

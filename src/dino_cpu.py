@@ -11,6 +11,8 @@ from PIL import Image
 import torch
 from torch.nn import functional as F
 
+from .inference29 import measuring_probes
+
 
 def pixels(image, spec):
     """Reproduce the reference resize, center crop, rescale, and normalization."""
@@ -21,7 +23,9 @@ def pixels(image, spec):
     x, y = ((n - 224) // 2 for n in size)
     data = np.asarray(resized.crop((x, y, x + 224, y + 224)))
     # The reference rescales in float64 before normalizing in float32.
-    data = (data.astype(np.float64) * (1 / 255)).astype(np.float32)
+    data = data.astype(np.float64)
+    data *= 1 / 255
+    data = data.astype(np.float32)
     data -= np.asarray(spec["mean"], dtype=np.float32)
     data /= np.asarray(spec["std"], dtype=np.float32)
     return data.transpose(2, 0, 1)
@@ -67,8 +71,11 @@ def build(state, spec):
     def transform(*, images, return_tensors, input_data_format):
         if return_tensors != "pt" or input_data_format != "channels_last":
             raise ValueError("Expected the competition RGB to PyTorch conversion")
-        batch = np.stack([pixels(image, spec) for image in images])
-        return SimpleNamespace(pixel_values=torch.from_numpy(np.ascontiguousarray(batch)))
+        # Fill the final contiguous buffer directly. Keep only one source crop at a time.
+        batch = np.empty((len(images), 3, 224, 224), dtype=np.float32)
+        for i, image in enumerate(images):
+            batch[i] = pixels(image, spec)
+        return SimpleNamespace(pixel_values=torch.from_numpy(batch))
 
     def norm(x, prefix):
         return F.layer_norm(x, (384,), state[prefix + ".weight"], state[prefix + ".bias"], eps=1e-6)
@@ -78,21 +85,49 @@ def build(state, spec):
 
     def forward(*, pixel_values):
         n = pixel_values.shape[0]
+        occlusion = measuring_probes()
+        if occlusion and (n != 4 or not torch.is_inference_mode_enabled()):
+            raise ValueError("Occlusion requires exactly four inference probes")
         patch = "embeddings.patch_embeddings.projection."
         tiles = F.conv2d(pixel_values, state[patch + "weight"], state[patch + "bias"], stride=14)
         cls = state["embeddings.cls_token"].expand(n, -1, -1)
         x = torch.cat((cls, tiles.flatten(2).transpose(1, 2)), dim=1) + positions
+        del tiles
+        compact = torch.is_inference_mode_enabled()
         for i in range(12):
             prefix = f"encoder.layer.{i}."
             y = norm(x, prefix + "norm1")
             # Six attention heads share one 384-dimensional token.
             q, k, v = (linear(y, prefix + "attention.attention." + kind)
                        .reshape(n, 257, 6, 64).transpose(1, 2) for kind in ("query", "key", "value"))
+            del y
             attn = F.scaled_dot_product_attention(q, k, v)
-            y = linear(attn.transpose(1, 2).reshape(n, 257, 384), prefix + "attention.output.dense")
-            x = x + state[prefix + "layer_scale1.lambda1"] * y
-            hidden = F.gelu(linear(norm(x, prefix + "norm2"), prefix + "mlp.fc1"))
-            x = x + state[prefix + "layer_scale2.lambda1"] * linear(hidden, prefix + "mlp.fc2")
-        return SimpleNamespace(pooler_output=norm(x, "layernorm")[:, 0])
+            del q, k, v
+            # After the last attention all remaining operations are token-wise.
+            # Preserve the full attention shape to keep the pinned CPU kernel.
+            if occlusion and i == 11:
+                attn = attn[:, :, :1]
+                x = x[:, :1].contiguous()
+            y = linear(attn.transpose(1, 2).reshape(n, -1, 384).contiguous(),
+                       prefix + "attention.output.dense")
+            del attn
+            if compact:
+                # Only mutate request-local temporaries, never inputs or weights.
+                x.add_(y.mul_(state[prefix + "layer_scale1.lambda1"]))
+                del y
+                hidden = linear(norm(x, prefix + "norm2"), prefix + "mlp.fc1")
+                F.gelu(hidden, out=hidden)
+                y = linear(hidden, prefix + "mlp.fc2")
+                x.add_(y.mul_(state[prefix + "layer_scale2.lambda1"]))
+                del y
+            else:
+                x = x + state[prefix + "layer_scale1.lambda1"] * y
+                hidden = F.gelu(linear(norm(x, prefix + "norm2"), prefix + "mlp.fc1"))
+                x = x + state[prefix + "layer_scale2.lambda1"] * linear(hidden, prefix + "mlp.fc2")
+                del y
+            del hidden
+        # A view of a single token can otherwise keep the entire activation buffer alive.
+        pooled = norm(x, "layernorm")[:, 0].clone(memory_format=torch.contiguous_format)
+        return SimpleNamespace(pooler_output=pooled)
 
     return forward, transform

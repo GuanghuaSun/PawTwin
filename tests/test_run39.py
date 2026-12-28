@@ -6,15 +6,15 @@ from threading import Thread
 import unittest
 from unittest.mock import patch
 
-from src import rooms39, run39
+from src import rooms39, serve55
 
 
 class HTTPTests(unittest.TestCase):
     def setUp(self):
         folder = self.enterContext(TemporaryDirectory())
-        self.enterContext(rooms39.routing())
+        self.enterContext(rooms39.routing(test_only=True))
         self.state = {"dinov2": "ready", "hsv": "ready"}
-        self.server = self.enterContext(run39.Server("127.0.0.1", 0, 0,
+        self.server = self.enterContext(serve55.Server("127.0.0.1", 0, 0,
                                         rooms39.Rooms(folder), self.state.__getitem__))
         self.host = "127.0.0.1:" + str(self.server.server_port)
         thread = Thread(target=self.server.serve_forever, args=(.02,), daemon=True)

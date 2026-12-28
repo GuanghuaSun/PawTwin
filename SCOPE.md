@@ -1,6 +1,6 @@
-# PawTwin RC8.2 | What you can reuse
+# PawTwin RC8.3 | What you can reuse
 
-**© 2026 Guanghua Sun** · Application `1.0.0-rc.8.2` · Source edition `v1.0.0-rc.8.2+licensed.1`
+**© 2026 Guanghua Sun** · Local application `1.0.0-rc.8.3` · Build `entry.1` · Parent edition `v1.0.0-rc.8.2+licensed.1`
 
 PawTwin matches pet portraits, creates keepsakes and lets a visitor exchange fictional letters with an animal. A simulated gift can be followed through staff and reviewer decisions. **RM0 charged. RM0 received.** No shelter partnership or public service is implied.
 
@@ -23,4 +23,8 @@ The source contains reproducible analysis with measured scores. It omits the ima
 
 ## Edition history
 
-This edition adds explicit reuse notices to the RC8.2 source and Shortlist Lab, updates the analysis notebook digest and uses the writeup with the 61-minute local test. The application code, model choice, test set, measurement table and all executable notebook cells are unchanged. Earlier license grants and third-party acknowledgments remain in effect.
+RC8.3 updates serving, encrypted storage, restart recovery, memory use and scheduling. Visitors could already choose a pen pal without a photo in RC8.2. Entry build 1 adds a random pick within the chosen species, a comparison of the original three candidates after masking, a simulated settlement check, a care stamp for reviewed expenses and a funding concentration calculator.
+
+In the December 28, 2026 documentation revision, Guanghua Sun's original software and both notebooks are unchanged. README.md adds the interpretation of the paired results. WRITEUP.md gives the final walkthrough and funding assumptions. SCOPE.md clarifies when the no-photo option appeared. This revision covers documentation only and carries forward the original licenses.
+
+The parent edition adds explicit reuse notices to the RC8.2 source and Shortlist Lab, updates the analysis notebook digest and uses the writeup with the 61-minute local test. RC8.3 retains the model choice, photo set, measurement table and executable notebook cells. Earlier license grants and third-party acknowledgments remain in effect.

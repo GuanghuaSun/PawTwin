@@ -13,7 +13,7 @@ class IsolationTests(unittest.TestCase):
     def setUp(self):
         self.state = Path(self.enterContext(TemporaryDirectory())).resolve()
         self.now = 1800000000
-        self.enterContext(r.routing())
+        self.enterContext(r.routing(test_only=True))
         self.rooms = self.start()
 
     def start(self):

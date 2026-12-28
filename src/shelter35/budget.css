@@ -98,3 +98,27 @@
   .b35 .b35-graph {gap:2px}
   .b35 :is(input,select) {font-size:16px;padding:7px}
 }
+/* The same denominator makes a rejected offer visible beside its cost. */
+.b35 .case64 {margin:22px 0 16px;padding:19px 20px 15px;border-radius:14px;background:#f1f6ee;border:1px solid #cfdfce}
+.b35 .case64-intro h3 {margin:0 0 6px;color:#193e34;font-size:19px;line-height:1.3}
+.b35 .case64-intro p {max-width:78ch;margin:0;color:#284b3f;font-size:15px;line-height:1.5}
+.b35 .case64-table {overflow:auto;margin:10px 0 9px;scrollbar-color:#517261 #f6faf5}
+.b35 .case64-table:focus-visible {outline:3px solid #87612c;outline-offset:2px}
+.b35 .case64-table table {border-collapse:separate;border-spacing:0;font-size:14px}
+.b35 .case64-table caption {text-align:left;white-space:normal;padding:2px 0 10px;color:#405e52;font-size:13px;line-height:1.5}
+.b35 .case64-table th,.b35 .case64-table td {background:#fffefa;padding:10px 12px}
+.b35 .case64-table thead th {background:#224d40;color:#fffefa;font-weight:600}
+.b35 .case64-table thead th:first-child {border-radius:9px 0 0 0}
+.b35 .case64-table thead th:last-child {border-radius:0 9px 0 0}
+.b35 .case64-table tr th:first-child {text-align:left}
+.b35 .case64-table [data-plan="three"] > * {background:#ffedc6;color:#533811}
+.b35 .case64-net {display:flex;align-items:center;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.b35 .case64-net meter {width:clamp(62px,9cqi,118px);height:16px;border:0;background:none}
+.b35 .case64-net meter::-webkit-meter-bar {background:#dbe6db;border:0;border-radius:5px}
+.b35 .case64-net meter::-webkit-meter-optimum-value {background:#287257;border-radius:5px}
+.b35 .case64-net meter::-moz-meter-bar {background:#287257;border-radius:5px}
+.b35 .case64 .b35-note {line-height:1.55;color:#405e52;margin-bottom:0}
+@container (max-width:900px) {
+  .b35 .case64 {padding:16px 12px}
+  .b35 .case64-table th,.b35 .case64-table td {font-size:13px;padding:9px 7px}
+}

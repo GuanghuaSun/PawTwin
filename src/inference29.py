@@ -1,8 +1,26 @@
 """Bound CPU inference concurrency and waiting independently for each engine."""
 from collections import deque
 from contextlib import contextmanager
+from contextvars import ContextVar
 from threading import Condition
 from time import monotonic
+
+
+# Explicitly scope the compact readout to one explanation, never gallery builds.
+_probe_mode = ContextVar("pawtwin_occlusion", default=False)
+
+
+@contextmanager
+def probe_batch():
+    token = _probe_mode.set(True)
+    try:
+        yield
+    finally:
+        _probe_mode.reset(token)
+
+
+def measuring_probes():
+    return _probe_mode.get()
 
 
 class InferenceBusy(RuntimeError):

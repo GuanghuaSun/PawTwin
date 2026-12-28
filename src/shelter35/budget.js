@@ -63,6 +63,46 @@
             perCase,cases:Math.ceil(gifts/perCase),target:target>monthlyVisitors ? null : target};
   }
 
+  // Counts of cases with one, two, ... appearances in the 20 non-demo queries.
+  // "three" weights all 60 shortlist slots equally. The single-pet and uniform rows are boundary scenarios.
+  const exposure = Object.freeze({
+    single:[1], first:[14,3], three:[25,9,3,2], color:[13,2,1], uniform:[60]
+  });
+
+  function capacity(s) {
+    const quote=compare(s);
+    const n=s.gifts, cap=Math.min(quote.perCase,n);
+    const answer={};
+    for (const [name,counts] of Object.entries(exposure)) {
+      const total=counts.reduce((sum,count,j)=>sum+count*(j+1),0);
+      const den=BigInt(total)**BigInt(n);
+      // E[min(X, cap)] = cap - sum_{j<cap} (cap-j) P(X=j).
+      // A case has binomial X. Linearity works even though cases are dependent.
+      let accepted=0n;
+      for(let i=0;i<counts.length;i++){
+        const weight=BigInt(i+1), rest=BigInt(total)-weight;
+        let choose=1n, value=BigInt(cap)*den;
+        for(let j=0;j<cap;j++){
+          value-=BigInt(cap-j)*choose*(weight**BigInt(j))*(rest**BigInt(n-j));
+          choose=choose*BigInt(n-j)/BigInt(j+1);
+        }
+        accepted+=BigInt(counts[i])*value;
+      }
+      if(accepted<0n||accepted>BigInt(n)*den)throw new RangeError("Invalid case capacity");
+      // Expected amounts stay rational until presentation. No simulated ledger is changed.
+      const round=value=>Number((2n*value+den)/(2n*den));
+      answer[name]={
+        featured:counts.reduce((sum,v)=>sum+v,0),
+        accepted100:round(100n*accepted),
+        missed100:round(100n*(BigInt(n)*den-accepted)),
+        care:round(accepted*BigInt(quote.net)),
+        separate:quote.operations+round(accepted*BigInt(quote.review))
+      };
+    }
+    return answer;
+  }
+
+
   function normalize(state) {
     shape(state, ["hosting", "volunteerHours", "reserve", "sources"]);
     if (!planGB.has(state.hosting)) throw new RangeError("Unknown host plan");
@@ -194,13 +234,47 @@
     }
 
     function scenarioInputs(s) {
-      return numberField("gifts",t("自愿资助人数（0–1,000）","Givers (0–1,000)"),s.gifts,monthlyVisitors)+
+      return numberField("gifts",t("意向人数（0–1,000）","Offers (0–1,000)"),s.gifts,monthlyVisitors)+
         select("gift",t("每人一笔","One gift each"),[5,10,20].map(rm=>[rm,"RM "+rm]),s.gift)+
         numberField("minutes",t("每笔合计工时（分钟）","Staff minutes per gift"),s.minutes,maxMinutes)+
         select("gb",t("主机内存","Server memory"),[[2,"2 GB"],[4,"4 GB"]],s.gb)+
         '<label class="b50-tax"><input type="checkbox" id="b35-tax"'+(s.tax?" checked":"")+'>'+
         t("假设云服务适用 8% 税费","Assume 8% tax on hosting")+'</label>';
     }
+
+    function caseResults(s){
+      const data=capacity(s);
+      const names={
+        single:t("都选同一只","One pet only"),
+        first:t("DINOv2 首位","DINOv2 first"),
+        three:t("DINOv2 三选一","DINOv2 any of three"),
+        color:t("颜色首位","Color first"),
+        uniform:t("60 只等概率","All 60 equally")
+      };
+      const amount=v=>"RM "+Math.floor(v/100).toLocaleString("en-US")+"."+String(v%100).padStart(2,"0");
+      const count=v=>(v/100).toFixed(2).replace(/\.00$/,"");
+      const offered=Math.max(1,compare(s).care);
+      const pct=v=>Math.min(100,Math.round(v*100/offered));
+      const {three,first}=data;
+      const label=t("各行的意向笔数相同。条形表示可接收净额占比。装不下的整笔资助留给资助人。","Same offers in each row. Bars show the share of potential net accepted. Unfilled gifts stay with the giver.");
+      const head=t("当大家都选同一只","When everyone picks the same pet");
+      const rows=Object.entries(data).map(([k,d])=>
+        '<tr data-plan="'+k+'"><th scope="row">'+names[k]+'</th><td>'+d.featured+'</td>'+
+        '<td>'+count(d.accepted100)+'</td><td>'+count(d.missed100)+'</td>'+
+        '<td><div class="case64-net"><meter aria-hidden="true" min="0" max="100" value="'+pct(d.care)+'"></meter>'+
+        '<b>'+amount(d.care)+'</b></div></td><td>'+amount(d.separate)+'</td></tr>').join("");
+      const lead=t("假如 "+s.gifts+" 人各想资助 RM "+s.gift+"，集中在一只宠物时，预计留给照护的净额为 "+amount(data.single.care)+"。",
+                   "With "+s.gifts+" offers of RM "+s.gift+" for one pet, "+amount(data.single.care)+" would reach care.");
+      const note=t("三位候选等概率被选中时，模拟照护净额为 "+amount(three.care)+"。只选第一位时为 "+amount(first.care)+"。",
+                   "If all three suggestions have equal chances, expected care is "+amount(three.care)+". Choosing only the first gives "+amount(first.care)+".");
+      return '<div class="case64-intro"><h3>'+head+'</h3><p>'+lead+" "+note+'</p></div>'+
+        '<div class="case64-table" tabindex="0" role="region" aria-label="'+head+'"><table><caption>'+label+'</caption>'+
+        '<thead><tr>'+[t("选择假设","Choice rule"),t("候选数","Possible pets"),t("接收笔数","Accepted"),t("未接收笔数","Unfilled"),t("照护净额","Net for care"),t("另筹成本","Separate cost")].map(x=>'<th scope="col">'+x+'</th>').join("")+
+        '</tr></thead><tbody>'+rows+'</tbody></table></div>'+
+        '<p class="b35-note">'+t("依据 Shortlist Lab 中 20 张非示例照片，按每个位置出现的次数重复独立抽取，每只个案起始额度为净额 RM50。表中是均值，仅整笔接收。未计主动改选小额、补足尾款和无宠入口。只计接收后的工时，拒收也可能产生费用。选择概率是假设。",
+         "Shortlist Lab measured 20 non-demo queries. The model rows draw independently from their listed positions, with replacement. Each pet starts with RM 50 of net capacity. Only whole gifts count. Averages exclude resizing, top-ups and the no-pet route. Staff time covers accepted gifts only. Declines may add work. Choice probabilities are assumptions.")+'</p>';
+    }
+
 
     function scenarioResults(s) {
       const c=compare(s);
@@ -213,8 +287,8 @@
         stat(t("机构照护净额","Shelter net"),amount(c.care),"care")+
         stat(t("另筹成本","Separate costs"),amount(c.costs),"costs")+
         stat(t("净额减成本","Net less costs"),signed,"difference")+'</dl>'+
-        '<p>'+t("假设 "+share+" 的访客自愿资助。每笔费用 "+amount(c.fee)+"，留给机构 "+amount(c.net)+"。",
-                "Assume "+share+" give once. Each gift leaves "+amount(c.net)+" for care after a "+amount(c.fee)+" fee.")+'</p>'+
+        '<p>'+t("若 "+share+" 的访客各资助一次，且全部接收。每笔费用 "+amount(c.fee)+"，留给机构 "+amount(c.net)+"。",
+                "Assume "+share+" give once and every gift fits. Each gift leaves "+amount(c.net)+" for care after a "+amount(c.fee)+" fee.")+'</p>'+
         '<p>'+t("另筹网站运营费 "+amount(c.operations)+"，机构复核人力 "+amount(c.staff)+"。",
                 "Fund operations ("+amount(c.operations)+") and staff time ("+amount(c.staff)+") separately.")+'</p>'+
         '<dl class="b50-needed">'+
@@ -238,11 +312,12 @@
       '<div class="b50-grid"><div><div class="b50-inputs">'+scenarioInputs(pilot.values)+'</div>'+
       '<p class="b50-error" role="alert" hidden></p><button id="b35-sample" type="button">'+t("恢复示例","Restore example")+'</button></div>'+
       '<div class="b50-results" role="status" aria-atomic="true">'+scenarioResults(pilot.values)+'</div></div>'+
+      '<section class="case64">'+caseResults(pilot.values)+'</section>'+
       '<details class="b50-notes"'+(pilot.notes?" open":"")+'><summary>'+t("怎么算的？","How the estimates work")+'</summary>'+
       '<p class="b35-note">'+t("每笔假设费用为 RM1 加 3%。核实、填报、复核的总时间按每小时 RM30 估算。所需笔数向上取整，每增加一笔都另计工时。个案必须有足够额度，不拆单。",
         "Allow RM1 plus 3% per gift and RM30 per hour for verification, entry and review combined. Round the target up, adding staff time for every gift. A full gift stays in one eligible case.")+'</p>'+
       '<p class="b35-note">'+t("按每月主机 US$12 或 US$24 加干净系统快照 US$0.50，汇率 4.1515（2026-12-24），计入可选税费后取整到分。另计每月维护 RM60，未计退款、域名和客服。下方年度预算独立采用税前约数。",
-        "Monthly hosting at US$12 or US$24 includes an extra US$0.50 for a clean snapshot. Convert at RM4.1515 per US dollar (24 Dec 2026) and round to sen after optional tax. Add RM60 for maintenance. Refunds, domains and support are excluded. The independent annual budget below uses rounded pre-tax estimates.")+'</p></details></details>'+
+        "Add US$0.50 for a clean snapshot to US$12 or US$24 in monthly hosting. Convert at RM4.1515 per US dollar (24 Dec 2026) and round to sen after optional tax. Add RM60 for maintenance. Refunds, domains and support are excluded. The independent annual budget below uses rounded pre-tax estimates.")+'</p></details></details>'+
       '<div class="b35-bar"><div><h2>' + t("运营经费沙盘","Operating budget") + '</h2><p>' + t("独立估算网站开支。机构粮食基金全部留给机构，平台抽成 RM0。","Estimate operating costs separately. Care funds stay with the shelter. Platform fee RM0.") + '</p></div>'+
       '<div class="b35-actions"><button id="b35-demo" type="button">' + t("试算半年赞助","Try a six-month sponsor") + '</button><button id="b35-reset" type="button">' + t("重置预算","Reset budget") + '</button></div></div>'+
       '<div class="b35-grid"><div class="b35-form"><h3>' + t("运行一年需要什么？","What does a year cost?") + '</h3><div class="b35-inputs"></div>'+
@@ -262,6 +337,7 @@
       const bad=[field("gifts"),field("minutes")].find(el=>!el.validity.valid);
       error.hidden=!bad;
       result.hidden=!!bad;
+      get(".case64").hidden=!!bad;
       if(bad){
         error.textContent=t("请填写 0 至 "+bad.max+" 的整数。","Enter a whole number from 0 to "+bad.max+".");
         return;
@@ -269,6 +345,7 @@
       const values={gifts:Number(field("gifts").value),gift:Number(field("gift").value),
                     minutes:Number(field("minutes").value),gb:Number(field("gb").value),tax:field("tax").checked};
       result.innerHTML=scenarioResults(values);
+      get(".case64").innerHTML=caseResults(values);
       pilot.values=values;
     }
     controls.oninput=refreshScenario;
@@ -308,5 +385,5 @@
     update(current,true);
   }
 
-  scope.PawBudget = Object.freeze({defaults,normalize,calc,compare,mount});
+  scope.PawBudget = Object.freeze({defaults,normalize,calc,compare,capacity,mount});
 })(globalThis);

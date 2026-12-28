@@ -2,19 +2,23 @@
 
 import base64
 import binascii
+import os
+from concurrent.futures import Future, wait
 from dataclasses import dataclass, field
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 import sqlite3
-from threading import BoundedSemaphore
+from threading import Barrier, BoundedSemaphore, Event
+from time import monotonic, thread_time
 from uuid import uuid4
 
 from PIL import Image, ImageStat
 
 from . import competition_search as search
 from .competition_search import preview as _preview
-from . import gallery27, support
+from . import gallery27, support, print_store58
+from .print_schedule62 import PrintPool
 from .pals47 import NAMES
 from .fund_metrics import Budget, Round
 from .inference29 import InferenceBusy
@@ -24,8 +28,120 @@ from .framing import selection_box, valid_focus
 from .prints45 import render_print, SIZES, MESSAGE_LIMIT, DEFAULT_MESSAGE, DEFAULT_ZH
 from .retrieval import MAX_BYTES, pixel_hash, read_upload
 
-# Serializing the temporary 12 MP canvases bounds peak memory across owner rooms.
-_PRINT_SLOT = BoundedSemaphore(1)
+# Two bounded CPU workers share the same durable inbox and six admission slots.
+_PRINT_SLOT = BoundedSemaphore(6)
+_RENDERER = PrintPool()
+
+
+def warm_prints():
+    """Exercise fonts, JPEG and both worker threads before admitting traffic."""
+    ready = Barrier(2, timeout=12)
+    def prime():
+        im = Image.new("RGB",(96,96),"#407e70")
+        ready.wait()
+        data = render_print(im, im, "Demo", "Demo", "forest", "postcard", "Hello",
+                            credits=[("Right", "Synthetic")])
+        if not data.startswith(b"\xff\xd8"):
+            raise RuntimeError("Print engine did not initialize")
+    workers = [_RENDERER.submit(prime) for _ in range(2)]
+    for worker in workers:
+        worker.result(timeout=25)
+_QUEUE_LIMIT = 24.0
+_RESULT_LIMIT = 35.0
+
+
+@dataclass(repr=False)
+class _PrintJob:
+    index: int
+    name: str
+    theme: str
+    kind: str
+    message: str
+    language: str
+    revision: int
+    queued: float = field(default_factory=monotonic)
+    started: Event = field(default_factory=Event)
+    timing: dict = field(default_factory=dict)
+    discarded: Event = field(default_factory=Event)
+    result: Future | None = None
+    ticket: int = 0
+    store: object = None
+    profile: dict | None = field(default=None, repr=False)
+    identity: tuple | None = field(default=None, repr=False)
+
+
+def _render(job, photo, crop, focus, portrait, twin, credits, permit):
+    # Commit JPEG before waking waiting clients. Only a live ticket can complete.
+    try:
+        if job.profile:
+            try:
+                job.profile["picked"] = monotonic()
+            except MemoryError:
+                pass
+        if job.store and not job.store.start(job.ticket):
+            return "print_timeout", None
+        error, jpeg = _draw(job, photo, crop, focus, portrait, twin, credits)
+        if job.store:
+            if error or job.discarded.is_set():
+                job.store.drop(job.ticket)
+                return error or "print_timeout", None
+            if not job.store.complete(job,jpeg):
+                return "print_timeout", None
+            if job.profile:
+                # Build separately so a missing field leaves both standard durations intact.
+                try:
+                    p = job.profile
+                    # Adjacent intervals share one monotonic clock. Record durations only.
+                    ms = lambda t: round(1000*t, 3)
+                    job.timing = dict(job.timing, snapshotMs=ms(p["snap"]-job.queued),
+                        lockMs=ms(p["saveLocked"]-p["snap"]), sealMs=ms(p["seal"]),
+                        saveMs=ms(p["saved"]-p["saveLocked"]-p["seal"]),
+                        dispatchMs=ms(p["draw"]-p["saved"]), finishMs=ms(monotonic()-p["end"]),
+                        saveCommitMs=ms(p["saveCommit"]), finishSealMs=ms(p["sealed"]-p["end"]),
+                        finishLockMs=ms(p["finishLocked"]-p["sealed"]),
+                        finishCommitMs=ms(p["finishCommit"]),
+                        saveBatch=p["saveBatch"], finishBatch=p["finishBatch"],
+                        queueMs=ms(p["picked"]-p["saved"]), claimMs=ms(p["draw"]-p["picked"]),
+                        drawCpuMs=ms(p["cpu"]), overtakes=p.get("overtakes",0),
+                        layoutMs=ms(p.get("encoding",p["end"])-p["draw"]),
+                        encodeMs=ms(p["end"]-p.get("encoding",p["end"])),
+                        plateHit=p.get("plateHit",0))
+                except (KeyError, MemoryError):
+                    pass
+        return error, jpeg
+    except (OSError, sqlite3.Error, ValueError):
+        return "print_storage", None
+    finally:
+        permit.release()
+
+
+def _draw(job, photo, crop, focus, portrait, twin, credits):
+    # No Studio, database handle, token or session lock enters this thread.
+    try:
+        if job.discarded.is_set() or monotonic() - job.queued >= _QUEUE_LIMIT:
+            return "print_timeout", None
+        start = monotonic()
+        cpu = thread_time() if job.profile else None
+        job.started.set()
+        point = list(focus) if focus is not None else None
+        card = render_print(_crop(photo, crop, point), portrait, job.name, twin,
+                            job.theme, job.kind, job.message, credits=credits, language=job.language,
+                            **({"profile":job.profile} if job.profile else {}))
+        if job.discarded.is_set() or monotonic() - job.queued >= _RESULT_LIMIT:
+            return "print_timeout", None
+        end = monotonic()
+        if job.profile:
+            try:
+                job.profile.update(draw=start, end=end, cpu=thread_time()-cpu)
+            except MemoryError:
+                pass
+        job.timing = dict(waitMs=round((start-job.queued)*1000, 3), renderMs=round((end-start)*1000, 3))
+        return "", card
+    except (ValueError, OSError, UnicodeError):
+        return "details", None
+    except Exception:
+        # Do not retain exception frames containing images in the result.
+        return "print_failed", None
 
 DATA = gallery27.ROOT
 SAMPLES = gallery27.SAMPLES
@@ -100,12 +216,17 @@ class Studio:
     method: str = "dinov2"
     choices: list = field(default_factory=list, repr=False)
     evidence: dict = field(default_factory=dict, repr=False)
+    _baseline: search.ShortlistBaseline | None = field(default=None, repr=False, init=False)
     kind: str = "postcard"
     dedication: str = field(default="", repr=False)
     selected: int = 0
     name: str = field(default="", repr=False)
     theme: str = "forest"
     card: bytes = field(default=b"", repr=False)
+    _delivery: object = field(default=None, repr=False, init=False)
+    _recovered_crop: bool = field(default=False, repr=False, init=False)
+    _print_job: _PrintJob | None = field(default=None, repr=False, init=False)
+    _print_timing: dict = field(default_factory=dict, repr=False, init=False)
     order: str = field(default="", repr=False)
     amount: int = field(default=0, repr=False)
     status: str = "ready"
@@ -152,10 +273,19 @@ class Studio:
                 return
 
     def _reset(self, *, end=True):
+        if self._print_job is not None:
+            # A running Pillow call cannot be interrupted. Prevent late publication.
+            self._print_job.discarded.set()
+            self._print_job = None
+        if self._delivery:
+            self._delivery.delete()
+        self._recovered_crop = False
         self._cancel()
         done = self.study_done or (end and self.group != "local" and self.stage != "home")
         fresh = Studio(revision=self.revision, language=self.language, error=self.error,
                        budget=self.budget, group=self.group, study_done=done)
+        # An init=False scalar default is a class attribute, absent from fresh.__dict__.
+        self._baseline = None
         self.__dict__.update(fresh.__dict__)
 
     def _receive(self, event):
@@ -205,6 +335,7 @@ class Studio:
             self.focus = tuple(focus) if focus is not None else None
         self.journey.begin_search()
         self.choices.clear()
+        self._baseline = None
         self.evidence = {}
         self.card = b""
         self.method = "hsv" if event["type"] == "hsv" else "dinov2"
@@ -241,6 +372,7 @@ class Studio:
                 self.error = "empty"
                 return
             self.choices, self.stage = choices, "matches"
+            self._baseline = result.get("_baseline")
             self._reached("matched", method=self.method, encode_seconds=result.get("encode_seconds"))
         except InferenceBusy:
             self.error = "busy"
@@ -265,13 +397,14 @@ class Studio:
         try:
             engine = search.get_engine(self.method)
             result = engine.explain(self.selection(), self.species,
-                                    [row["file"] for row in self.choices])
+                                    [row["file"] for row in self.choices], baseline=self._baseline)
             items = result["items"]
             if (result["method"] != self.method or len(items) != len(self.choices)
                     or any(abs(a["score"] - b["score"]) > .0002
                            for a, b in zip(items, self.choices, strict=True))):
                 raise ValueError("Explanation no longer matches these results")
             self.evidence = result
+            self._baseline = None
         except InferenceBusy:
             self.error = "busy"
         except (search.ModelUnavailable, search.GalleryUnavailable, ValueError, OSError):
@@ -298,25 +431,114 @@ class Studio:
         try:
             credits = [gallery27.card_credit("Right", choice["credit"])]
             if self.source in SAMPLES:
-                cropped = bool(self.crop) or (self.focus is not None and self.photo.width != self.photo.height)
+                cropped = self._recovered_crop or bool(self.crop) or (self.focus is not None and self.photo.width != self.photo.height)
                 credits.insert(0, gallery27.card_credit("Left", self.sample_credit, cropped))
-            # Serialize 12 MP renders to cap memory under a simultaneous burst.
-            if not _PRINT_SLOT.acquire(timeout=8):
-                self.error = "busy"
-                return
-            try:
-                card = render_print(self.selection(), choice["image"], name.strip(), choice["name"],
-                                    theme, kind, message, credits=credits, language=self.language)
-            finally:
-                _PRINT_SLOT.release()
         except (ValueError, OSError, UnicodeError):
             self.error = "details"
             return
-        self.kind, self.dedication = kind, " ".join(message.split())
-        self.name, self.theme, self.selected = name.strip(), theme, selected
+        job = _PrintJob(selected, name.strip(), theme, kind, message, self.language, self.revision)
+        if not _PRINT_SLOT.acquire(blocking=False):
+            self.error = "busy"
+            return
+        try:
+            if self._delivery and event.get("deferPrint") is True:
+                job.store = self._delivery.store
+                values = print_store58.snapshot(self,job)
+                # Only the server operator can opt into detailed local diagnostics.
+                if os.environ.get("PAWTWIN_PRINT_PROFILE") == "1":
+                    try:
+                        job.profile = dict(snap=monotonic())
+                    except MemoryError:
+                        pass
+                job.ticket = job.store.save(self._delivery,job,values)
+                if job.profile:
+                    try:
+                        job.profile["saved"] = monotonic()
+                    except MemoryError:
+                        pass
+                self._submit(job,credits)
+            else:
+                self._submit(job,credits)
+        except (OSError, sqlite3.Error, ValueError, RuntimeError, MemoryError):
+            # A returned future owns both the slot and its durable ticket.
+            if job.result is not None:
+                self._print_job = job
+                raise
+            _PRINT_SLOT.release()
+            if job.ticket:
+                job.store.drop(job.ticket)
+            self.error = "print_storage" if job.store else "busy"
+            return
+        if event.get("deferPrint") is not True:
+            self._collect_print(wait=True)
+
+    def _submit(self, job, credits):
+        choice = self.choices[job.index]
+        job.result = _RENDERER.submit(_render,job,self.photo,self.crop,self.focus,
+                                      choice["image"],choice["name"],credits,_PRINT_SLOT)
+        self._print_job = job
+
+    def resume(self,job,cropped):
+        job.store = self._delivery.store
+        self._recovered_crop = cropped
+        credits = [gallery27.card_credit("Right",self.choices[job.index]["credit"])]
+        if self.source in SAMPLES:
+            credits.insert(0,gallery27.card_credit("Left",self.sample_credit,cropped))
+        # Only startup uses resume. Storage failures can leave more rows than
+        # the six live slots. Wait outside SQLite and let the renderer drain.
+        if not _PRINT_SLOT.acquire(timeout=_RESULT_LIMIT):
+            raise RuntimeError("Print recovery did not make progress")
+        try:
+            job.queued = monotonic()
+            self._submit(job,credits)
+        except BaseException:
+            if job.result is None:
+                _PRINT_SLOT.release()
+            raise
+
+    def restore_ready(self,job,jpeg):
+        job.store = self._delivery.store
+        job.result = Future()
+        job.result.set_result(("",jpeg))
+        self._print_job = job
+
+    def wait_print(self):
+        job=self._print_job
+        if job:
+            # The worker never needs a session or room lock to complete.
+            wait([job.result],timeout=max(0,min(1.2, _RESULT_LIMIT-monotonic()+job.queued)))
+
+    def acknowledge(self,revision):
+        if (not self._delivery or type(revision) is not int or revision<=0 or
+                revision != self.print_revision or not self.card):
+            raise ValueError("Check print revision")
+        self._delivery.delete(revision)
+
+    def _collect_print(self, *, wait=False):
+        # Only the owner request thread may publish a result or touch the ledger.
+        job = self._print_job
+        if job is None:
+            return
+        left = _RESULT_LIMIT - (monotonic() - job.queued)
+        if not wait and left > 0 and not job.result.done():
+            return
+        try:
+            error, card = job.result.result(timeout=max(0, left))
+        except TimeoutError:
+            job.discarded.set()
+            error, card = "print_timeout", None
+        self._print_job = None
+        if job.revision != self.revision or job.discarded.is_set() or error:
+            if job.store:
+                job.store.drop(job.ticket)
+            self.error = error or "print_failed"
+            return
+        self.kind, self.dedication = job.kind, " ".join(job.message.split())
+        self.name, self.theme, self.selected = job.name, job.theme, job.index
         self.card, self.stage = card, "card"
-        self.print_language = self.language
-        self.print_revision = self.revision
+        self.print_language = job.language
+        self.print_revision = job.revision
+        self._print_timing = job.timing
         remaining = self._cooldown() if self.status == "ready" else None
         self._reached("card", cooldown=remaining)
         if remaining:
@@ -372,10 +594,15 @@ class Studio:
                 or not isinstance(event.get("type"), str)):
             return False
         action = event["type"]
+        if self._print_job is not None and action != "reset":
+            return False
         if event["revision"] != self.revision:
             if action != "poll":
                 self.activity.signal("replay")
             return False
+        if self._delivery and self.stage=="card" and action in ("choose","support","skip"):
+            # Moving on explicitly supersedes any unacknowledged delivery.
+            self._delivery.delete(self.print_revision)
         self.revision += 1
         self.error = ""
         self.retry_after = 0
@@ -394,6 +621,7 @@ class Studio:
                 self._receive(event)
         elif action == "edit" and self.stage in ("waiting", "matches"):
             self.stage, self.choices, self.card = "edit", [], b""
+            self._baseline = None
             self.evidence = {}
         elif action == "explain" and self.stage == "matches":
             self._explain()
@@ -424,6 +652,12 @@ class Studio:
         return True
 
     def view(self, *, known_print=None):
+        self._collect_print()
+        if self._print_job is not None:
+            # Polls are read-only with respect to revision and never return old JPEGs.
+            job = self._print_job
+            return dict(stage="printing", revision=self.revision, lang=self.language, error="",
+                        printState="rendering" if job.started.is_set() else "queued")
         data = dict(stage=self.stage, revision=self.revision, lang=self.language, error=self.error,
                     species=self.species, crop=self.crop, model=search.status(), method=self.method,
                     source=self.source, limit=NAME_LIMIT, status=self.status, retry=self.retry_after,
@@ -458,6 +692,7 @@ class Studio:
             # Within the same authenticated session an unchanged JPEG need not cross the wire twice.
             same = type(known_print) is int and known_print == self.print_revision and known_print > 0
             data.update(card=None if same else _url(self.card), printRevision=self.print_revision,
+                        printTiming=self._print_timing.copy(),
                         name=self.name, theme=self.theme,
                         kind=self.kind, dimensions=SIZES[self.kind], message=self.dedication,
                         messageLimit=MESSAGE_LIMIT, printLanguage=self.print_language,

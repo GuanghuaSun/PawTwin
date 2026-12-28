@@ -114,7 +114,52 @@ function creditRows(c, values) {
   return rows;
 }
 
-export async function drawCard(canvas, {photo, name, to, lines, issue, species, credit, license, url, license_url, lang = "zh", bookmark = ""}) {
+// A simulated, reviewed category. No payment amount, order number or room ID.
+function careBand(c, stamp, en, name) {
+  const label = stamp === "both" ? (en ? "Food & daily care" : "口粮与日常护理") :
+    stamp === "food" ? (en ? "Food" : "补充口粮") : (en ? "Daily care" : "日常护理");
+  c.save();
+  c.translate(0, 1465);
+  c.fillStyle = "#cce4d7";
+  c.fillRect(0, 0, W, 265);
+  for (let i = 0; i <= W; i += 40) {
+    circle(c, i, 0, 9, paper);
+    circle(c, i, 265, 9, paper);
+  }
+  c.strokeStyle = forest;
+  c.lineWidth = 4;
+  c.setLineDash([8, 14]);
+  c.beginPath();
+  c.moveTo(1286, 30);
+  c.lineTo(1286, 235);
+  c.stroke();
+  c.setLineDash([]);
+  // The two symbols stay legible without relying on the color of the stamp.
+  circle(c, 220, 133, 97, forest);
+  circle(c, 220, 133, 87, paper);
+  circle(c, 220, 133, 82, forest);
+  paw(c, 220, stamp === "care" ? 133 : 109, stamp === "care" ? 1.07 : .76, honey);
+  if (stamp !== "care") {
+    c.fillStyle = paper;
+    c.beginPath();
+    c.moveTo(161, 144); c.lineTo(279, 144); c.lineTo(257, 184); c.lineTo(183, 184);
+    c.closePath(); c.fill();
+    c.fillStyle = honey;
+    c.fillRect(155, 140, 130, 12);
+  }
+  text(c, en ? "CARE STAMP  /  SIMULATION" : "照护纪念邮戳  /  模拟体验", 370, 95,
+    "bold 45px " + sans, forest, 846);
+  text(c, en ? label + " for " + name : name + " · " + label, 367, 196,
+    "bold 81px " + pen, forest, 853);
+  text(c, en ? "Reviewed" : "已复核", 1483, 118, "italic bold 60px " + pen, forest, 290, "center");
+  text(c, en ? "No payment" : "未付款", 1483, 189, "40px " + sans, forest, 290, "center");
+  c.restore();
+  return en ? " Simulated care stamp. Reviewed category. " + label + ". No payment." :
+    " 模拟照护纪念邮戳。已复核类别为" + label + "。没有真实付款。";
+}
+
+export async function drawCard(canvas, {photo, name, to, lines, issue, species, credit, license, url, license_url, lang = "zh", bookmark = "", stamp = ""}) {
+  if (!["", "food", "care", "both"].includes(stamp)) throw new Error("Invalid stamp");
   if (bookmark && !/^[A-Z]{2,16}-(PET|ME)-(0[1-9]|1[0-2])$/.test(bookmark)) throw new Error("Invalid bookmark");
   if (!/^\/photo\/[A-Za-z0-9_-]+\.jpg$/.test(photo) || !["dog", "cat"].includes(species) ||
       !["en", "zh", "zh-CN"].includes(lang) ||
@@ -139,7 +184,8 @@ export async function drawCard(canvas, {photo, name, to, lines, issue, species, 
     url, license_url,
   ]);
   canvas.width = W;
-  canvas.height = 1690 + 40 * rows.length + 60;
+  const extra = stamp ? 280 : 0;
+  canvas.height = 1690 + 40 * rows.length + 60 + extra;
   c.fillStyle = paper;
   c.fillRect(0, 0, W, canvas.height);
   c.fillStyle = forest;
@@ -173,11 +219,15 @@ export async function drawCard(canvas, {photo, name, to, lines, issue, species, 
   if (en) text(c, "Your pen pal,", 810, 1390, "italic 64px " + pen, clay, 392);
   else text(c, "你的笔友", 917, 1390, "64px " + handwriting, clay, 302);
   text(c, name, 1660, 1390, "italic 95px Georgia,serif", clay, 433, "right");
+  const stampLabel = stamp ? careBand(c, stamp, en, name) : "";
+  c.save();
+  c.translate(0, extra);
   c.fillStyle = forest;
   c.fillRect(0, 1500, W, 119);
   text(c, disclosure, W / 2, 1579,
     "51px " + sans, paper, W - 176, "center");
   rows.forEach((row, i) => text(c, row, 120, 1685 + i * 40, "30px " + sans, "#43584b", W - 240));
+  c.restore();
   c.fillStyle = honey;
   c.fillRect(0, canvas.height - 16, W, 16);
   canvas.setAttribute("role", "img");
@@ -187,6 +237,7 @@ export async function drawCard(canvas, {photo, name, to, lines, issue, species, 
       ". Fictional letter. No real update or donation. Photo by " + credit + ", " + license + "." :
     "第 " + issue + " 封。" + salutation + lines.join("") +
       " 你的笔友 " + name + "。拟宠物创作，模拟通信，不代表真实近况或捐款。图片 " + credit + "，" + license + "。");
+  if (stamp) canvas.setAttribute("aria-label", canvas.getAttribute("aria-label") + stampLabel);
   if (bookmark) canvas.setAttribute("aria-label", canvas.getAttribute("aria-label") +
     (en ? " Next chapter in a new room. " : " 新空间续读书签 ") + bookmark);
   return true;

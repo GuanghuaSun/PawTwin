@@ -11,11 +11,78 @@ let token="", lang="zh", selected="", last, seq=0, closed=false, status="";
 let code="", revision=0, uncertain=false, checking=false;
 const t = (zh,en) => lang==="en" ? en : zh;
 
-async function post(route, data={}, keepalive=false) {
-  const reply = await fetch("/"+route, {method:"POST", headers:{"Content-Type":"application/json",
-    "X-Session":token}, body:JSON.stringify(data), keepalive});
-  if(!reply.ok) throw Error("Request failed");
-  return reply.json();
+async function post(route, data={}, keepalive=false, deadline=0) {
+  const controller=deadline ? new AbortController() : null;
+  const abort=()=>controller.abort();
+  let timer=controller ? setTimeout(abort,deadline) : null;
+  try {
+    const reply = await fetch("/"+route, {method:"POST", headers:{"Content-Type":"application/json",
+      "X-Session":token}, body:JSON.stringify(data), keepalive, signal:controller?.signal});
+    if(!reply.ok) throw Error("Request failed");
+    if(controller) {
+      // Allow a slow link to transfer a multi-megabyte JPEG after prompt headers.
+      clearTimeout(timer);
+      timer=setTimeout(abort,60000);
+    }
+    return await reply.json();
+  } finally {
+    if(controller) clearTimeout(timer);
+  }
+}
+
+let printDue=0, recoveryTimer, connectAttempts=0;
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function printNote(text) {
+  const spinner=app.querySelector(".busy");
+  if(spinner) {
+    spinner.style.removeProperty("display");
+    spinner.lastChild.textContent=text;
+  }
+}
+async function settle(reply) {
+  // A poll reads the owner's existing job. It never resubmits the render.
+  const until=performance.now()+42000;
+  // Each read waits for completion or the server's short heartbeat.
+  while(reply.view.stage==="printing") {
+    if(closed || performance.now()>=until) throw Error("Check artwork state");
+    printNote(reply.view.printState==="queued"?
+      t("作品已排队，请保留本页。","Artwork queued. Keep this tab open.") :
+      t("正在绘制高清作品…","Rendering your artwork…"));
+    reply=await post("view",{waitPrint:true},false,8000);
+  }
+  return reply;
+}
+async function perform(action) {
+  if(action.type!=="pick" && action.type!=="style") return post("action",action);
+  printDue=action.revision+1;
+  connectAttempts=0;
+  const request={...action,deferPrint:true};
+  let reply=await post("action",request,false,10000);
+  // Retry exactly once, only when the server explicitly declined admission.
+  if(!closed && reply.view.error==="busy" && reply.view.revision===action.revision+1) {
+    printNote(t("队列已满，稍后自动重试一次。","Queue full. Retrying once shortly."));
+    await delay(1000+Math.random()*650);
+    if(closed) throw Error("Room closed");
+    printDue=reply.view.revision+1;
+    reply=await post("action",{...request,revision:reply.view.revision},false,10000);
+  }
+  return settle(reply);
+}
+async function acknowledge(view) {
+  const expected=printDue;
+  printDue=0;
+  if(!expected || closed || view.stage!=="card" || view.error || !view.card ||
+      view.revision!==expected || view.printRevision!==expected) return;
+  // The private recovery copy may be cleared once the browser decodes the new JPEG.
+  const image=app.querySelector(".paper img");
+  if(!image) return;
+  try {
+    await image.decode();
+    if(closed || revision!==expected || !image.isConnected) return;
+    await post("view",{ackPrint:expected},false,8000);
+  } catch {
+    // No new render on a lost acknowledgement. Unclaimed jobs have a short TTL.
+  }
 }
 function error() {
   if(closed) return;
@@ -34,16 +101,26 @@ function error() {
 async function resync() {
   // Reconcile a lost reply using a read only. Never replay an upload or a gift.
   if(closed || !uncertain || checking) return;
+  clearTimeout(recoveryTimer);
   checking=true;
   $("resync").disabled=true;
   try {
-    const response=await post("view");
+    const response=await settle(await post("view",{},false,8000));
     if(closed) return;
+    render(response.view);
     uncertain=false;
     $("notice").hidden=true;
-    render(response.view);
   } catch {
-    if(!closed) error();
+    if(closed) return;
+    error();
+    // A restart can break the connection without firing the browser's online event.
+    if(printDue && connectAttempts<24){
+      const wait=Math.min(5000,750*2**connectAttempts++);
+      $("notice").querySelector("span").textContent=t(
+        "正在重新连接。请保留本页，我们将自动核对原作品。",
+        "Reconnecting. Keep this tab open while we check the existing artwork.");
+      recoveryTimer=setTimeout(resync,wait);
+    }
   } finally {
     checking=false;
     if(!closed) $("resync").disabled=false;
@@ -118,7 +195,7 @@ function render(view) {
     if(key!=="action") return;
     try {
       if(view.card && Number.isSafeInteger(view.printRevision)) action.knownPrint=view.printRevision;
-      const reply=await post("action",action);
+      const reply=await perform(action);
       if(reply.view.card===null){
         if(!view.card || view.printRevision!==reply.view.printRevision) throw Error();
         reply.view.card=view.card;
@@ -131,6 +208,7 @@ function render(view) {
       await resync();
     }
   }});
+  void acknowledge(view);
   lang=app.lang;
   if(changed) {code="";selected="";last=null;$("transparency").replaceChildren();refresh()}
   paint();
@@ -214,6 +292,8 @@ window.addEventListener("focus",()=>{if(!closed&&token&&!$("ticket").open)uncert
 function clearOwner(){
   if(closed) return;
   closed=true;
+  clearTimeout(recoveryTimer);
+  printDue=0;
   mail.close();
   seq++;
   code=$("code").value=$("issued").value="";

@@ -480,3 +480,6 @@ dialog.survey{width:min(510px,94%);padding:26px 30px 22px;max-height:94svh;overs
   .story .invite48{width:100%}
 }
 @media(prefers-reduced-motion:reduce){button,a{transition:none}.spin{animation:none}}
+.reading .shortlist64{margin-top:10px;border-left:3px solid #ce833c;padding:10px 14px;background:#f9efdc;border-radius:0 9px 9px 0;color:#43321e;font-size:14px}
+.reading .shortlist64 div{display:grid;grid-template-columns:minmax(70px,1fr) 1fr auto;gap:10px;margin-top:5px;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.reading .shortlist64 small{display:block;color:#61492d;font-size:13px}

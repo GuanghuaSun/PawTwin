@@ -1,13 +1,13 @@
 # PawTwin | A 20-minute rehearsal for a Malaysian shelter
 
-**Would a pen pal encourage voluntary giving?** We invite a coordinator and a reviewer to try one fictional case on paper. No partnership is in place. RC8 has no random assignment or payment processing. Bring no money or personal records.
+**Would a pen pal encourage voluntary giving?** We invite a coordinator and a reviewer to try one fictional case on paper. No partnership is in place. The demo has no experimental group assignment or payment processing. The optional surprise pen pal picker only chooses an animal. Bring no money or personal records.
 
 ## Try one case together
 
 | Time | Activity |
 |---|---|
 | 5 min | Choose a sample cat or dog. Save a free keepsake. Read a fictional letter addressed to you or your pet. |
-| 10 min | Simulate RM20. A fee of RM1 plus 3% leaves RM18.40 for care. Log RM10 for food. The reviewer checks evidence. Approval leaves RM8.40. Rejection leaves RM18.40. |
+| 10 min | Simulate RM20. A fee of RM1 plus 3% leaves RM18.40 for care. Enter 18.40 in the practice dialog. Log RM10 for food. The reviewer checks a fictional paper record supplied by the coordinator. Approval leaves RM8.40. Rejection leaves RM18.40. |
 | 5 min | Rehearse a refusal and a refund on paper. Count staff and volunteer minutes. Who handles exceptions? |
 
 ## A possible next step, only with shelter agreement

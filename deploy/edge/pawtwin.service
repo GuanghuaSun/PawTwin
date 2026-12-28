@@ -9,12 +9,15 @@ Type=simple
 User=pawtwin
 Group=pawtwin
 WorkingDirectory=/opt/pawtwin/current
+LoadCredential=pawtwin.key:/etc/pawtwin-secrets/pawtwin.key
+Environment=PAWTWIN_KEY_FILE=%d/pawtwin.key
 Environment=PAWTWIN_BIND=127.0.0.1 PAWTWIN_PORT=8739 PAWTWIN_PUBLIC_PORT=8739
 Environment=PAWTWIN_STATE=/var/lib/pawtwin PAWTWIN_TTL=1800 PAWTWIN_DINO_BACKEND=torch
 Environment=HF_HUB_OFFLINE=1 PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+Environment=MALLOC_ARENA_MAX=2 MALLOC_MMAP_THRESHOLD_=4194304
 Environment=TMPDIR=/run/pawtwin-app
 ExecStartPre=/opt/pawtwin/venv/bin/python -IB scripts/inputs41.py app
-ExecStart=/opt/pawtwin/venv/bin/python -B -u -m src.run39
+ExecStart=/opt/pawtwin/venv/bin/python -B -u -m src.serve55
 StateDirectory=pawtwin
 StateDirectoryMode=0700
 RuntimeDirectory=pawtwin-app

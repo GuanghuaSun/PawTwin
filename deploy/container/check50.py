@@ -41,7 +41,8 @@ def image():
     missing = bytes(face.getmask("\U0010ffff"))
     check(all(bytes(face.getmask(c)) != missing for c in "宠物笔友"), "Missing CJK glyphs")
     packages = json.loads((APP / "deploy/packages.json").read_bytes())["packages"]
-    check(len(packages) == 12, "Expected twelve CPU packages")
+    check(len(packages) == 18 and {"uvicorn", "click", "h11", "cryptography"} <= packages.keys(),
+          "Expected CPU and ASGI packages")
     for name, dep in packages.items():
         pkg = distribution(name)
         check(pkg.version == dep["version"], f"Wrong installed version: {name}")
@@ -74,10 +75,15 @@ def inputs():
 def call(route, key="", token="", data=None, status=200, get=False):
     host = "127.0.0.1:" + os.getenv("PAWTWIN_PORT", "8739")
     with closing(HTTPConnection(host, timeout=60)) as client:
-        client.request("GET" if get else "POST", "/" + route,
-                       None if get else json.dumps(data or {}).encode(),
-                       {"Origin": "http://" + host, "Content-Type": "application/json",
-                        "X-Room": key, "X-Session": token})
+        if get:
+            client.request("GET", "/" + route)
+        else:
+            headers = {"Origin": "http://" + host, "Content-Type": "application/json"}
+            if key:
+                headers["X-Room"] = key
+            if token:
+                headers["X-Session"] = token
+            client.request("POST", "/" + route, json.dumps(data or {}).encode(), headers)
         response = client.getresponse()
         check(response.status == status, f"Unexpected HTTP {response.status} at {route}")
         return json.loads(response.read())
@@ -125,7 +131,7 @@ def pen_pals(keys):
     story = act("owner", "resume", owner=False, nick="River", chapter=3)
     check(story["next_chapter"] == 4 and story["letters"][0]["seen"], "Unexpected chapter")
     order = act("owner", "pledge", gross=2000)["fund"]["orders"][0]
-    desk = act("desk", "verify", id=order["id"])
+    desk = act("desk", "verify", id=order["id"], net=1840)
     check("letters" not in desk and "nick" not in desk and desk["fund"]["available"] == 1840,
           "Review the staff projection or simulated balance")
     draft = act("desk", "food", amount=1200)
@@ -160,9 +166,18 @@ def main():
     parser.add_argument("action", choices=("image", "serve", "health", "smoke"))
     action = parser.parse_args().action
     if action == "serve":
-        print(json.dumps(dict(**image(), inputs=inputs())))
+        check(os.statvfs(APP).f_flag & os.ST_RDONLY, "Use a read-only container root")
+        check(os.getenv("PAWTWIN_STATE") == "/state" and os.getenv("PAWTWIN_BIND") == "127.0.0.1",
+              "Use the isolated loopback and ephemeral state profile")
+        for folder in ("/state", "/tmp"):
+            info = Path(folder)
+            check(info.is_mount() and info.resolve() == info and os.access(folder, os.W_OK),
+                  "Expected isolated writable mounts")
+        check(Path("/state").stat().st_uid == os.getuid()
+              and not Path("/state").stat().st_mode & 0o077, "State must be private to the service")
+        print(json.dumps(dict(**image(), inputs=inputs())), flush=True)
         os.chdir(APP)
-        os.execv(sys.executable, [sys.executable, "-E", "-s", "-u", "-B", "-m", "src.run39"])
+        os.execv(sys.executable, [sys.executable, "-E", "-s", "-u", "-B", "-m", "src.serve55"])
     elif action == "health":
         print(json.dumps(call("healthz", get=True)))
     elif action == "image":

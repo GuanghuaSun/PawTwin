@@ -155,8 +155,24 @@ def rank_all(index: GalleryIndex, query_hash: str, vector: np.ndarray, excluded=
     }
 
 
-def rank(index: GalleryIndex, query_hash: str, vector: np.ndarray, excluded=()):
+@dataclass(frozen=True, repr=False)
+class ShortlistBaseline:
+    """Private to one in-memory studio. No pixels, embeddings or model references."""
+    generation: object
+    digest: str
+    species: str
+    files: tuple[str, ...]
+    scores: tuple[float, ...]
+
+
+def rank(index: GalleryIndex, query_hash: str, vector: np.ndarray, excluded=(), *, generation=None):
     report = rank_all(index, query_hash, vector, excluded)
+    if generation is not None and index.encoder.method == "dinov2":
+        # Capture full precision before either the report or the UI rounds the score.
+        top = report["matches"][:3]
+        report["_baseline"] = ShortlistBaseline(generation, query_hash, index.species,
+                                                tuple(m["file"] for m in top),
+                                                tuple(m["score"] for m in top))
     report["matches"] = [dict(item, score=round(item["score"], 6)) for item in report["matches"][:3]]
     return report
 
@@ -166,9 +182,9 @@ class SearchService:
     """The reference index is shared. The query, image fingerprint and scores are local."""
     index: GalleryIndex
 
-    def search(self, image: Image.Image, *, original_hash=None) -> dict:
+    def search(self, image: Image.Image, *, original_hash=None, generation=None) -> dict:
         if image.mode != "RGB":
             raise ValueError("Expected an orientation-corrected RGB image")
         excluded = {pet for _, pet, digest, _ in self.index.entries if digest == original_hash}
         vector = self.index.encoder.encode(image)
-        return rank(self.index, pixel_hash(image), vector, excluded)
+        return rank(self.index, pixel_hash(image), vector, excluded, generation=generation)

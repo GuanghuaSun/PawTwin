@@ -55,6 +55,7 @@ class Session:
 
 class Owners:
     def __init__(self):
+        self.session_key = lambda token: token
         self.live = {}
         self.lock = Lock()
 
@@ -80,8 +81,9 @@ class Owners:
             with self.lock:
                 if len(self.live) >= 12:
                     raise ValueError
-                s = self.live[key] = Session(Studio(study_done=True))
+                s = self.live[self.session_key(key)] = Session(Studio(study_done=True))
             return dict(token=key, view=payload(s.studio))
+        token = self.session_key(token)
         with self.lock:
             session = self.live.get(token)
         if not session:
@@ -108,7 +110,14 @@ class Owners:
             if path == "/revoke" and set(data) == {"code"}:
                 receipt36.revoke(support.DB, data["code"])
                 return dict(ok=True)
-            if path == "/view" and not data:
+            if path == "/view":
+                if set(data)=={"ackPrint"}:
+                    studio.acknowledge(data["ackPrint"])
+                    return dict(ok=True)
+                if data:
+                    if set(data)!={"waitPrint"} or data["waitPrint"] is not True:
+                        raise ValueError
+                    studio.wait_print()
                 return dict(view=payload(studio))
             if path != "/action" or data.get("type") == "survey":
                 raise ValueError

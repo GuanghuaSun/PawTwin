@@ -105,7 +105,17 @@ def action(db, room, pet, day, op, data):
             VALUES (?,?,?,?,?,'pending')
         """, (room, pet, secrets.token_hex(8), data["gross"], day))
     elif op in ("verify", "void"):
-        _require(data.keys() == {"id"} and type(data["id"]) is str)
+        # Verification now requires an explicit integer net in sen. Never fill in
+        # the value for a legacy id-only client. Voiding still accepts only id.
+        fields = {"id", "net"} if op == "verify" else {"id"}
+        _require(data.keys() == fields and type(data["id"]) is str)
+        if op == "verify":
+            # view() recomputes each net from its stored gross within this same
+            # transaction. A match checks the demo entry, not an external payment.
+            _require(type(data["net"]) is int and any(
+                order["id"] == data["id"] and order["status"] == "pending" and
+                order["net"] == data["net"] for order in fund["orders"]
+            ))
         result = db.execute("""
             UPDATE fund47_orders SET status=?, resolved=?
             WHERE room=? AND pet=? AND id=? AND status='pending'

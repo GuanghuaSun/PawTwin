@@ -1,4 +1,6 @@
 """Typography and personalization limits for all keepsakes."""
+from functools import lru_cache
+from io import BytesIO
 from pathlib import Path
 
 from PIL import ImageFont
@@ -12,16 +14,31 @@ FONTS = {
 }
 
 
-def _font(style, size):
+@lru_cache(maxsize=5)
+def _font_bytes(path):
+    # Cache only shipped font data. A fresh FreeType face belongs to each draw.
+    return path.read_bytes()
+
+
+@lru_cache(maxsize=3)
+def _source(style):
+    # Resolve the fixed system path once per station, never cache a visitor's glyphs.
     windows, linux = FONTS[style]
     for path in (Path("/mnt/c/Windows/Fonts") / windows, Path("C:/Windows/Fonts") / windows,
                  Path("/usr/share/fonts/truetype/dejavu") / linux):
         if path.is_file():
             try:
-                return ImageFont.truetype(str(path), size)
+                data = _font_bytes(path)
+                ImageFont.truetype(BytesIO(data), 24)
+                return data
             except OSError:
                 continue
-    return ImageFont.load_default(size=size)
+    return None
+
+
+def _font(style, size):
+    data = _source(style)
+    return ImageFont.truetype(BytesIO(data), size) if data else ImageFont.load_default(size=size)
 
 
 def _east_asian_font(size):
